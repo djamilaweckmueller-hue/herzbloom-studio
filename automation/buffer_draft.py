@@ -75,7 +75,7 @@ def check_upload(status, raw, what):
         raise RuntimeError("uploads.buffer.com: 401 – der Schlüssel ist für uploads.buffer.com nicht gespeichert")
     if status == 403:
         raise RuntimeError(f"uploads.buffer.com: 403 – dem Schlüssel fehlen Rechte (assets:write): {raw[:200]!r}")
-    if status not in (200, 202):
+    if status not in (200, 201, 202):
         raise RuntimeError(f"{what} fehlgeschlagen ({status}): {raw[:300]!r}")
     asset = json.loads(raw)
     if status == 202 or asset.get("status") != "ready":

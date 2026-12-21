@@ -13,7 +13,10 @@ for k in $(seq 0 $((N - 1))); do
 done
 wait
 python3 audio.py
+# Fertige Datei fürs Netz: 30 fps, Datenrate gedeckelt (ca. 11 MB für 15 s).
+# Die erste Fassung mit 60 fps und 29 MB lud in der Buffer-Vorschau zu langsam und ruckelte.
 ffmpeg -y -loglevel error -framerate $FPS -i frames/f%05d.jpg -i audio.wav \
-  -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p \
-  -c:a aac -b:a 256k -movflags +faststart -shortest "$OUT"
+  -vf fps=30 -c:v libx264 -preset slow -crf 20 -maxrate 6M -bufsize 12M \
+  -profile:v high -level 4.1 -g 60 -pix_fmt yuv420p \
+  -c:a aac -b:a 128k -ar 48000 -movflags +faststart -shortest "$OUT"
 echo "fertig: $OUT"
