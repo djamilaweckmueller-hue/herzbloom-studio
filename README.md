@@ -6,9 +6,11 @@ Werkstatt für die Social-Media-Videos von Herzbloom: personalisierte Geschenke 
 
 | Ordner | Inhalt |
 | --- | --- |
-| `renderer/` | Der Video-Renderer: ein Motion-Design-Video in 9:16, 1080 × 1920, 60 fps, mit eigener Musik und Soundeffekten. |
+| `renderer/` | Der Video-Renderer: Motion-Design in 9:16, 1080 × 1920, mit eigener Musik und Soundeffekten. `lib/` enthält die gemeinsamen Bausteine, `videos/<datum>/` je ein Tagesvideo, `web/` das erste Video (Herztasse, 21.12.2026). |
+| `bilder/<datum>/` | Pro Tag 4 Bild-Prompts für ChatGPT. Die Inhaberin lädt die fertigen Bilder hier hoch. |
+| `automation/` | Nachtlauf (`NACHTLAUF.md`, `tagesvideo.py`), Video-Auftrag (`VIDEO-PROMPT.md`), Buffer-Entwürfe (`buffer_draft.py`), Beschreibungen (`captions/`). |
 | `logo/` | Das Herzbloom-Logo als SVG und PNG (`logo/export/`) und das Skript, das es erzeugt. |
-| `docs/videos/` | Fertige Videos. Über GitHub Pages haben sie eine öffentliche Adresse, von der Buffer sie abholt. |
+| `docs/videos/` | Fertige Videos mit öffentlicher Adresse über GitHub Pages. |
 | `beispiele/` | Storyboards und Vorschaubilder. |
 
 ## Ein Video rendern
@@ -17,17 +19,19 @@ Voraussetzungen: Node mit Playwright und Chromium, Python 3 mit numpy, scipy und
 
 ```bash
 cd renderer
-./make_video.sh herztasse.mp4
+./make_video.sh videos/2026-12-22 bloomy.mp4     # ein Tagesvideo
+./make_video.sh web herztasse.mp4                # das erste Video
 ```
 
-Einzelne Standbilder zum Prüfen: `node render.js stills 2.5,7.9,14.9` (landen in `renderer/stills/`).
+Einzelne Standbilder zum Prüfen: `VIDEO=videos/2026-12-22 node render.js stills 2.5,7.9,14.9`
+(landen in `renderer/stills/2026-12-22/`).
 
-## Geplant: das nächtliche Video-Studio
+## Das nächtliche Video-Studio
 
-Jede Nacht entsteht automatisch ein Video aus dem nächsten offenen Tag im Content-Plan:
-Bilder aus dem Bild-Prompt, Sprechertext mit der Stimme Ela, eine von drei Vorlagen
-(Apple-Style, Teddy-Serie, KI-Avatar-Serie), dazu Beschreibung und Hashtags.
-Make legt daraus einen Entwurf in Buffer an.
+Jede Nacht gegen 02:40 Uhr startet eine geplante Claude-Sitzung und arbeitet `automation/NACHTLAUF.md` ab.
+Sie nimmt den nächsten Tag, für den alle 4 Bilder in `bilder/<datum>/` liegen, baut daraus ein
+eigenes 15-s-Video, schreibt Beschreibung und Hashtags und legt Entwürfe in Buffer an
+(TikTok und Instagram-Reel). Veröffentlicht wird nichts automatisch.
 
 ## Wichtig
 

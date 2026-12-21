@@ -10,3 +10,4 @@ __pycache__/
 .env
 *.key
 renderer/videos/*/audio.wav
+renderer/videos/*/video.mp4

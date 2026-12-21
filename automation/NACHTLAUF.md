@@ -1,0 +1,176 @@
+# Nachtlauf: ein Herzbloom-Video pro Nacht
+
+Diese Anleitung führt eine geplante Claude-Sitzung aus, jede Nacht gegen 02:40 Uhr (Europe/Berlin).
+Eingerichtet am 21.12.2026 auf Wunsch der Inhaberin („Automatik einrichten“).
+
+Ergebnis einer Nacht: **ein** fertiges 15-s-Video, eine Beschreibung mit Hashtags und je ein
+**Entwurf** in Buffer für TikTok und Instagram (Reel). Veröffentlicht wird nie etwas: die Inhaberin
+prüft und plant die Entwürfe selbst in Buffer.
+
+Zur Orientierung: das Video vom 22.12. (`renderer/videos/2026-12-22/`) hat die Inhaberin freigegeben.
+Es ist die Referenz für Aufbau, Qualität und Code.
+
+## 0. Vorbereitung
+
+```bash
+cd herzbloom-studio            # das Repository; in der Cloud-Sitzung meist schon das Arbeitsverzeichnis
+git pull --ff-only origin main
+git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+python3 -c "import scipy" || pip install -q scipy
+```
+
+Commits auf `main`, Nachricht auf Deutsch. Ans Ende jeder Commit-Nachricht gehören die
+Zuordnungszeilen, die die Sitzung vorgibt (Co-Authored-By und Claude-Session).
+
+## 1. Welcher Tag ist dran?
+
+```bash
+python3 automation/tagesvideo.py status
+```
+
+Das Skript sieht sich heute und die nächsten 2 Tage an und nennt unter `ziel` den ersten Tag, der Arbeit braucht:
+
+- `ziel` ist leer: kein Video bauen. Schreib als Abschluss eine kurze Nachricht, welche Bilder fehlen
+  (z. B. „Für den 24.12. fehlen noch die 4 Bilder in bilder/2026-12-24“), und beende die Sitzung.
+  Keine Commits.
+- `zustand` „nur Entwürfe fehlen“: das Video ist schon in `docs/videos`. Weiter bei Schritt 5.
+- `zustand` „Video bauen“: alle Schritte ab 2.
+
+Steht ein `hinweis`, dass der Plan bald zu Ende geht, sag das in der Abschlussnachricht.
+Neue Bild-Ordner macht `automation/bild_ordner.py` aus Plan-Daten. Das macht die Inhaberin mit Claude
+in einer normalen Sitzung, nicht nachts.
+
+## 2. Material sichten
+
+1. Lies `automation/VIDEO-PROMPT.md` (der Video-Auftrag der Inhaberin, verbindlich) und
+   `bilder/<datum>/README.md` (Szene, Text im Video und die 4 Bild-Prompts, Bild 1–4).
+2. Sieh dir **jedes** Bild im Ordner an (Read-Tool). Die Dateinamen sind frei gewählt, meist von ChatGPT.
+   Ordne die Bilder nach Inhalt den Prompts Bild 1–4 zu. Weitere Dateien im Ordner sind Produktfotos
+   oder iPhone-Screenshots. Die darfst du als Material nutzen, aber nie mit Bildschirm-Oberfläche zeigen.
+3. Bilder kopieren und vorbereiten:
+   ```bash
+   python3 automation/tagesvideo.py assets <datum> "<Bild 1>" "<Bild 2>" "<Bild 3>" "<Bild 4>"
+   python3 automation/tagesvideo.py raster <datum>
+   ```
+   Sieh dir `/tmp/raster-<datum>.jpg` an und notiere die wichtigen Punkte in Bild-Koordinaten:
+   Produkt (Mitte, Henkel, Motiv), Gesichter, freie Flächen für Text.
+   **Prüfe die Schätzungen**, bevor du sie benutzt. Das Raster-Bild ist verkleinert, und eine
+   Fehlschätzung um 150 px ist schnell passiert:
+   ```bash
+   python3 automation/tagesvideo.py raster <datum> --punkte "1:290,750 3:640,690"
+   ```
+
+Fehlt eines der 4 Bilder oder passt ein Bild gar nicht zum Prompt, bau das Video trotzdem mit dem,
+was da ist, und erwähne das in der Abschlussnachricht.
+
+## 3. Video bauen
+
+Lege in `renderer/videos/<datum>/` zwei Dateien an. `index.html` legt `assets` schon an.
+
+- `main.js`: die Szenen. Lade die Bibliothek nicht selbst; `index.html` lädt `../../lib/herzbloom.js` davor.
+- `audio.py`: Musik und Geräusche, mit `from sound import *` (siehe `renderer/videos/2026-12-22/audio.py`).
+
+**Das Video soll jeden Tag neu und eigenständig sein, nicht das vom 22.12. mit anderen Bildern.**
+Neue Übergänge, neue Typografie-Bewegungen, eine eigene Dramaturgie passend zu Format und Idee des Tages.
+„Gib alles!“ gilt jeden Tag.
+
+Werkzeuge in `renderer/lib/herzbloom.js`:
+- Kamera und Bild: `photo(c, img, {fx, fy, s, px, py})` legt Bildpunkt (fx, fy) auf Bildschirmpunkt (px, py).
+  `s = 1` heißt bildschirmbreit. Rückgabe `m`, dazu `i2c(m, x, y)` für Bild- zu Bildschirmkoordinaten,
+  und `mixCam`. Die Bilder haben nur etwa 940 px Breite: Zoom über 1,3 nur in schnellen Bewegungen.
+- Text: `kin(c, text, x, y, {font, color, t, t0, st, dur, dy, rot, sc, ease, mask, shadow, stroke, out})`
+  für animierte Buchstaben. Dazu `lay` (Breite messen) und `txt`.
+  Schriften: Fraunces (auch kursiv), Manrope, OpenSans.
+- Effekte: `hearts`, `glow`, `sparkle`, `scribble`, `bubble`, `heartPath`, `heartStroke`, `sticker`,
+  `confettiAt`, `topShade`, `wipeAt`, `snow` …
+- Herztasse in 3D: `drawMug(c, x, y, scale, rot)` und `updateTex(zeile1, zeile2)`. Dafür `bouquet` laden
+  (`../../web/assets/bouquet.png`). Für Zaubertasse und Fotopuzzle gibt es kein 3D-Modell: dort mit den Bildern arbeiten.
+- Bildaufbau: `startVideo({images, fonts, init, compose, fx})`. In `fx` stehen Kamera-Wackler, Zoom-Unschärfe und Blitze.
+  Achtung: Unschärfe-Rampen in `fx.blur` nach dem Schnitt wieder auf 0 setzen.
+  Am 22.12. lief deswegen zuerst das halbe Video verschwommen.
+- Farben in `C`, Zeitfunktionen `P` und `E`. Der Takt ist frei; am 22.12. waren es 120 BPM (ein Schlag = 0,5 s).
+  Schnitte auf den Schlag.
+- Neue Werkzeuge in die Bibliothek nur **hinzufügen**, nichts Bestehendes ändern: Das Video vom 22.12.
+  muss weiter gleich rendern.
+
+Regeln aus dem Video-Auftrag, kurz:
+- Inhalt: „Idee“ gibt die Geschichte vor. Der Sprechertext wird animierter Text, in kurze Stücke geteilt.
+  Keine Stimme.
+- Höchstens 2 kurze Textzeilen gleichzeitig. Nichts Wichtiges in den unteren 20 % (y > 1536) oder
+  ganz rechts (x > 920 ab y 900).
+- Keine Preise, Lieferzeiten, Bewertungen, Rabatte.
+- Ein Herzbloom-Produkt muss klar zu sehen sein.
+- Schluss immer mit Herzbloom-Wortmarke und kurzem Aufruf.
+  Vor dem 01.01.2027 gehört auch „Shop-Eröffnung · 01.01.2027“ dazu.
+
+## 4. Prüfen und rendern
+
+```bash
+cd renderer
+VIDEO=videos/<datum> node render.js stills 0.3,1.2,2.4,3.5,4.8,6,7.2,8.4,9.6,10.8,12,13.2,14.6
+python3 ../automation/tagesvideo.py bogen <datum>     # Übersicht nach /tmp/bogen-<datum>-*.jpg
+```
+
+Sieh dir die Übersicht an. Prüfe außerdem Standbilder mitten in jedem Übergang. Erst weiter, wenn alles stimmt:
+- Text gut lesbar und nirgends abgeschnitten.
+- Keine schwarzen Ränder.
+- Nichts verschwommen außerhalb der Übergänge.
+- Das Produkt ist gut zu sehen.
+- Die Sicherheitszonen sind frei.
+
+Dann das ganze Video rendern, etwa 1 Minute:
+```bash
+./make_video.sh videos/<datum> videos/<datum>/video.mp4
+ffprobe -v error -show_entries format=duration,size -of compact videos/<datum>/video.mp4   # 15 s, ~11–13 MB
+ffmpeg -loglevel error -y -i videos/<datum>/video.mp4 -vf "fps=1,scale=270:480,tile=8x2" -frames:v 1 /tmp/kontrolle.jpg
+```
+Sieh dir `/tmp/kontrolle.jpg` an. Der Ton wird mit `audio.py` erzeugt.
+Er sollte an den Schnitten Akzente haben und zum Schluss einen klaren Schlussakkord.
+
+Dann ablegen und hochladen. Der Kurzname ist klein und ohne Umlaute, z. B. `bloomy-wunschzettel`:
+```bash
+cd ..
+python3 automation/tagesvideo.py publish <datum> <kurzname> --titel "<Format>: <kurzer Titel>"
+git add -A docs renderer/videos/<datum> renderer/lib && git commit -m "Video <TT.MM.>: …" && git push origin HEAD:main
+```
+Bei einem Netzwerkfehler den Push bis zu 4-mal wiederholen und dazwischen warten (2, 4, 8, 16 s).
+
+## 5. Beschreibung und Buffer-Entwürfe
+
+Schreib `automation/captions/<datum>.txt` nach diesen Regeln der Inhaberin:
+- Warm, liebevoll und verspielt, Du-Form, Deutsch, 2 bis 4 kurze Sätze.
+- Erster Satz als Haken, am Ende eine Frage an die Zuschauer.
+- Höchstens 2 Emojis.
+- Nichts erfinden: keine Preise, Lieferzeiten, Bewertungen. Keinen Rabatt erwähnen; den 10-%-Satz hat
+  die Inhaberin nicht bestätigt.
+- Leerzeile, dann genau 5 Hashtags, `#herzbloom` immer zuerst. Dazu passende zum Produkt und Anlass,
+  z. B. `#geschenkidee #personalisiertegeschenke #pärchengeschenk #lieblingsmensch #bloomy`.
+
+Dann:
+```bash
+python3 automation/tagesvideo.py drafts <datum> --titel "<kurzer TikTok-Titel>" --thumb-ms <ms> --ki
+git add automation/captions && git commit -m "Beschreibung und Buffer-Entwürfe <TT.MM.>" && git push origin HEAD:main
+```
+- `--ki` ist immer gesetzt, weil die Bilder aus ChatGPT stammen.
+- `--thumb-ms` ist der Moment fürs Vorschaubild, in Millisekunden.
+  Nimm einen, in dem Produkt und Text klar zu sehen sind.
+- Das Skript legt nie doppelt an. Bricht es mit einem Buffer-Fehler ab, versuch es höchstens einmal
+  erneut und melde den Fehler.
+
+## 6. Abschlussnachricht
+
+Diese Nachricht bekommt die Inhaberin als Benachrichtigung aufs Handy. Schreib kurz, auf Deutsch, in Du-Form:
+- Welcher Tag und welches Video, mit Link `https://djamilaweckmueller-hue.github.io/herzbloom-studio/videos/<datei>`.
+- Ob die Buffer-Entwürfe für TikTok und Instagram angelegt sind.
+- Welche Bilder als Nächstes fehlen (nächster Tag ohne 4 Bilder).
+- Probleme, falls es welche gab.
+
+## Nie
+
+- Nichts veröffentlichen oder einplanen: nur Buffer-Entwürfe.
+- Kein ElevenLabs, keine kostenpflichtigen Dienste oder APIs.
+- Den Claude-Sheet-Content-Plan und Make nicht anfassen.
+- Keine Schlüssel oder Tokens in Dateien, Commits oder Nachrichten. Die Buffer-Schlüssel setzt der Proxy selbst ein.
+- Bilder der Inhaberin in `bilder/` nicht ändern oder löschen.
+- Keine persönlichen Daten der Inhaberin in Commits oder Dateien.
+- Nicht mehr als ein Video pro Nacht.
