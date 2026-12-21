@@ -9,3 +9,4 @@ __pycache__/
 # Schlüssel gehören nie ins Repository
 .env
 *.key
+renderer/videos/*/audio.wav

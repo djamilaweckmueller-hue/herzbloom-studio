@@ -1,21 +1,27 @@
 #!/usr/bin/env bash
-# Rendert das komplette Video: Bilder (4 parallel), Ton, MP4.
-# Aufruf: ./make_video.sh [ausgabe.mp4]
+# Rendert ein komplettes Video: Bilder (4 parallel), Ton, MP4.
+# Aufruf: ./make_video.sh [ordner] [ausgabe.mp4]
+#   ordner  Unterordner von renderer/ mit index.html, z. B. videos/2026-12-22 (Standard: web = Herztasse 21.12.)
 set -euo pipefail
 cd "$(dirname "$0")"
-OUT="${1:-video.mp4}"
-FPS=60; DUR=15; FRAMES=$((FPS * DUR)); N=4
-STEP=$(( (FRAMES + N - 1) / N ))
-rm -rf frames && mkdir -p frames
+VIDEO="${1:-web}"; VIDEO="${VIDEO%/}"
+OUT="${2:-video.mp4}"
+case "$OUT" in /*) ;; *) OUT="$PWD/$OUT" ;; esac
+N=4
+if [ "$VIDEO" = web ]; then FR=frames; else FR="frames/$(basename "$VIDEO")"; fi
+rm -rf "$FR" && mkdir -p "$FR"
+pids=()
 for k in $(seq 0 $((N - 1))); do
-  a=$((k * STEP)); b=$(( (k + 1) * STEP )); [ $b -gt $FRAMES ] && b=$FRAMES
-  node render.js range $a $b &
+  VIDEO="$VIDEO" node render.js part $k $N & pids+=($!)
 done
-wait
-python3 audio.py
+for p in "${pids[@]}"; do wait "$p"; done
+FPS=$(cat "$FR/fps.txt")
+# Ton: eigenes audio.py im Videoordner, sonst das des Herztassen-Videos
+if [ -f "$VIDEO/audio.py" ]; then (cd "$VIDEO" && python3 audio.py); AUDIO="$VIDEO/audio.wav"
+else python3 audio.py; AUDIO=audio.wav; fi
 # Fertige Datei fürs Netz: 30 fps, Datenrate gedeckelt (ca. 11 MB für 15 s).
 # Die erste Fassung mit 60 fps und 29 MB lud in der Buffer-Vorschau zu langsam und ruckelte.
-ffmpeg -y -loglevel error -framerate $FPS -i frames/f%05d.jpg -i audio.wav \
+ffmpeg -y -loglevel error -framerate "$FPS" -i "$FR/f%05d.jpg" -i "$AUDIO" \
   -vf fps=30 -c:v libx264 -preset slow -crf 20 -maxrate 6M -bufsize 12M \
   -profile:v high -level 4.1 -g 60 -pix_fmt yuv420p \
   -c:a aac -b:a 128k -ar 48000 -movflags +faststart -shortest "$OUT"
