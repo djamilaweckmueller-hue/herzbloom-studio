@@ -14,6 +14,7 @@ Bilder, die schon im Ordner liegen, werden nie angefasst.
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -38,10 +39,10 @@ def bilder_in(ordner):
 
 
 REFERENZ = {
-    "herztasse": "Foto deiner Herztasse",
-    "zaubertasse_schwarz": "Foto deiner Zaubertasse im kalten, schwarzen Zustand",
-    "zaubertasse_warm": "Foto deiner Zaubertasse mit sichtbarem Rosenstrauß (warm)",
-    "fotopuzzle": "Foto deines Fotopuzzles",
+    "herztasse": "Produktfoto der **Herztasse** (weiße Tasse mit Herzhenkel und Rosenstrauß)",
+    "zaubertasse_schwarz": "Produktfoto der **Zaubertasse kalt** (ganz schwarz, Motiv noch unsichtbar)",
+    "zaubertasse_warm": "Produktfoto der **Zaubertasse warm** (Rosenstrauß sichtbar)",
+    "fotopuzzle": "Produktfoto vom **Fotopuzzle**",
 }
 
 
@@ -71,7 +72,8 @@ def readme_tag(tag):
     schritte = ["Mach in ChatGPT die 4 Bilder nacheinander, Bild 1 bis Bild 4 (Kopier-Knopf oben rechts im grauen Kasten). "
                 "Aus den 4 Bildern baut Claude ein 15-Sekunden-Motion-Design-Video."]
     if any(c["ref"] for c in tag["clips"]):
-        schritte.append("Wo **Dazu hochladen** steht, lädst du im ChatGPT-Chat das Foto mit hoch, damit das Design stimmt.")
+        schritte.append("Über jedem Prompt steht mit 📎, welches Produktfoto du in ChatGPT **zusammen mit dem Prompt** hochlädst. "
+                        "Nimm dafür dein eigenes Produktfoto, damit das Design genau stimmt.")
     schritte += figuren_tipps(tag)
     schritte.append("Lade die 4 Bilder hier in diesen Ordner hoch: oben rechts **Add file → Upload files**, "
                     "dann unten **Commit changes**. Am besten heißen sie `1`, `2`, `3`, `4`; "
@@ -80,7 +82,7 @@ def readme_tag(tag):
     for n, clip in enumerate(tag["clips"], 1):
         zeilen += ["", f"## Bild {n}", ""]
         if clip["ref"]:
-            zeilen += ["**Dazu hochladen:** " + ", ".join(REFERENZ[r] for r in clip["ref"]), ""]
+            zeilen += ["📎 **Mit diesem Prompt in ChatGPT hochladen:** " + " + ".join(REFERENZ[r] for r in clip["ref"]), ""]
         zeilen += ["```text", clip["prompt"], "```"]
     return "\n".join(zeilen) + "\n"
 
@@ -89,7 +91,7 @@ def readme_uebersicht():
     zeilen = ["# Bilder für die Videos", "",
               "Ein Ordner pro Tag. Darin stehen 4 Prompts für ChatGPT; die 4 Bilder kommen in denselben Ordner.",
               "Aus den 4 Bildern macht Claude ein 15-Sekunden-Motion-Design-Video.", "",
-              "| Tag | Format | Bilder da |", "|---|---|---|"]
+              "| Tag | Format | Produktfotos dazu | Bilder da |", "|---|---|---|---|"]
     for ordner in sorted(p for p in BILDER.iterdir() if p.is_dir()):
         readme = ordner / "README.md"
         if not readme.exists():
@@ -97,7 +99,13 @@ def readme_uebersicht():
         fmt = readme.read_text().splitlines()[0].split("·")[-1].strip()
         n = len(bilder_in(ordner))
         da = "✅ 4/4" if n >= 4 else f"{n}/4"
-        zeilen.append(f"| [{datum_de(ordner.name)}]({ordner.name}/) | {fmt} | {da} |")
+        fotos = []
+        for z in readme.read_text().splitlines():
+            if z.startswith("📎"):
+                for name in re.findall(r"\*\*([^*]+)\*\*", z.split(":**", 1)[1]):
+                    if name not in fotos:
+                        fotos.append(name)
+        zeilen.append(f"| [{datum_de(ordner.name)}]({ordner.name}/) | {fmt} | {', '.join(fotos) or '–'} | {da} |")
     return "\n".join(zeilen) + "\n"
 
 
