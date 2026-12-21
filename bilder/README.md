@@ -1,7 +1,7 @@
 # Bilder für die Videos
 
-Ein Ordner pro Tag. Darin stehen 4 Prompts für ChatGPT, einer pro Clip; die 4 Bilder kommen in denselben Ordner.
-Aus jedem Bild wird ein 5-Sekunden-Clip, zusammen ein Video von 20 Sekunden.
+Ein Ordner pro Tag. Darin stehen 4 Prompts für ChatGPT; die 4 Bilder kommen in denselben Ordner.
+Aus den 4 Bildern macht Claude ein 15-Sekunden-Motion-Design-Video.
 
 | Tag | Format | Bilder da |
 |---|---|---|

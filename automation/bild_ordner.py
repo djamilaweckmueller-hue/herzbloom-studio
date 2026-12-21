@@ -7,8 +7,8 @@ tage.json ist eine Liste von Tagen aus dem Content-Plan, je Tag 4 Clips:
   [{"datum": "2026-12-22", "format": "...", "produkt": "...", "idee": "...", "sprecher": "...",
     "clips": [{"prompt": "...", "ref": ["herztasse"]}, ... 4 Stück]}, ...]
 
-Für jeden Tag entsteht bilder/<datum>/README.md mit 4 Prompts zum Kopieren, einer pro Clip.
-Die Inhaberin erzeugt die 4 Startbilder in der ChatGPT-App und lädt sie in denselben Ordner hoch.
+Für jeden Tag entsteht bilder/<datum>/README.md mit 4 Prompts zum Kopieren.
+Die Inhaberin erzeugt die 4 Bilder in der ChatGPT-App und lädt sie in denselben Ordner hoch.
 Bilder, die schon im Ordner liegen, werden nie angefasst.
 """
 import datetime as dt
@@ -66,10 +66,10 @@ def readme_tag(tag):
     zeilen = [f"# Bilder für {datum_de(tag['datum'])} · {tag['format']}", ""]
     if tag.get("produkt") and tag["produkt"] != "–":
         zeilen += [f"**Produkt:** {tag['produkt']}  "]
-    zeilen += [f"**Szene:** {tag['idee']}  ", f"**Ela sagt:** „{tag['sprecher']}“", "",
+    zeilen += [f"**Szene:** {tag['idee']}  ", f"**Text im Video:** „{tag['sprecher']}“", "",
                "## So geht's", ""]
-    schritte = ["Mach in ChatGPT die 4 Bilder nacheinander, Clip 1 bis Clip 4 (Kopier-Knopf oben rechts im grauen Kasten). "
-                "Jedes Bild ist das Startbild für einen 5-Sekunden-Clip."]
+    schritte = ["Mach in ChatGPT die 4 Bilder nacheinander, Bild 1 bis Bild 4 (Kopier-Knopf oben rechts im grauen Kasten). "
+                "Aus den 4 Bildern baut Claude ein 15-Sekunden-Motion-Design-Video."]
     if any(c["ref"] for c in tag["clips"]):
         schritte.append("Wo **Dazu hochladen** steht, lädst du im ChatGPT-Chat das Foto mit hoch, damit das Design stimmt.")
     schritte += figuren_tipps(tag)
@@ -78,7 +78,7 @@ def readme_tag(tag):
                     "sonst ordne ich sie nach Inhalt zu.")
     zeilen += [f"{i}. {t}" for i, t in enumerate(schritte, 1)]
     for n, clip in enumerate(tag["clips"], 1):
-        zeilen += ["", f"## Clip {n} · {5 * (n - 1)}–{5 * n} s", ""]
+        zeilen += ["", f"## Bild {n}", ""]
         if clip["ref"]:
             zeilen += ["**Dazu hochladen:** " + ", ".join(REFERENZ[r] for r in clip["ref"]), ""]
         zeilen += ["```text", clip["prompt"], "```"]
@@ -87,8 +87,8 @@ def readme_tag(tag):
 
 def readme_uebersicht():
     zeilen = ["# Bilder für die Videos", "",
-              "Ein Ordner pro Tag. Darin stehen 4 Prompts für ChatGPT, einer pro Clip; die 4 Bilder kommen in denselben Ordner.",
-              "Aus jedem Bild wird ein 5-Sekunden-Clip, zusammen ein Video von 20 Sekunden.", "",
+              "Ein Ordner pro Tag. Darin stehen 4 Prompts für ChatGPT; die 4 Bilder kommen in denselben Ordner.",
+              "Aus den 4 Bildern macht Claude ein 15-Sekunden-Motion-Design-Video.", "",
               "| Tag | Format | Bilder da |", "|---|---|---|"]
     for ordner in sorted(p for p in BILDER.iterdir() if p.is_dir()):
         readme = ordner / "README.md"
