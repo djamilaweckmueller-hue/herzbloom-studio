@@ -3,11 +3,12 @@
 
   python3 automation/bild_ordner.py tage.json
 
-tage.json ist eine Liste von Zeilen aus dem Content-Plan:
-  [{"datum": "2026-12-22", "format": "...", "produkt": "...", "idee": "...", "prompt": "..."}, ...]
+tage.json ist eine Liste von Tagen aus dem Content-Plan, je Tag 4 Clips:
+  [{"datum": "2026-12-22", "format": "...", "produkt": "...", "idee": "...", "sprecher": "...",
+    "clips": [{"prompt": "...", "ref": ["herztasse"]}, ... 4 Stück]}, ...]
 
-Für jeden Tag entsteht bilder/<datum>/README.md mit dem Prompt zum Kopieren.
-Die Inhaberin erzeugt das Bild in der ChatGPT-App und lädt es in denselben Ordner hoch.
+Für jeden Tag entsteht bilder/<datum>/README.md mit 4 Prompts zum Kopieren, einer pro Clip.
+Die Inhaberin erzeugt die 4 Startbilder in der ChatGPT-App und lädt sie in denselben Ordner hoch.
 Bilder, die schon im Ordner liegen, werden nie angefasst.
 """
 import datetime as dt
@@ -36,49 +37,66 @@ def bilder_in(ordner):
     return sorted(p.name for p in ordner.glob("*") if p.suffix.lower() in BILD_ENDUNGEN)
 
 
-def schritte(tag):
-    p = tag["prompt"]
-    s = ["Öffne ChatGPT und füge den Prompt unten ein (Kopier-Knopf oben rechts im grauen Kasten)."]
-    if "uploaded reference image" in p:
-        foto = "deiner Zaubertasse (schwarz)" if "matte black" in p else "deiner Herztasse"
-        s.append(f"Lade im selben Chat ein Foto {foto} hoch, damit das Design stimmt.")
+REFERENZ = {
+    "herztasse": "Foto deiner Herztasse",
+    "zaubertasse_schwarz": "Foto deiner Zaubertasse im kalten, schwarzen Zustand",
+    "zaubertasse_warm": "Foto deiner Zaubertasse mit sichtbarem Rosenstrauß (warm)",
+    "fotopuzzle": "Foto deines Fotopuzzles",
+}
+
+
+def figuren_tipps(tag):
+    tipps = []
+    text = " ".join(c["prompt"] for c in tag["clips"])
     for schluessel, (name, erstes, satz) in FIGUREN.items():
-        if schluessel not in p:
+        if schluessel not in text:
             continue
         verb = "aussehen" if " und " in name else "aussieht"
         if tag["datum"] == erstes:
-            s.append(f"Das ist das erste Bild von {name}. Es dient später als Vorlage, damit {name} immer gleich {verb}.")
+            tipps.append(f"Hier tritt {name} zum ersten Mal auf. Mach alle Bilder mit {name} im selben ChatGPT-Chat, "
+                         f"auch an den späteren Tagen, damit {name} immer gleich {verb}.")
         elif tag["datum"] > erstes:
-            s.append(f"Damit {name} gleich {verb}: Mach das Bild im selben ChatGPT-Chat wie das erste Bild "
-                     f"von {name} ([{erstes}](../{erstes}/)) und schreib unter den Prompt: `{satz}` "
-                     f"Ist das ein neuer Chat, lade das Bild aus dem Ordner {erstes} dazu hoch.")
-    s.append("Lade das fertige Bild hier in diesen Ordner hoch: oben rechts **Add file → Upload files**, "
-             "dann unten **Commit changes**.")
-    return s
+            tipps.append(f"Damit {name} gleich {verb}: Mach die Bilder im selben ChatGPT-Chat wie die ersten Bilder "
+                         f"von {name} ([{erstes}](../{erstes}/)) und schreib unter jeden Prompt mit {name}: `{satz}` "
+                         f"Ist das ein neuer Chat, lade ein Bild aus dem Ordner {erstes} dazu hoch.")
+    return tipps
 
 
 def readme_tag(tag):
-    zeilen = [f"# Bild für {datum_de(tag['datum'])} · {tag['format']}", ""]
+    zeilen = [f"# Bilder für {datum_de(tag['datum'])} · {tag['format']}", ""]
     if tag.get("produkt") and tag["produkt"] != "–":
         zeilen += [f"**Produkt:** {tag['produkt']}  "]
-    zeilen += [f"**Szene:** {tag['idee']}", "", "## So geht's", ""]
-    zeilen += [f"{i}. {t}" for i, t in enumerate(schritte(tag), 1)]
-    zeilen += ["", "Mindestens 1 Bild, gern bis zu 3, zum Beispiel noch eine Nahaufnahme. "
-               "Der Dateiname ist egal.", "", "## Prompt", "", "```text", tag["prompt"], "```", ""]
-    return "\n".join(zeilen)
+    zeilen += [f"**Szene:** {tag['idee']}  ", f"**Ela sagt:** „{tag['sprecher']}“", "",
+               "## So geht's", ""]
+    schritte = ["Mach in ChatGPT die 4 Bilder nacheinander, Clip 1 bis Clip 4 (Kopier-Knopf oben rechts im grauen Kasten). "
+                "Jedes Bild ist das Startbild für einen 5-Sekunden-Clip."]
+    if any(c["ref"] for c in tag["clips"]):
+        schritte.append("Wo **Dazu hochladen** steht, lädst du im ChatGPT-Chat das Foto mit hoch, damit das Design stimmt.")
+    schritte += figuren_tipps(tag)
+    schritte.append("Lade die 4 Bilder hier in diesen Ordner hoch: oben rechts **Add file → Upload files**, "
+                    "dann unten **Commit changes**. Am besten heißen sie `1`, `2`, `3`, `4`; "
+                    "sonst ordne ich sie nach Inhalt zu.")
+    zeilen += [f"{i}. {t}" for i, t in enumerate(schritte, 1)]
+    for n, clip in enumerate(tag["clips"], 1):
+        zeilen += ["", f"## Clip {n} · {5 * (n - 1)}–{5 * n} s", ""]
+        if clip["ref"]:
+            zeilen += ["**Dazu hochladen:** " + ", ".join(REFERENZ[r] for r in clip["ref"]), ""]
+        zeilen += ["```text", clip["prompt"], "```"]
+    return "\n".join(zeilen) + "\n"
 
 
 def readme_uebersicht():
     zeilen = ["# Bilder für die Videos", "",
-              "Ein Ordner pro Tag. Darin steht der Prompt für ChatGPT; das fertige Bild kommt in denselben Ordner.",
-              "Die Automatisierung baut nachts aus den Bildern das Video für den Tag.", "",
-              "| Tag | Format | Bild da? |", "|---|---|---|"]
+              "Ein Ordner pro Tag. Darin stehen 4 Prompts für ChatGPT, einer pro Clip; die 4 Bilder kommen in denselben Ordner.",
+              "Aus jedem Bild wird ein 5-Sekunden-Clip, zusammen ein Video von 20 Sekunden.", "",
+              "| Tag | Format | Bilder da |", "|---|---|---|"]
     for ordner in sorted(p for p in BILDER.iterdir() if p.is_dir()):
         readme = ordner / "README.md"
         if not readme.exists():
             continue
         fmt = readme.read_text().splitlines()[0].split("·")[-1].strip()
-        da = "✅" if bilder_in(ordner) else "–"
+        n = len(bilder_in(ordner))
+        da = "✅ 4/4" if n >= 4 else f"{n}/4"
         zeilen.append(f"| [{datum_de(ordner.name)}]({ordner.name}/) | {fmt} | {da} |")
     return "\n".join(zeilen) + "\n"
 
