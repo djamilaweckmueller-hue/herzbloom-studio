@@ -13,14 +13,18 @@
 
 ## Bild 1
 
+**Dazu hochladen:** Foto deiner Herztasse
+
 ```text
-Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, sleeps curled up on a soft cushion on a winter windowsill, early morning blue light, snowflakes falling outside the window. Sweet calm mood, no text.
+Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, sleeps curled up on a soft cushion on a winter windowsill, next to him a glossy white mug with a heart-shaped handle and a watercolor rose bouquet. Early morning blue light, snowflakes falling outside the window. Sweet calm mood, no text. Keep the mug design exactly as in the uploaded reference image.
 ```
 
 ## Bild 2
 
+**Dazu hochladen:** Foto deiner Herztasse
+
 ```text
-Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, sits up on a winter windowsill, stretching his arms and yawning, first warm morning sun coming through the window, snow outside. Sweet mood, no text.
+Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, sits up on a winter windowsill, stretching his arms and yawning, right next to a glossy white mug with a heart-shaped handle and a watercolor rose bouquet, first warm morning sun coming through the window, snow outside. Sweet mood, no text. Keep the mug design exactly as in the uploaded reference image.
 ```
 
 ## Bild 3

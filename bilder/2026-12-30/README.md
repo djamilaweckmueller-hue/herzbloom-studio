@@ -12,8 +12,10 @@
 
 ## Bild 1
 
+**Dazu hochladen:** Foto deiner Herztasse
+
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. A cream pedestal with an object completely hidden under flowing blush-pink silk fabric, soft studio light, mysterious calm mood, cream background. No text, no logos, no people.
+Photorealistic product photo, vertical 9:16, premium minimal commercial look. A cream pedestal with a mug almost completely hidden under flowing blush-pink silk fabric, only the heart-shaped handle peeking out from under the silk, soft studio light, mysterious calm mood, cream background. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
 ```
 
 ## Bild 2

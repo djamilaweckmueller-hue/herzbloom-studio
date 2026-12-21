@@ -21,14 +21,18 @@ Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown t
 
 ## Bild 2
 
+**Dazu hochladen:** Foto deiner Herztasse
+
 ```text
-Cozy soft 3D animated scene, vertical 9:16. Close-up: the fluffy paw of Bloomy, a small light-brown teddy bear with a tiny blush-pink bow, crosses out a day on a big wall calendar with a pink crayon. Warm light, playful mood, no readable text except numbers.
+Cozy soft 3D animated scene, vertical 9:16. Close-up: the fluffy paw of Bloomy, a small light-brown teddy bear with a tiny blush-pink bow, crosses out a day on a big wall calendar with a pink crayon; in the foreground a glossy white mug with a heart-shaped handle and a watercolor rose bouquet is used as a holder for more pink crayons. Warm light, playful mood, no readable text except numbers. Keep the mug design exactly as in the uploaded reference image.
 ```
 
 ## Bild 3
 
+**Dazu hochladen:** Foto deiner Herztasse, Foto deiner Zaubertasse im kalten, schwarzen Zustand
+
 ```text
-Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, jumps happily off a stool with both arms raised, colorful New Year's Eve fireworks visible through the window behind him at night. Warm indoor light, joyful mood, no text.
+Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, jumps happily off a stool with both arms raised; on the table beside him stand a glossy white mug with a heart-shaped handle and a watercolor rose bouquet and a matte black mug, colorful New Year's Eve fireworks visible through the window behind at night. Warm indoor light, joyful mood, no text. Keep the product designs exactly as in the uploaded reference images.
 ```
 
 ## Bild 4

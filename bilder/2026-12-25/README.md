@@ -13,14 +13,18 @@
 
 ## Bild 1
 
+**Dazu hochladen:** Foto deiner Herztasse
+
 ```text
-Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, tiptoes across a cozy living room at night towards a softly glowing Christmas tree, a small cream gift box with a blush-pink ribbon waiting under the tree. Warm fairy lights, cream and blush-pink colors, no text.
+Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, tiptoes across a cozy living room at night towards a softly glowing Christmas tree. Under the tree waits a cream gift box with a blush-pink ribbon, its lid slightly open so the heart-shaped handle of a glossy white mug with a watercolor rose bouquet peeks out. Warm fairy lights, cream and blush-pink colors, no text. Keep the mug design exactly as in the uploaded reference image.
 ```
 
 ## Bild 2
 
+**Dazu hochladen:** Foto deiner Herztasse
+
 ```text
-Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, sits under a glowing Christmas tree and pulls the blush-pink ribbon of a cream gift box with an excited, curious face. Warm fairy lights, sweet mood, no text.
+Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, sits under a glowing Christmas tree and pulls the blush-pink ribbon of a cream gift box with an excited face; through the opening, the rim and heart-shaped handle of a glossy white mug with a watercolor rose bouquet are visible inside. Warm fairy lights, sweet mood, no text. Keep the mug design exactly as in the uploaded reference image.
 ```
 
 ## Bild 3

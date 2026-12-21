@@ -13,8 +13,10 @@
 
 ## Bild 1
 
+**Dazu hochladen:** Foto deiner Zaubertasse im kalten, schwarzen Zustand
+
 ```text
-Warm 3D animated style, vertical 9:16. Lina (early 20s, long wavy brown hair, cream knit sweater) and Ben (early 20s, short dark-blond hair, navy hoodie) sit at a cozy kitchen table on Christmas morning, a matte black mug between them, Christmas decorations, soft morning light, blush-pink accents. No readable text.
+Warm 3D animated style, vertical 9:16. Lina (early 20s, long wavy brown hair, cream knit sweater) and Ben (early 20s, short dark-blond hair, navy hoodie) sit at a cozy kitchen table on Christmas morning, a matte black mug between them, Christmas decorations, soft morning light, blush-pink accents. No readable text. Keep the mug design exactly as in the uploaded reference image.
 ```
 
 ## Bild 2
@@ -38,5 +40,5 @@ Warm 3D animated style, vertical 9:16. Close-up of a steaming mug on a kitchen t
 **Dazu hochladen:** Foto deiner Zaubertasse mit sichtbarem Rosenstrauß (warm)
 
 ```text
-Warm 3D animated style, vertical 9:16. Lina (early 20s, long wavy brown hair, cream knit sweater) looks amazed with wide eyes and a big smile and hugs Ben (early 20s, short dark-blond hair, navy hoodie) at the kitchen table, a mug with a watercolor rose bouquet in the foreground, Christmas morning light, blush-pink accents. No readable text.
+Warm 3D animated style, vertical 9:16. Lina (early 20s, long wavy brown hair, cream knit sweater) looks amazed with wide eyes and a big smile and hugs Ben (early 20s, short dark-blond hair, navy hoodie) at the kitchen table, a mug with a watercolor rose bouquet in the foreground, Christmas morning light, blush-pink accents. No readable text. Keep the mug design exactly as in the uploaded reference image.
 ```

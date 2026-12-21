@@ -13,14 +13,18 @@
 
 ## Bild 1
 
+**Dazu hochladen:** Foto deiner Herztasse
+
 ```text
-Warm 3D animated style, vertical 9:16. Lina (early 20s, long wavy brown hair, cream knit sweater) sits alone on a sofa scrolling on her phone with a thoughtful face, cozy living room, fairy lights, blush-pink accents. No readable text.
+Warm 3D animated style, vertical 9:16. Over-the-shoulder view: Lina (early 20s, long wavy brown hair, cream knit sweater) sits on a sofa scrolling on her phone with a thoughtful face; the phone screen clearly shows a product photo of a glossy white mug with a heart-shaped handle and a watercolor rose bouquet. Cozy living room, fairy lights, blush-pink accents. No readable text. Keep the mug design exactly as in the uploaded reference image.
 ```
 
 ## Bild 2
 
+**Dazu hochladen:** Foto deiner Herztasse
+
 ```text
-Warm 3D animated style, vertical 9:16. Lina (early 20s, long wavy brown hair, cream knit sweater) sits on a sofa scrolling on her phone, Ben (early 20s, short dark-blond hair, navy hoodie) leans over her shoulder pointing at the screen. Cozy living room, fairy lights, blush-pink accents, no readable text.
+Warm 3D animated style, vertical 9:16. Lina (early 20s, long wavy brown hair, cream knit sweater) sits on a sofa holding her phone, Ben (early 20s, short dark-blond hair, navy hoodie) leans over her shoulder and points at the screen, which shows a product photo of a glossy white mug with a heart-shaped handle and a watercolor rose bouquet. Cozy living room, fairy lights, blush-pink accents, no readable text. Keep the mug design exactly as in the uploaded reference image.
 ```
 
 ## Bild 3
@@ -33,6 +37,8 @@ Warm 3D animated style, vertical 9:16. Close-up of a phone screen held in Lina's
 
 ## Bild 4
 
+**Dazu hochladen:** Foto deiner Herztasse
+
 ```text
-Warm 3D animated style, vertical 9:16. Lina (early 20s, long wavy brown hair, cream knit sweater) and Ben (early 20s, short dark-blond hair, navy hoodie) sit close together on the sofa, look at each other and smile, nodding, warm cozy light, fairy lights, blush-pink accents. No readable text.
+Warm 3D animated style, vertical 9:16. Lina (early 20s, long wavy brown hair, cream knit sweater) and Ben (early 20s, short dark-blond hair, navy hoodie) sit close together on the sofa and smile at each other; Lina holds up her phone, its screen showing a product photo of a glossy white mug with a heart-shaped handle and a watercolor rose bouquet. Warm cozy light, fairy lights, blush-pink accents. No readable text. Keep the mug design exactly as in the uploaded reference image.
 ```
