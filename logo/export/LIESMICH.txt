@@ -1,0 +1,28 @@
+HERZBLOOM – Logo-Paket
+======================
+
+Dateien
+-------
+Herzbloom_Logo_hell.*        Logo (Symbol über Schriftzug) für dunkle Hintergründe
+Herzbloom_Logo_dunkel.*      Logo (Symbol über Schriftzug) für helle Hintergründe
+Herzbloom_Logo_quer_hell.*   Querformat (Symbol links) für dunkle Hintergründe, z. B. Shop-Header
+Herzbloom_Logo_quer_dunkel.* Querformat (Symbol links) für helle Hintergründe
+Herzbloom_Icon_hell/dunkel.* nur das Herz-Blüten-Symbol (Favicon, Wasserzeichen, Sticker)
+Herzbloom_Profilbild.png     1080x1080, für Instagram / TikTok / Etsy-Profil (rund zugeschnitten)
+
+PNG = transparenter Hintergrund, hochauflösend (Web, Social Media, Mockups)
+SVG = Vektor, beliebig skalierbar (Druck, Etiketten, Printify-Designs). Schrift ist in Pfade umgewandelt,
+      die Datei funktioniert also auch ohne installierte Schrift.
+
+Farben
+------
+Weinrot (dunkel)   #4A0F1F      Bordeaux       #7E2235
+Beere              #C2425D      Rosé           #F08DA2
+Blush              #F7C6CF      Creme          #FFF4EC
+Gold               #E2BE7A
+
+Schriften (kostenlos, auch kommerziell nutzbar – SIL Open Font License)
+-----------------------------------------------------------------------
+Logo / Überschriften: Fraunces (SemiBold 600, "bloom" kursiv)
+Fließtext / Buttons:  Manrope (Bold/ExtraBold)
+Beide gibt es kostenlos bei Google Fonts.

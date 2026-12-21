@@ -1,0 +1,11 @@
+# Zwischenstände beim Rendern
+renderer/frames/
+renderer/stills/
+renderer/audio.wav
+renderer/*.mp4
+node_modules/
+__pycache__/
+.DS_Store
+# Schlüssel gehören nie ins Repository
+.env
+*.key
