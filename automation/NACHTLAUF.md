@@ -3,7 +3,7 @@
 Diese Anleitung führt eine geplante Claude-Sitzung aus, jede Nacht gegen 02:40 Uhr (Europe/Berlin).
 Eingerichtet am 21.12.2026 auf Wunsch der Inhaberin („Automatik einrichten“).
 
-Ergebnis einer Nacht: **ein** fertiges 15-s-Video, eine Beschreibung mit Hashtags und je ein
+Ergebnis einer Nacht: **ein** fertiges Video mit 15 bis 20 s, eine Beschreibung mit Hashtags und je ein
 **Entwurf** in Buffer für TikTok und Instagram (Reel). Veröffentlicht wird nie etwas: die Inhaberin
 prüft und plant die Entwürfe selbst in Buffer.
 
@@ -44,6 +44,7 @@ in einer normalen Sitzung, nicht nachts.
 
 1. Lies `automation/VIDEO-PROMPT.md` (der Video-Auftrag der Inhaberin, verbindlich) und
    `bilder/<datum>/README.md` (Szene, Text im Video und die 4 Bild-Prompts, Bild 1–4).
+   Ganz unten steht dort der **Prompt für Claude Code**: Er ist der Auftrag für dieses Video (Ablauf, Stil, Musik, Schlusskarte).
 2. Sieh dir **jedes** Bild im Ordner an (Read-Tool). Die Dateinamen sind frei gewählt, meist von ChatGPT.
    Ordne die Bilder nach Inhalt den Prompts Bild 1–4 zu. Weitere Dateien im Ordner sind Produktfotos
    oder iPhone-Screenshots. Die darfst du als Material nutzen, aber nie mit Bildschirm-Oberfläche zeigen.
@@ -98,7 +99,10 @@ Regeln aus dem Video-Auftrag, kurz:
   Keine Stimme.
 - Höchstens 2 kurze Textzeilen gleichzeitig. Nichts Wichtiges in den unteren 20 % (y > 1536) oder
   ganz rechts (x > 920 ab y 900).
-- Keine Preise, Lieferzeiten, Bewertungen, Rabatte.
+- Keine Preise, Lieferzeiten, Bewertungen, Rabattcodes. Einzige Ausnahme: Bei Tassen steht auf der Schlusskarte klein
+  „Ab 2 Tassen 10 % sparen“ (Pärchen-Vorteil, von der Inhaberin bestätigt).
+- Länge 15 bis 20 s, etwa 18 s. Dafür in `index.html` `window.VIDEO_DUR` setzen und beim Rendern dieselbe Zahl mitgeben:
+  `VIDEO_DUR=18 ./make_video.sh …`. Sonst passt der Ton nicht zum Bild.
 - Ein Herzbloom-Produkt muss klar zu sehen sein.
 - Schluss immer mit Herzbloom-Wortmarke und kurzem Aufruf.
   Vor dem 01.01.2027 gehört auch „Shop-Eröffnung · 01.01.2027“ dazu.
@@ -121,8 +125,8 @@ Sieh dir die Übersicht an. Prüfe außerdem Standbilder mitten in jedem Überga
 Dann das ganze Video rendern, etwa 1 Minute:
 ```bash
 ./make_video.sh videos/<datum> videos/<datum>/video.mp4
-ffprobe -v error -show_entries format=duration,size -of compact videos/<datum>/video.mp4   # 15 s, ~11–13 MB
-ffmpeg -loglevel error -y -i videos/<datum>/video.mp4 -vf "fps=1,scale=270:480,tile=8x2" -frames:v 1 /tmp/kontrolle.jpg
+ffprobe -v error -show_entries format=duration,size -of compact videos/<datum>/video.mp4   # 15–20 s, höchstens ~15 MB
+ffmpeg -loglevel error -y -i videos/<datum>/video.mp4 -vf "fps=1,scale=270:480,tile=7x3" -frames:v 1 /tmp/kontrolle.jpg
 ```
 Sieh dir `/tmp/kontrolle.jpg` an. Der Ton wird mit `audio.py` erzeugt.
 Er sollte an den Schnitten Akzente haben und zum Schluss einen klaren Schlussakkord.

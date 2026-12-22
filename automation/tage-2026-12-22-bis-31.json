@@ -63,7 +63,17 @@
      "zaubertasse_warm"
     ]
    }
-  ]
+  ],
+  "regie": {
+   "ziel": "Neugier auf die Verwandlung wecken: außen eine Tasse, unter Wasser ein kleines Wunder. Der Zuschauer soll denken: „Wie haben die das gemacht?“",
+   "szenen": [
+    "Bild 1 (Herztasse schwebt über dem Wasser): Hook. Absolute Ruhe, ein Tropfen fällt, die Kamera fährt langsam heran. Dann kippt die Tasse, ein kurzer Moment Stille, und sie stürzt ins Wasser. Der Aufprall ist der erste große Schnitt.",
+    "Bild 2 (Herztasse sinkt unter Wasser): Zeitlupe. Blasen steigen in mehreren Ebenen auf, Lichtstrahlen wandern, die Tasse sinkt und dreht sich leicht. Alles klingt gedämpft.",
+    "Bild 3 (schwarze Zaubertasse unter Wasser): Verwandlung. Ein goldenes Glühen läuft über die Tasse, aus Weiß wird Schwarz, Funken und Blasen wirbeln, die Spannung steigt.",
+    "Bild 4 (Zaubertasse mit Rosen schießt aus dem Wasser): Höhepunkt. Explosion aus Tropfen, Blitz, kurzer Freeze in der Luft, die Kamera umkreist das Motiv, dann läuft die Zeit weiter."
+   ],
+   "musik": "Tiefe, ruhige Fläche, beim Eintauchen dumpf gefiltert, dann Aufbau bis zum Auftauchen mit einem kräftigen Drop."
+  }
  },
  {
   "datum": "2026-12-25",
@@ -96,7 +106,17 @@
      "herztasse"
     ]
    }
-  ]
+  ],
+  "regie": {
+   "ziel": "Weihnachtliche Wärme und Schmunzeln. Man soll Bloomy ins Herz schließen und die Herztasse als Geschenk sehen, das man nie wieder hergibt.",
+   "szenen": [
+    "Bild 1 (Bloomy schleicht zum Weihnachtsbaum): Hook. Dunkles Zimmer, nur Lichterketten. Bloomy hüpft auf Zehenspitzen im Takt ins Bild, bei jedem Schritt ein kleiner Ton.",
+    "Bild 2 (Bloomy zieht an der Schleife): Vorfreude. Die Schachtel wackelt, die Schleife löst sich in einem langen, geschwungenen Schwung quer durchs Bild und wird zum Übergang.",
+    "Bild 3 (Bloomy mit der Herztasse vor der offenen Box): Enthüllung. Der Deckel fliegt weg, warmes Licht strahlt heraus, Seidenpapier und Herzchen wirbeln hoch, Zoom auf Herzhenkel und Rosenstrauß.",
+    "Bild 4 (Bloomy umarmt die Tasse): Gefühl. Tempo raus, sanftes Wiegen, kleine Herzen steigen auf, die Lichterketten verschwimmen zu großen Bokeh-Punkten."
+   ],
+   "musik": "Verspielt und weihnachtlich: Glöckchen, Celesta, Pizzicato. Eigene Melodie, kein bekanntes Weihnachtslied."
+  }
  },
  {
   "datum": "2026-12-26",
@@ -129,7 +149,17 @@
      "zaubertasse_warm"
     ]
    }
-  ]
+  ],
+  "regie": {
+   "ziel": "Den Überraschungsmoment der Zaubertasse zeigen: ein normaler Morgen, dann ein Staunen, das man selbst verschenken will.",
+   "szenen": [
+    "Bild 1 (Lina und Ben am Küchentisch): Hook. Wie ein Filmanfang mit sanfter Parallaxe. Die Namen „Lina“ und „Ben“ erscheinen verspielt neben den Figuren. Die schwarze Tasse steht geheimnisvoll in der Mitte.",
+    "Bild 2 (Ben gießt Kakao ein): Spannung. Schneller Schnitt auf die Nahaufnahme, Dampf steigt auf, die Kamera sinkt mit dem Kakao in Richtung Tasse, der Beat wird dichter.",
+    "Bild 3 (die Rosen erscheinen): Der Wow-Moment. Das Motiv blüht von unten nach oben auf, mit Lichtkante, Funken und Blütenblättern. Kurz die Zeit anhalten.",
+    "Bild 4 (Lina staunt und umarmt Ben): Auflösung. Warmes Licht flutet das Bild, Herzen und Funken, die Kamera zieht langsam zurück, sodass die Tasse im Vordergrund gut zu sehen ist."
+   ],
+   "musik": "Warm und filmisch: Klavier und Streicher, vor der Verwandlung fast still, dann ein heller, glücklicher Einsatz."
+  }
  },
  {
   "datum": "2026-12-27",
@@ -162,7 +192,17 @@
      "zaubertasse_warm"
     ]
    }
-  ]
+  ],
+  "regie": {
+   "ziel": "Der Kontrast kalt gegen warm in einem einzigen edlen Bild. Die Zaubertasse soll wie ein Luxusprodukt wirken.",
+   "szenen": [
+    "Bild 1 (schwarze Tasse im Schnee): Hook. Kaltes Blau, Stille, Schneeflocken in mehreren Tiefen, extrem langsame Kamerafahrt. Die Tasse ist zuerst nur eine Silhouette.",
+    "Bild 2 (Dampf steigt auf, der Schnee schmilzt): Wandel. Dampf zieht durchs Bild, Tropfen glitzern, von der Tasse aus breitet sich warmes Licht aus.",
+    "Bild 3 (die Rosen erscheinen): Verwandlung. Das Blau kippt zu Gold, der Rosenstrauß erscheint mit einer wandernden Lichtkante, Schneeflocken werden zu Funken.",
+    "Bild 4 (Tasse auf dem Schneepodest): Hero-Shot. Ruhige Umkreisung, Lichtschweif über die Glasur, viel freier Raum oben für große Schrift."
+   ],
+   "musik": "Minimalistisch und kühl mit Glas- und Windklängen, beim Farbwechsel setzt ein warmer, tiefer Akkord ein."
+  }
  },
  {
   "datum": "2026-12-28",
@@ -195,7 +235,17 @@
      "herztasse"
     ]
    }
-  ]
+  ],
+  "regie": {
+   "ziel": "Gemütlichkeit, die man spürt. Und Vorfreude: nur noch vier Tage bis zur Eröffnung.",
+   "szenen": [
+    "Bild 1 (Bloomy schläft auf der Fensterbank): Hook. Blaues Morgenlicht, Bloomy atmet sichtbar, kleine „z z z“ schweben hoch und werden zu Schneeflocken.",
+    "Bild 2 (Bloomy streckt sich): Aufwachen. Sonnenstrahlen klappen wie ein Fächer auf, Bloomy federt hoch, die Farben wechseln von Blau zu Gold.",
+    "Bild 3 (Bloomy neben der dampfenden Tasse): Entdeckung. Der Dampf formt für einen Moment ein Herz, Bloomy schaut neugierig, Zoom auf den Rosenstrauß.",
+    "Bild 4 (Bloomy wärmt die Pfoten): Wohlgefühl. Langsames Wiegen, warmes Glühen, Herzchen. Dann springt ein großer Countdown „4“ ins Bild."
+   ],
+   "musik": "Kuschelig und leicht: Ukulele oder Spieluhr mit weichem Beat, beim Aufwachen ein fröhlicher Lauf nach oben."
+  }
  },
  {
   "datum": "2026-12-29",
@@ -228,7 +278,17 @@
      "herztasse"
     ]
    }
-  ]
+  ],
+  "regie": {
+   "ziel": "Ein Wiedererkennungsmoment für Paare: Einer sucht noch, der andere weiß es längst. Am Ende will man die eigenen Namen auf der Tasse sehen.",
+   "szenen": [
+    "Bild 1 (Lina scrollt am Handy): Hook. Geschenkideen fliegen als stilisierte Karten schnell am Bild vorbei, das Tempo passt zum Scrollen, Lina bleibt ratlos.",
+    "Bild 2 (Ben zeigt auf das Display): Wendung. Abrupter Stopp der Musik, alles friert ein, nur Bens Finger bewegt sich.",
+    "Bild 3 (Nahaufnahme Display mit Herztasse): Enthüllung. Die Kamera taucht ins Display ein, die Herztasse kommt groß aus dem Handy heraus. Nutze hier die 3D-Tasse und lass die Namen „Lina“ und „Ben“ Buchstabe für Buchstabe darauf entstehen.",
+    "Bild 4 (beide lächeln sich an): Gefühl. Warmes Licht, die beiden Namen schweben als Schriftzug mit Herz dazwischen über den beiden."
+   ],
+   "musik": "Moderner, lockerer Beat mit Wisch- und Klickgeräuschen, bei der Wendung kurze Stille, danach warm und fröhlich."
+  }
  },
  {
   "datum": "2026-12-30",
@@ -261,7 +321,17 @@
      "herztasse"
     ]
    }
-  ]
+  ],
+  "regie": {
+   "ziel": "Maximale Spannung vor der Eröffnung. Die Tasse wird enthüllt wie ein neues Spitzenprodukt.",
+   "szenen": [
+    "Bild 1 (nur der Herzhenkel schaut unter der Seide hervor): Hook. Fast nichts passiert, die Seide atmet leicht, ein Lichtpunkt wandert über den Henkel. Ein Herzschlag gibt den Takt.",
+    "Bild 2 (Tasse halb verdeckt): Spannung. Stoff gleitet in Zeitlupe, kurze Nahaufnahmen von Falten, Glanz und Rosen in präzisen Schnitten.",
+    "Bild 3 (die Seide fällt): Enthüllung. Die Seide wischt als Übergang durch das ganze Bild und gibt die Tasse frei, der Beat setzt voll ein.",
+    "Bild 4 (Hero-Shot auf dem Sockel): Ruhe nach dem Höhepunkt. Langsame Drehung, Lichtschweif über die Glasur, großes Wort „Übermorgen.“"
+   ],
+   "musik": "Herzschlag und Stille am Anfang, langsamer Aufbau, eleganter, kräftiger Einsatz bei der Enthüllung."
+  }
  },
  {
   "datum": "2026-12-31",
@@ -297,6 +367,16 @@
      "fotopuzzle"
     ]
    }
-  ]
+  ],
+  "regie": {
+   "ziel": "Silvesterstimmung und Countdown: Morgen geht es los. Zum ersten Mal sieht man alle drei Produkte zusammen.",
+   "szenen": [
+    "Bild 1 (Bloomy vor dem Kalender): Hook. Kalenderblätter fliegen im Takt weg, Zahlen zählen herunter, Bloomy wippt ungeduldig.",
+    "Bild 2 (Pfote streicht den Tag durch): Der Strich mit dem rosa Stift läuft groß durchs ganze Bild und wird zum Übergang.",
+    "Bild 3 (Bloomy springt, Feuerwerk): Höhepunkt. Sprung mit Federung, Feuerwerk aus Herzen im Takt der Musik, Konfetti.",
+    "Bild 4 (Bloomy zwischen allen drei Produkten): Vorstellung. Herztasse, Zaubertasse und Fotopuzzle bekommen nacheinander je einen Schlag, einen Lichtkegel und ihren Namen."
+   ],
+   "musik": "Fröhlicher Countdown-Beat, der sich steigert, Feuerwerksknalle auf den Schlag, großer Schlussakkord."
+  }
  }
 ]
