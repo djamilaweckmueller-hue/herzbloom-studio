@@ -141,8 +141,16 @@ Schreib `automation/captions/<datum>.txt` nach diesen Regeln der Inhaberin:
 - Warm, liebevoll und verspielt, Du-Form, Deutsch, 2 bis 4 kurze Sätze.
 - Erster Satz als Haken, am Ende eine Frage an die Zuschauer.
 - Höchstens 2 Emojis.
-- Nichts erfinden: keine Preise, Lieferzeiten, Bewertungen. Keinen Rabatt erwähnen; den 10-%-Satz hat
-  die Inhaberin nicht bestätigt.
+- Nichts erfinden: keine Preise, Lieferzeiten, Bewertungen. Andere Rabatte als die zwei hier nie erwähnen.
+- **Pärchen-Vorteil** (von der Inhaberin am 22.12.2026 bestätigt): Kommt eine Herztasse oder Zaubertasse vor,
+  gehört er immer in die Beschreibung, z. B. „Ab zwei Tassen sparst du automatisch 10 %.“
+  Er gilt nur für die Tassen, nicht fürs Fotopuzzle. Vor dem 01.01.2027 dazuschreiben, dass der Shop erst dann öffnet.
+- **Code ERSTE5**: nur in den Beschreibungen für den 30.12., 31.12., 01.01. und 02.01., danach nie mehr.
+  Immer mit Code und Bedingung, z. B. „Die ersten 5 Bestellungen ab dem 01.01. mit dem Code ERSTE5 bekommen
+  kostenlosen Versand.“ Nie „kostenloser Versand“ ohne diese Bedingung schreiben: sonst kostet der Versand 4,95 €.
+- **Fotopuzzle:** nie die Zahl der Werktage nennen. Wenn es um die Lieferung geht: „Unser Fotopuzzle braucht etwas
+  länger, bestell es am besten so früh wie möglich.“
+- Mit Pärchen-Vorteil oder Code dürfen es bis zu 5 kurze Sätze sein.
 - Leerzeile, dann genau 5 Hashtags, `#herzbloom` immer zuerst. Dazu passende zum Produkt und Anlass,
   z. B. `#geschenkidee #personalisiertegeschenke #pärchengeschenk #lieblingsmensch #bloomy`.
 
