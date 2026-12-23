@@ -7,8 +7,10 @@ Ergebnis einer Nacht: **ein** fertiges Video mit 15 bis 20 s, eine Beschreibung 
 **Entwurf** in Buffer für TikTok und Instagram (Reel). Veröffentlicht wird nie etwas: die Inhaberin
 prüft und plant die Entwürfe selbst in Buffer.
 
-Zur Orientierung: das Video vom 22.12. (`renderer/videos/2026-12-22/`) hat die Inhaberin freigegeben.
-Es ist die Referenz für Aufbau, Qualität und Code.
+**Seit dem 23.12.2026 folgt jedes Video dem Herzbloom-Schema** (Wunsch der Inhaberin, nach ihrem Referenzvideo):
+Hook im Vollbild → Bild oben im Rahmen, Untertitel, Piktogramme auf einer Bodenlinie → Antwort, bei der sich das
+offene Herz schließt → Schluss im Vollbild mit Folgen-Karte. Beschreibung: `automation/VIDEO-PROMPT.md`, Abschnitt
+„Das Herzbloom-Schema“. Werkzeug: `renderer/lib/schema.js`. Muster für Aufbau, Code und Ton: `renderer/videos/schema-muster/`.
 
 ## 0. Vorbereitung
 
@@ -44,7 +46,10 @@ in einer normalen Sitzung, nicht nachts.
 
 1. Lies `automation/VIDEO-PROMPT.md` (der Video-Auftrag der Inhaberin, verbindlich) und
    `bilder/<datum>/README.md` (Szene, Text im Video und die 4 Bild-Prompts, Bild 1–4).
-   Ganz unten steht dort der **Prompt für Claude Code**: Er ist der Auftrag für dieses Video (Ablauf, Stil, Musik, Schlusskarte).
+   Ganz unten steht dort der **Prompt für Claude Code**: Er ist der Auftrag für dieses Video (Schema, Drehbuch, Stil,
+   Musik, Schlusskarte). Das **DREHBUCH** darin enthält die Untertitel wörtlich, nach Phasen (HOOK, ERKLÄREN, WENDUNG,
+   ANTWORT, SCHLUSS), mit Ideen für die Piktogramme. Fehlt das Drehbuch, schreib es selbst nach dem Schema;
+   der Sprechertext der Inhaberin steckt dann wörtlich darin.
 2. Sieh dir **jedes** Bild im Ordner an (Read-Tool). Die Dateinamen sind frei gewählt, meist von ChatGPT.
    Ordne die Bilder nach Inhalt den Prompts Bild 1–4 zu. Weitere Dateien im Ordner sind Produktfotos
    oder iPhone-Screenshots. Die darfst du als Material nutzen, aber nie mit Bildschirm-Oberfläche zeigen.
@@ -66,16 +71,35 @@ was da ist, und erwähne das in der Abschlussnachricht.
 
 ## 3. Video bauen
 
-Lege in `renderer/videos/<datum>/` zwei Dateien an. `index.html` legt `assets` schon an.
+Lege in `renderer/videos/<datum>/` zwei Dateien an. `index.html` legt `assets` schon an
+(lädt `../../lib/herzbloom.js` und `../../lib/schema.js`; dort `window.VIDEO_DUR` auf die Länge setzen, 15–20 s).
 
-- `main.js`: die Szenen. Lade die Bibliothek nicht selbst; `index.html` lädt `../../lib/herzbloom.js` davor.
-- `audio.py`: Musik und Geräusche, mit `from sound import *` (siehe `renderer/videos/2026-12-22/audio.py`).
+- `main.js`: Starte mit einer Kopie von `renderer/videos/schema-muster/main.js` und ersetze alles Inhaltliche.
+- `audio.py`: Starte mit einer Kopie von `renderer/videos/schema-muster/audio.py` und baue die Musik neu.
 
-**Das Video soll jeden Tag neu und eigenständig sein, nicht das vom 22.12. mit anderen Bildern.**
-Neue Übergänge, neue Typografie-Bewegungen, eine eigene Dramaturgie passend zu Format und Idee des Tages.
-„Gib alles!“ gilt jeden Tag.
+**Aufbau immer nach dem Schema, Inhalt jeden Tag neu.** Neue Piktogramm-Animationen, eigene Effekte im Bild,
+eigene Musik passend zu Format und Idee des Tages. „Gib alles!“ gilt jeden Tag, innerhalb des Schemas.
 
-Werkzeuge in `renderer/lib/herzbloom.js`:
+So ist ein Schema-Video gebaut (alles in `renderer/lib/schema.js`):
+- `schema({ in, out, shots, caps, loop })`:
+  - `in`/`out`: Wechsel Vollbild → Rahmen und zurück, in Sekunden.
+  - `shots`: welches Bild ab wann im Rahmen steht, mit Brennpunkt `f0 → f1` in Bildpunkten und Zoom `z0 → z1`.
+    Im Rahmen ist nur ein breiter Streifen zu sehen (etwa 760 Bildpunkte hoch bei Zoom 1): Brennpunkt aufs Produkt.
+  - `caps`: Untertitel `[zeit, 'Text mit *Schlüsselwort*']`. Jeder Wechsel auf einem Schlag; Text wörtlich aus dem Drehbuch,
+    jedes „/“ ist eine neue Einblendung.
+  - `loop`: das offene Herz, `{ open, at, size, close, to, toSize, pulses }`. `open` beim Hook-Wort,
+    `close` bei der Antwort, `to` = wo es sich schließt (frei im Piktogramm-Bereich).
+- In `compose(c, t)` in dieser Reihenfolge: `stage(c, t, imgFX)`, `ground(c, t, in, out - 0.2)`, die Piktogramme,
+  `captions(c, t)`, `loopHeart(c, t)`, `followCard(c, t, t0, tTap, { sub })`, `endLine(...)`.
+- Piktogramme mit `picAt(c, t, von, bis, x, y, c => picTasse…)`: Fußpunkt (x, y) auf der Bodenlinie `S.ground`.
+  Höhe bis etwa 340 px, sonst stoßen sie an den Untertitel. Breite zwischen x 100 und 900. Beschriftung mit `label`.
+  „?“ und „!“ (`picMark`) neben das Objekt setzen, nicht darüber, sonst überdecken sie den Untertitel.
+- Im Vollbild-Schluss: `followCard` (Unterzeile z. B. „Personalisierte Geschenke“), dann `endLine` mit
+  „SHOP-ERÖFFNUNG · 01.01.2027“ (bis Silvester) und bei Tassen `endLine(..., 'Ab 2 Tassen 10 % sparen', 1425, { pill: S.red, ls: 1 })`.
+- Ton: jede Einblendung ein leises `key_click`, jedes Piktogramm ein Geräusch, beim Schließen des Herzens Glocken.
+  Die Zeiten der Untertitel stehen oben in `audio.py` als Liste, genau wie in `main.js`.
+
+Weitere Werkzeuge in `renderer/lib/herzbloom.js`:
 - Kamera und Bild: `photo(c, img, {fx, fy, s, px, py})` legt Bildpunkt (fx, fy) auf Bildschirmpunkt (px, py).
   `s = 1` heißt bildschirmbreit. Rückgabe `m`, dazu `i2c(m, x, y)` für Bild- zu Bildschirmkoordinaten,
   und `mixCam`. Die Bilder haben nur etwa 940 px Breite: Zoom über 1,3 nur in schnellen Bewegungen.
@@ -91,8 +115,8 @@ Werkzeuge in `renderer/lib/herzbloom.js`:
   Am 22.12. lief deswegen zuerst das halbe Video verschwommen.
 - Farben in `C`, Zeitfunktionen `P` und `E`. Der Takt ist frei; am 22.12. waren es 120 BPM (ein Schlag = 0,5 s).
   Schnitte auf den Schlag.
-- Neue Werkzeuge in die Bibliothek nur **hinzufügen**, nichts Bestehendes ändern: Das Video vom 22.12.
-  muss weiter gleich rendern.
+- Neue Werkzeuge in die Bibliotheken (`herzbloom.js`, `schema.js`) nur **hinzufügen**, nichts Bestehendes ändern:
+  Die Videos vom 22.12. und das Schema-Muster müssen weiter gleich rendern.
 
 Regeln aus dem Video-Auftrag, kurz:
 - Inhalt: „Idee“ gibt die Geschichte vor. Der Sprechertext wird animierter Text, in kurze Stücke geteilt.
@@ -101,22 +125,22 @@ Regeln aus dem Video-Auftrag, kurz:
   ganz rechts (x > 920 ab y 900).
 - Keine Preise, Lieferzeiten, Bewertungen, Rabattcodes. Einzige Ausnahme: Bei Tassen steht auf der Schlusskarte klein
   „Ab 2 Tassen 10 % sparen“ (Pärchen-Vorteil, von der Inhaberin bestätigt).
-- Länge 15 bis 20 s, etwa 18 s. Dafür in `index.html` `window.VIDEO_DUR` setzen und beim Rendern dieselbe Zahl mitgeben:
-  `VIDEO_DUR=18 ./make_video.sh …`. Sonst passt der Ton nicht zum Bild.
+- Länge 15 bis 20 s. Dafür nur in `index.html` `window.VIDEO_DUR` setzen; `make_video.sh` gibt die Länge selbst an den Ton weiter.
+  Für `python3 audio.py` allein: `VIDEO_DUR=<sekunden> python3 audio.py`.
 - Ein Herzbloom-Produkt muss klar zu sehen sein.
-- Schluss immer mit Herzbloom-Wortmarke und kurzem Aufruf.
+- Schluss immer im Vollbild mit Folgen-Karte (Herzbloom-Profilbild und Name) und kurzem Aufruf.
   Vor dem 01.01.2027 gehört auch „Shop-Eröffnung · 01.01.2027“ dazu.
 
 ## 4. Prüfen und rendern
 
 ```bash
 cd renderer
-VIDEO=videos/<datum> node render.js stills 0.3,1.2,2.4,3.5,4.8,6,7.2,8.4,9.6,10.8,12,13.2,14.6
+VIDEO=videos/<datum> node render.js stills 0.3,1.5,2.6,3.2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18.5
 python3 ../automation/tagesvideo.py bogen <datum>     # Übersicht nach /tmp/bogen-<datum>-*.jpg
 ```
 
 Sieh dir die Übersicht an. Prüfe außerdem Standbilder mitten in jedem Übergang. Erst weiter, wenn alles stimmt:
-- Text gut lesbar und nirgends abgeschnitten.
+- Text gut lesbar und nirgends abgeschnitten. Kein Piktogramm, „?“ oder Deckel ragt in den Untertitel.
 - Keine schwarzen Ränder.
 - Nichts verschwommen außerhalb der Übergänge.
 - Das Produkt ist gut zu sehen.

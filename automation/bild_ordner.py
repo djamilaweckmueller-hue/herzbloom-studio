@@ -69,25 +69,47 @@ def figuren_tipps(tag):
 FESTER_TEIL = ("Erstelle ein dynamisches 15-20 Sekunden-Motion-Graphics-Video, das zeigt, was für ein unglaublicher "
                "Motion-Designer du bist – so, als wäre es dein Showreel für deine Bewerbung für einen shop. Gib alles!")
 
+# Tonfall je Format. Der Aufbau ist seit dem 23.12.2026 für alle Formate gleich: das Herzbloom-Schema.
 STIL = {
-    "Apple-Style": "Apple-Style: ruhig, edel, das Produkt ist der Star. Viel Dunkelheit und gezieltes Licht, große, klare "
-                   "Schrift, viel freier Raum, Zeitlupe und präzise Schnitte. Wenige Effekte, dafür perfekt ausgeführt.",
-    "Teddy-Serie": "Teddy-Serie mit Bloomy: verspielt, warm, kuschelig. Die Figur steht im Mittelpunkt. Bewegungen federn "
-                   "weich nach, kleine Herzchen, liebevolle Überraschungen, runde Übergänge.",
-    "KI-Avatar-Serie": "KI-Avatar-Serie: ein Mini-Film in 4 Bildern mit Anfang, Wendung und Gefühl. Filmische Kamerafahrten, "
-                       "Tiefe durch Parallaxe, Untertitel-Text passend zur Geschichte.",
+    "Apple-Style": "Apple-Style: ruhig und edel, das Produkt ist der Star. Ruhiger Takt (etwa 100 BPM, eine Einblendung "
+                   "pro Schlag), viel Luft, wenige und perfekt gezeichnete Piktogramme, im Rahmen langsame Kamerafahrten "
+                   "und gezieltes Licht.",
+    "Teddy-Serie": "Teddy-Serie mit Bloomy: verspielt, warm, kuschelig. Bloomy als Teddy-Piktogramm, federnde Bewegungen, "
+                   "Herzchen, kleine Überraschungen, etwa 120 BPM.",
+    "KI-Avatar-Serie": "KI-Avatar-Serie: ein Mini-Film mit Anfang, Wendung und Gefühl. Lina und Ben als Strichfiguren wie im "
+                       "Referenzvideo, mit Sprechblasen, Fragezeichen und Herzen, etwa 110 BPM.",
 }
-ZEITEN = ["0–4 s", "4–7,5 s", "7,5–11,5 s", "11,5–15 s"]
+PHASEN = {
+    "HOOK": "Vollbild, Bild 1, etwa 0–3 s",
+    "ERKLÄREN": "Rahmen, Bild 1 → 2",
+    "WENDUNG": "Rahmen, Bild 2 → 3",
+    "ANTWORT": "Rahmen, Bild 3 → 4",
+    "NEUE FRAGE": "Rahmen, Bild 4",
+    "SCHLUSS": "Vollbild, Bild 4, die letzten 3–4 s",
+}
+SCHEMA = [
+    "SCHEMA (gilt für jedes Herzbloom-Video, nach dem Referenzvideo der Inhaberin)",
+    "Baue das Video mit renderer/lib/schema.js. Muster: renderer/videos/schema-muster/ (Code, Ton, Zeitplan).",
+    "1. HOOK im Vollbild: Bild 1 füllt den Bildschirm, darüber große weiße Untertitel. Eine Frage oder Behauptung, "
+    "die neugierig macht. Dabei zeichnet sich ein rotes, offenes Herz: Die Frage ist offen.",
+    "2. ERKLÄR-LAYOUT: Das Bild schrumpft in einen abgerundeten Rahmen oben, das offene Herz wandert in seine Ecke. "
+    "Darunter große Untertitel auf Creme, darunter schwarze Piktogramme auf einer gezeichneten Bodenlinie mit kleiner "
+    "grauer Beschriftung. Im Rahmen wechseln die Bilder mit der Geschichte, mit Kamerafahrt, harten Schnitten und Effekten.",
+    "3. OFFENE FRAGEN: Jeder Satz macht neugierig auf den nächsten. Die Auflösung kommt erst spät.",
+    "4. ANTWORT: Das offene Herz fliegt herbei und schließt sich, mit Herzchen-Explosion und Klang.",
+    "5. SCHLUSS im Vollbild: Bild 4 groß, Aufruf in Untertiteln, die Folgen-Karte von Herzbloom fällt herein und wird angetippt.",
+    "Untertitel: 1 bis 3 Wörter pro Einblendung, ein Schlüsselwort in Weinrot, neue Einblendung auf dem Schlag der Musik.",
+]
 
 
 def claude_prompt(tag):
-    """Fertiger Prompt für Claude Code: fester Teil + Content-Idee des Tages + alles für ein Werbevideo."""
+    """Fertiger Prompt für Claude Code: fester Teil + Schema + Inhalt des Tages."""
     d = tag["datum"]
     regie = tag.get("regie", {})
     tasse = any("tasse" in r for c in tag["clips"] for r in c["ref"])
     szenen = regie.get("szenen") or [f"Bild {n}: Szene aus Bild {n}, passend zur Idee." for n in range(1, 5)]
-    schluss = ["Herzbloom-Logo (aus logo/export/)"]
-    schluss.append("„Shop-Eröffnung · 01.01.2027“" if d < "2027-01-01" else "kurzer Aufruf „Jetzt bei Herzbloom“")
+    schluss = ["Folgen-Karte mit dem Herzbloom-Profilbild"]
+    schluss.append("Zeile „Shop-Eröffnung · 01.01.2027“" if d < "2027-01-01" else "kurzer Aufruf „Jetzt bei Herzbloom“")
     if tasse:
         schluss.append("kleine Zeile „Ab 2 Tassen 10 % sparen“")
     z = [FESTER_TEIL, "",
@@ -98,22 +120,31 @@ def claude_prompt(tag):
          f"Content-Idee: {tag['idee']}"]
     if regie.get("ziel"):
         z.append(f"Ziel: {regie['ziel']}")
-    z += ["", "MATERIAL",
+    z += ["", *SCHEMA,
+          "", "MATERIAL",
           f"Die 4 Bilder liegen im Ordner bilder/{d}/ (Repository herzbloom-studio). Sieh dir jedes Bild zuerst an und ordne "
-          "es nach Inhalt Bild 1 bis 4 zu. Animiere sie wirklich: freistellen, Ebenen, Parallaxe, Licht, Partikel. "
-          "Keine einfache Diashow. Produkt und Figuren dürfen sich dabei nicht verändern.",
+          "es nach Inhalt Bild 1 bis 4 zu. Im Rahmen ist meist nur ein breiter Ausschnitt zu sehen: Wähle ihn so, dass "
+          "Produkt und Figuren drin sind. Produkt und Figuren dürfen sich nicht verändern.",
           "", "STIL", STIL.get(tag["format"], tag["format"]),
-          "Marke: Farben Creme, Blushrosa und Weinrot, Schriften und Herzen wie im ersten Herzbloom-Video.",
-          "", "ABLAUF (etwa 18 Sekunden, Zeiten dürfen leicht abweichen)"]
-    z += [f"{t}: {s}" for t, s in zip(ZEITEN, szenen)]
-    z += ["15–18 s: Schlusskarte mit " + ", ".join(schluss) + ". Das Produkt bleibt sichtbar.",
-          "In den ersten 2 Sekunden muss etwas passieren, das zum Weiterschauen zwingt. Jeder Übergang ist anders und "
-          "entsteht aus dem Bild heraus.",
-          "", "TEXT IM VIDEO (wörtlich, in kurze Stücke geteilt, animiert im Takt)",
-          f"„{tag['sprecher']}“",
-          "Höchstens 2 kurze Zeilen gleichzeitig, auf dem Handy gut lesbar. Keine Sprecherstimme.",
+          "Marke: Farben Creme, Blushrosa und Weinrot, Schriften wie im Muster.",
+          "", "DREHBUCH (Untertitel wörtlich; „/“ = neue Einblendung, *Wort* = Schlüsselwort in Weinrot)"]
+    if tag.get("skript"):
+        for phase, text, picto in tag["skript"]:
+            z.append(f"{phase} ({PHASEN.get(phase, 'Rahmen')}): {text}")
+            if picto and not picto.startswith("keins (Vollbild); das offene Herz") and phase != "SCHLUSS":
+                z.append(f"   Piktogramm: {picto}")
+            elif picto.startswith("keins"):
+                z.append("   " + picto.split("; ", 1)[1][0].upper() + picto.split("; ", 1)[1][1:] + ".")
+    else:
+        z += [f"Schreib das Drehbuch selbst nach dem Schema. Der Text der Inhaberin steht darin wörtlich: „{tag['sprecher']}“",
+              "Vorne eine Hook-Frage, dann Sätze, die neugierig machen, die Antwort erst spät."]
+    z += [f"Schlusskarte: {', '.join(schluss)}.",
+          "", "IM BILD (was im Rahmen passiert)"]
+    z += [f"- {s}" for s in szenen]
+    z += ["In den ersten 2 Sekunden muss etwas passieren, das zum Weiterschauen zwingt.",
           "", "TON", (regie["musik"] + " " if regie.get("musik") else "") +
-          "Selbst erzeugte Musik und Soundeffekte, genau auf Schnitte und Bewegungen gesetzt. Keine fremde Musik.",
+          "Selbst erzeugte Musik und Soundeffekte, genau auf Schnitte, Untertitel und Piktogramme gesetzt "
+          "(leises Klicken bei jeder Einblendung, Klang beim Schließen des Herzens). Keine fremde Musik, keine Stimme.",
           "", "TECHNIK UND REGELN",
           "- Hochformat 1080×1920, 30 fps, MP4 mit Ton, 15 bis 20 Sekunden, höchstens etwa 15 MB.",
           "- Nichts Wichtiges in die unteren 20 % und an den rechten Rand, dort liegen die Knöpfe von TikTok und Instagram.",
@@ -121,8 +152,8 @@ def claude_prompt(tag):
           "- Arbeite mit dem Renderer in renderer/ und halte dich an automation/VIDEO-PROMPT.md.",
           "- Keine kostenpflichtigen Dienste.",
           "", "BEVOR DU FERTIG BIST",
-          "Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts ungewollt "
-          "unscharf, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video."]
+          "Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den "
+          "Untertitel, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video."]
     return "\n".join(z)
 
 
@@ -137,6 +168,8 @@ def readme_tag(tag):
     if any(c["ref"] for c in tag["clips"]):
         schritte.append("Über jedem Prompt steht mit 📎, welches Produktfoto du in ChatGPT **zusammen mit dem Prompt** hochlädst. "
                         "Nimm dafür dein eigenes Produktfoto, damit das Design genau stimmt.")
+    schritte.append("Neues Schema seit 23.12.: Im Video steht das Bild meist in einem breiten Rahmen. Achte darauf, dass "
+                    "Produkt und Figuren in der Bildmitte sind und nicht am oberen oder unteren Rand.")
     schritte += figuren_tipps(tag)
     schritte.append("Lade die 4 Bilder hier in diesen Ordner hoch: oben rechts **Add file → Upload files**, "
                     "dann unten **Commit changes**. Am besten heißen sie `1`, `2`, `3`, `4`; "

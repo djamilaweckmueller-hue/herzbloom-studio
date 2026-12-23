@@ -30,6 +30,38 @@
      "herztasse"
     ]
    }
+  ],
+  "skript": [
+   [
+    "HOOK",
+    "Diese *Box* / *wackelt* / seit heute / Morgen. / Keiner weiß, / *warum*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „warum“"
+   ],
+   [
+    "ERKLÄREN",
+    "Drinnen: / eine *Tasse* / mit *Herz*-Henkel. / Aber Tassen / *wackeln* nicht.",
+    "Geschenkbox, daneben Tasse (Herz-Henkel wird rot), Box zittert, rotes „?“"
+   ],
+   [
+    "WENDUNG",
+    "Also haben wir / *reingeschaut* … / und da war / *jemand*. / *Klein*. / *Flauschig*. / Mit *Schleife*.",
+    "Deckel hebt sich, Augen im Spalt, Teddy taucht auf, rotes „!“, rote Schleife"
+   ],
+   [
+    "ANTWORT",
+    "Er sagt: / *Hallo!* / Das ist / *Bloomy*.",
+    "Teddy winkt, Sprechblase „Hallo!“; das Herz fliegt herbei und schließt sich"
+   ],
+   [
+    "NEUE FRAGE",
+    "Ab heute / wohnt er bei / *Herzbloom* / und hat / ganz viel *vor*. / Was *genau*?",
+    "Haus mit Herzfenster, Teddy hüpft hinein; Kalender „01.01.“, rotes „?“"
+   ],
+   [
+    "SCHLUSS",
+    "*Folge* Bloomy, / dann verpasst / du *nichts*.",
+    "Folgen-Karte"
+   ]
   ]
  },
  {
@@ -73,7 +105,34 @@
     "Bild 4 (Zaubertasse mit Rosen schießt aus dem Wasser): Höhepunkt. Explosion aus Tropfen, Blitz, kurzer Freeze in der Luft, die Kamera umkreist das Motiv, dann läuft die Zeit weiter."
    ],
    "musik": "Tiefe, ruhige Fläche, beim Eintauchen dumpf gefiltert, dann Aufbau bis zum Auftauchen mit einem kräftigen Drop."
-  }
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Was passiert, / wenn diese *Tasse* / ins *Wasser* fällt?",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Wasser“"
+   ],
+   [
+    "ERKLÄREN",
+    "Weiß. / Mit *Herz*-Henkel. / Ein Tropfen … / und *platsch*.",
+    "Tasse mit Herz-Henkel (Henkel rot), ein Tropfen fällt, Wellenlinien"
+   ],
+   [
+    "WENDUNG",
+    "Sie sinkt. / *Tiefer*. / Und dann / wird sie *schwarz*.",
+    "Tasse sinkt unter die Wellenlinie, Blasen steigen; rotes „?“"
+   ],
+   [
+    "ANTWORT",
+    "Manche *Geschenke* / zeigen erst, / was in ihnen *steckt*, / wenn es *warm* wird.",
+    "Tasse mit Dampf, rotes Herz erscheint auf ihr, Beschriftung ZAUBERTASSE; das Herz schließt sich bei „warm“"
+   ],
+   [
+    "SCHLUSS",
+    "*Herzbloom*. / Ab dem / *ersten Januar*.",
+    "Folgen-Karte"
+   ]
+  ]
  },
  {
   "datum": "2026-12-25",
@@ -116,7 +175,34 @@
     "Bild 4 (Bloomy umarmt die Tasse): Gefühl. Tempo raus, sanftes Wiegen, kleine Herzen steigen auf, die Lichterketten verschwimmen zu großen Bokeh-Punkten."
    ],
    "musik": "Verspielt und weihnachtlich: Glöckchen, Celesta, Pizzicato. Eigene Melodie, kein bekanntes Weihnachtslied."
-  }
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Psst … / Mitten in der *Nacht* / schleicht Bloomy / zum *Baum*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Baum“"
+   ],
+   [
+    "ERKLÄREN",
+    "Da liegt / ein *Päckchen*. / Mit Schleife. / Für *wen*?",
+    "Weihnachtsbaum, kleiner Teddy, Geschenk mit roter Schleife, rotes „?“"
+   ],
+   [
+    "WENDUNG",
+    "Er zieht … / und *zieht* … / *Plopp!*",
+    "Schleife löst sich, Deckel fliegt weg"
+   ],
+   [
+    "ANTWORT",
+    "Eine *Herztasse*. / Bloomy hat / sein erstes / *Weihnachtsgeschenk* / bekommen – / und will es / *nie wieder* / hergeben.",
+    "Tasse mit rotem Herz-Henkel, Teddy drückt sie an sich, Herzchen; das Herz schließt sich bei „Herztasse“"
+   ],
+   [
+    "SCHLUSS",
+    "Frohe *Weihnachten* / von *Herzbloom*.",
+    "Folgen-Karte"
+   ]
+  ]
  },
  {
   "datum": "2026-12-26",
@@ -159,7 +245,34 @@
     "Bild 4 (Lina staunt und umarmt Ben): Auflösung. Warmes Licht flutet das Bild, Herzen und Funken, die Kamera zieht langsam zurück, sodass die Tasse im Vordergrund gut zu sehen ist."
    ],
    "musik": "Warm und filmisch: Klavier und Streicher, vor der Verwandlung fast still, dann ein heller, glücklicher Einsatz."
-  }
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Diese *schwarze* Tasse / hat ein / *Geheimnis*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Geheimnis“"
+   ],
+   [
+    "ERKLÄREN",
+    "Das sind / *Lina* / und *Ben*. / Ein ganz / *normaler* / Weihnachtsmorgen –",
+    "zwei Figuren wie im Referenzvideo (Beschriftung LINA, BEN), schwarze Tasse zwischen ihnen"
+   ],
+   [
+    "WENDUNG",
+    "Ben gießt / *Kakao* ein … / bis die Tasse / *warm* wird.",
+    "Kanne, Tropfen, Dampf steigt; über Lina ein rotes „?“"
+   ],
+   [
+    "ANTWORT",
+    "*Rosen*. / Einfach / *aufgeblüht*.",
+    "rotes Herz blüht auf der Tasse auf, über Lina ein „!“, Herz zwischen den Figuren; das Herz schließt sich bei „Rosen“"
+   ],
+   [
+    "SCHLUSS",
+    "Ab dem / *ersten Januar* / bei *Herzbloom*.",
+    "Folgen-Karte"
+   ]
+  ]
  },
  {
   "datum": "2026-12-27",
@@ -202,7 +315,34 @@
     "Bild 4 (Tasse auf dem Schneepodest): Hero-Shot. Ruhige Umkreisung, Lichtschweif über die Glasur, viel freier Raum oben für große Schrift."
    ],
    "musik": "Minimalistisch und kühl mit Glas- und Windklängen, beim Farbwechsel setzt ein warmer, tiefer Akkord ein."
-  }
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Eine *schwarze* Tasse. / Im *Schnee*. / Warum?",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Warum“"
+   ],
+   [
+    "ERKLÄREN",
+    "Draußen / *Schnee*. / Drinnen / *Wärme*.",
+    "Schneeflocke links, Tasse mit Dampf rechts, Beschriftung DRAUSSEN und DRINNEN"
+   ],
+   [
+    "WENDUNG",
+    "Der Schnee / *schmilzt* … / und die Tasse / *verändert* sich.",
+    "Tropfen fallen, die Tasse füllt sich von unten mit Rot"
+   ],
+   [
+    "ANTWORT",
+    "Und dann / zeigt sich, / was in ihr / *steckt*.",
+    "Tasse mit rotem Herz und Funkeln, Beschriftung ROSENSTRAUSS; das Herz schließt sich bei „steckt“"
+   ],
+   [
+    "SCHLUSS",
+    "Die *Zaubertasse* / von *Herzbloom*.",
+    "Folgen-Karte"
+   ]
+  ]
  },
  {
   "datum": "2026-12-28",
@@ -245,7 +385,34 @@
     "Bild 4 (Bloomy wärmt die Pfoten): Wohlgefühl. Langsames Wiegen, warmes Glühen, Herzchen. Dann springt ein großer Countdown „4“ ins Bild."
    ],
    "musik": "Kuschelig und leicht: Ukulele oder Spieluhr mit weichem Beat, beim Aufwachen ein fröhlicher Lauf nach oben."
-  }
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Bloomy hat / ein *Geheimnis* / für kalte *Morgen*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Geheimnis“"
+   ],
+   [
+    "ERKLÄREN",
+    "Draußen: / *Schnee*. / Bloomy: / *müde*.",
+    "Schneeflocken, Teddy schläft, Sprechblase „Zzz“"
+   ],
+   [
+    "WENDUNG",
+    "Dann *riecht* er / etwas … / *Warmes*.",
+    "Dampflinien ziehen von der Tasse zum Teddy, rotes „!“"
+   ],
+   [
+    "ANTWORT",
+    "Bloomy hat / *herausgefunden*: / Mit der / *richtigen* Tasse / ist jeder Morgen / *gemütlich*.",
+    "Teddy hält die Tasse mit rotem Herz-Henkel, Dampf, Herzchen; das Herz schließt sich bei „richtigen Tasse“"
+   ],
+   [
+    "SCHLUSS",
+    "Noch *vier* Tage / bis Herzbloom / *öffnet*.",
+    "Folgen-Karte"
+   ]
+  ]
  },
  {
   "datum": "2026-12-29",
@@ -288,7 +455,34 @@
     "Bild 4 (beide lächeln sich an): Gefühl. Warmes Licht, die beiden Namen schweben als Schriftzug mit Herz dazwischen über den beiden."
    ],
    "musik": "Moderner, lockerer Beat mit Wisch- und Klickgeräuschen, bei der Wendung kurze Stille, danach warm und fröhlich."
-  }
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Lina scrollt / und scrollt / und *scrollt* …",
+    "keins (Vollbild); das offene Herz öffnet sich beim dritten „scrollt“"
+   ],
+   [
+    "ERKLÄREN",
+    "Sie sucht / schon das / nächste *Geschenk*. / Aber *welches*?",
+    "Handy wie im Referenzvideo mit laufenden Zeilen, Figur Lina mit rotem „?“"
+   ],
+   [
+    "WENDUNG",
+    "Da kommt *Ben* / und zeigt / auf *eins*.",
+    "zweite Figur, gezeichneter Pfeil aufs Handy, auf dem Handy eine Tasse"
+   ],
+   [
+    "ANTWORT",
+    "Ben weiß genau, / welche *Tasse* / es sein soll – / mit ihren / *beiden Namen* / drauf.",
+    "Tasse mit „LINA + BEN“, Herz zwischen den Figuren; das Herz schließt sich bei „beiden Namen“"
+   ],
+   [
+    "SCHLUSS",
+    "Eure *Namen*. / Eure *Tasse*. / Bei *Herzbloom*.",
+    "Folgen-Karte"
+   ]
+  ]
  },
  {
   "datum": "2026-12-30",
@@ -331,7 +525,34 @@
     "Bild 4 (Hero-Shot auf dem Sockel): Ruhe nach dem Höhepunkt. Langsame Drehung, Lichtschweif über die Glasur, großes Wort „Übermorgen.“"
    ],
    "musik": "Herzschlag und Stille am Anfang, langsamer Aufbau, eleganter, kräftiger Einsatz bei der Enthüllung."
-  }
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Was liegt / unter der / *Seide*?",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Seide“"
+   ],
+   [
+    "ERKLÄREN",
+    "Man sieht / nur einen / *Henkel*. / In *Herzform*.",
+    "Tuch als weicher Hügel, ein roter Herz-Henkel schaut heraus"
+   ],
+   [
+    "WENDUNG",
+    "Manche Dinge / muss man / *langsam* / enthüllen.",
+    "das Tuch rutscht Stück für Stück herunter"
+   ],
+   [
+    "ANTWORT",
+    "Die *Herztasse* / von *Herzbloom*.",
+    "Tasse ganz zu sehen, Funkeln; das Herz schließt sich bei „Herztasse“"
+   ],
+   [
+    "SCHLUSS",
+    "*Übermorgen*.",
+    "Folgen-Karte"
+   ]
+  ]
  },
  {
   "datum": "2026-12-31",
@@ -377,6 +598,33 @@
     "Bild 4 (Bloomy zwischen allen drei Produkten): Vorstellung. Herztasse, Zaubertasse und Fotopuzzle bekommen nacheinander je einen Schlag, einen Lichtkegel und ihren Namen."
    ],
    "musik": "Fröhlicher Countdown-Beat, der sich steigert, Feuerwerksknalle auf den Schlag, großer Schlussakkord."
-  }
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Bloomy *zählt*. / Seit *Tagen*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Tagen“"
+   ],
+   [
+    "ERKLÄREN",
+    "Bloomy zählt / die *Tage*. / Strich … / für *Strich*.",
+    "Kalender, Striche werden gezogen"
+   ],
+   [
+    "WENDUNG",
+    "Heute ist / der *letzte*. / Und *morgen* …?",
+    "Kalender 31.12. wird durchgestrichen, Feuerwerk, rotes „?“"
+   ],
+   [
+    "ANTWORT",
+    "Morgen öffnet / *Herzbloom* – / mit *Herztasse*, / *Zaubertasse* / und *Fotopuzzle*.",
+    "drei Silhouetten nacheinander mit Beschriftung: Tasse mit Herz-Henkel, schwarze Tasse mit Dampf, Puzzleteil; das Herz schließt sich bei „Herzbloom“"
+   ],
+   [
+    "SCHLUSS",
+    "Guten *Rutsch*! / Bis *morgen*.",
+    "Folgen-Karte"
+   ]
+  ]
  }
 ]

@@ -8,7 +8,8 @@
 
 1. Mach in ChatGPT die 4 Bilder nacheinander, Bild 1 bis Bild 4 (Kopier-Knopf oben rechts im grauen Kasten). Aus den 4 Bildern baut Claude mit dem Prompt ganz unten ein 15- bis 20-Sekunden-Motion-Design-Video.
 2. Über jedem Prompt steht mit 📎, welches Produktfoto du in ChatGPT **zusammen mit dem Prompt** hochlädst. Nimm dafür dein eigenes Produktfoto, damit das Design genau stimmt.
-3. Lade die 4 Bilder hier in diesen Ordner hoch: oben rechts **Add file → Upload files**, dann unten **Commit changes**. Am besten heißen sie `1`, `2`, `3`, `4`; sonst ordne ich sie nach Inhalt zu.
+3. Neues Schema seit 23.12.: Im Video steht das Bild meist in einem breiten Rahmen. Achte darauf, dass Produkt und Figuren in der Bildmitte sind und nicht am oberen oder unteren Rand.
+4. Lade die 4 Bilder hier in diesen Ordner hoch: oben rechts **Add file → Upload files**, dann unten **Commit changes**. Am besten heißen sie `1`, `2`, `3`, `4`; sonst ordne ich sie nach Inhalt zu.
 
 ## Bild 1
 
@@ -55,27 +56,43 @@ Produkt: Herztasse „Rosenstrauß“
 Content-Idee: Ein blushrosa Seidentuch gleitet in Zeitlupe von der Herztasse und gibt sie frei.
 Ziel: Maximale Spannung vor der Eröffnung. Die Tasse wird enthüllt wie ein neues Spitzenprodukt.
 
+SCHEMA (gilt für jedes Herzbloom-Video, nach dem Referenzvideo der Inhaberin)
+Baue das Video mit renderer/lib/schema.js. Muster: renderer/videos/schema-muster/ (Code, Ton, Zeitplan).
+1. HOOK im Vollbild: Bild 1 füllt den Bildschirm, darüber große weiße Untertitel. Eine Frage oder Behauptung, die neugierig macht. Dabei zeichnet sich ein rotes, offenes Herz: Die Frage ist offen.
+2. ERKLÄR-LAYOUT: Das Bild schrumpft in einen abgerundeten Rahmen oben, das offene Herz wandert in seine Ecke. Darunter große Untertitel auf Creme, darunter schwarze Piktogramme auf einer gezeichneten Bodenlinie mit kleiner grauer Beschriftung. Im Rahmen wechseln die Bilder mit der Geschichte, mit Kamerafahrt, harten Schnitten und Effekten.
+3. OFFENE FRAGEN: Jeder Satz macht neugierig auf den nächsten. Die Auflösung kommt erst spät.
+4. ANTWORT: Das offene Herz fliegt herbei und schließt sich, mit Herzchen-Explosion und Klang.
+5. SCHLUSS im Vollbild: Bild 4 groß, Aufruf in Untertiteln, die Folgen-Karte von Herzbloom fällt herein und wird angetippt.
+Untertitel: 1 bis 3 Wörter pro Einblendung, ein Schlüsselwort in Weinrot, neue Einblendung auf dem Schlag der Musik.
+
 MATERIAL
-Die 4 Bilder liegen im Ordner bilder/2026-12-30/ (Repository herzbloom-studio). Sieh dir jedes Bild zuerst an und ordne es nach Inhalt Bild 1 bis 4 zu. Animiere sie wirklich: freistellen, Ebenen, Parallaxe, Licht, Partikel. Keine einfache Diashow. Produkt und Figuren dürfen sich dabei nicht verändern.
+Die 4 Bilder liegen im Ordner bilder/2026-12-30/ (Repository herzbloom-studio). Sieh dir jedes Bild zuerst an und ordne es nach Inhalt Bild 1 bis 4 zu. Im Rahmen ist meist nur ein breiter Ausschnitt zu sehen: Wähle ihn so, dass Produkt und Figuren drin sind. Produkt und Figuren dürfen sich nicht verändern.
 
 STIL
-Apple-Style: ruhig, edel, das Produkt ist der Star. Viel Dunkelheit und gezieltes Licht, große, klare Schrift, viel freier Raum, Zeitlupe und präzise Schnitte. Wenige Effekte, dafür perfekt ausgeführt.
-Marke: Farben Creme, Blushrosa und Weinrot, Schriften und Herzen wie im ersten Herzbloom-Video.
+Apple-Style: ruhig und edel, das Produkt ist der Star. Ruhiger Takt (etwa 100 BPM, eine Einblendung pro Schlag), viel Luft, wenige und perfekt gezeichnete Piktogramme, im Rahmen langsame Kamerafahrten und gezieltes Licht.
+Marke: Farben Creme, Blushrosa und Weinrot, Schriften wie im Muster.
 
-ABLAUF (etwa 18 Sekunden, Zeiten dürfen leicht abweichen)
-0–4 s: Bild 1 (nur der Herzhenkel schaut unter der Seide hervor): Hook. Fast nichts passiert, die Seide atmet leicht, ein Lichtpunkt wandert über den Henkel. Ein Herzschlag gibt den Takt.
-4–7,5 s: Bild 2 (Tasse halb verdeckt): Spannung. Stoff gleitet in Zeitlupe, kurze Nahaufnahmen von Falten, Glanz und Rosen in präzisen Schnitten.
-7,5–11,5 s: Bild 3 (die Seide fällt): Enthüllung. Die Seide wischt als Übergang durch das ganze Bild und gibt die Tasse frei, der Beat setzt voll ein.
-11,5–15 s: Bild 4 (Hero-Shot auf dem Sockel): Ruhe nach dem Höhepunkt. Langsame Drehung, Lichtschweif über die Glasur, großes Wort „Übermorgen.“
-15–18 s: Schlusskarte mit Herzbloom-Logo (aus logo/export/), „Shop-Eröffnung · 01.01.2027“, kleine Zeile „Ab 2 Tassen 10 % sparen“. Das Produkt bleibt sichtbar.
-In den ersten 2 Sekunden muss etwas passieren, das zum Weiterschauen zwingt. Jeder Übergang ist anders und entsteht aus dem Bild heraus.
+DREHBUCH (Untertitel wörtlich; „/“ = neue Einblendung, *Wort* = Schlüsselwort in Weinrot)
+HOOK (Vollbild, Bild 1, etwa 0–3 s): Was liegt / unter der / *Seide*?
+   Das offene Herz öffnet sich bei „Seide“.
+ERKLÄREN (Rahmen, Bild 1 → 2): Man sieht / nur einen / *Henkel*. / In *Herzform*.
+   Piktogramm: Tuch als weicher Hügel, ein roter Herz-Henkel schaut heraus
+WENDUNG (Rahmen, Bild 2 → 3): Manche Dinge / muss man / *langsam* / enthüllen.
+   Piktogramm: das Tuch rutscht Stück für Stück herunter
+ANTWORT (Rahmen, Bild 3 → 4): Die *Herztasse* / von *Herzbloom*.
+   Piktogramm: Tasse ganz zu sehen, Funkeln; das Herz schließt sich bei „Herztasse“
+SCHLUSS (Vollbild, Bild 4, die letzten 3–4 s): *Übermorgen*.
+Schlusskarte: Folgen-Karte mit dem Herzbloom-Profilbild, Zeile „Shop-Eröffnung · 01.01.2027“, kleine Zeile „Ab 2 Tassen 10 % sparen“.
 
-TEXT IM VIDEO (wörtlich, in kurze Stücke geteilt, animiert im Takt)
-„Manche Dinge muss man langsam enthüllen. Die Herztasse von Herzbloom. Übermorgen.“
-Höchstens 2 kurze Zeilen gleichzeitig, auf dem Handy gut lesbar. Keine Sprecherstimme.
+IM BILD (was im Rahmen passiert)
+- Bild 1 (nur der Herzhenkel schaut unter der Seide hervor): Hook. Fast nichts passiert, die Seide atmet leicht, ein Lichtpunkt wandert über den Henkel. Ein Herzschlag gibt den Takt.
+- Bild 2 (Tasse halb verdeckt): Spannung. Stoff gleitet in Zeitlupe, kurze Nahaufnahmen von Falten, Glanz und Rosen in präzisen Schnitten.
+- Bild 3 (die Seide fällt): Enthüllung. Die Seide wischt als Übergang durch das ganze Bild und gibt die Tasse frei, der Beat setzt voll ein.
+- Bild 4 (Hero-Shot auf dem Sockel): Ruhe nach dem Höhepunkt. Langsame Drehung, Lichtschweif über die Glasur, großes Wort „Übermorgen.“
+In den ersten 2 Sekunden muss etwas passieren, das zum Weiterschauen zwingt.
 
 TON
-Herzschlag und Stille am Anfang, langsamer Aufbau, eleganter, kräftiger Einsatz bei der Enthüllung. Selbst erzeugte Musik und Soundeffekte, genau auf Schnitte und Bewegungen gesetzt. Keine fremde Musik.
+Herzschlag und Stille am Anfang, langsamer Aufbau, eleganter, kräftiger Einsatz bei der Enthüllung. Selbst erzeugte Musik und Soundeffekte, genau auf Schnitte, Untertitel und Piktogramme gesetzt (leises Klicken bei jeder Einblendung, Klang beim Schließen des Herzens). Keine fremde Musik, keine Stimme.
 
 TECHNIK UND REGELN
 - Hochformat 1080×1920, 30 fps, MP4 mit Ton, 15 bis 20 Sekunden, höchstens etwa 15 MB.
@@ -85,5 +102,5 @@ TECHNIK UND REGELN
 - Keine kostenpflichtigen Dienste.
 
 BEVOR DU FERTIG BIST
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts ungewollt unscharf, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```

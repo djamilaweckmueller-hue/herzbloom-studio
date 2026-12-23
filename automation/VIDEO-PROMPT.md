@@ -16,21 +16,78 @@ Den vollständigen Prompt für jeden Tag baut `automation/bild_ordner.py`. Er st
 Sie hat ausdrücklich erlaubt, den Prompt für manche Videos anzupassen. Der Kern bleibt immer gleich:
 **ein dynamisches Motion-Graphics-Video mit 15 bis 20 Sekunden auf Showreel-Niveau. Gib alles.**
 
-Das Maß ist das erste Video `docs/videos/2026-12-21-herztasse-showreel.mp4` (Code: `renderer/web/main.js`, Ton: `renderer/audio.py`). Die Inhaberin fand es „top“.
+Das Maß für die Qualität ist das erste Video `docs/videos/2026-12-21-herztasse-showreel.mp4` (Code: `renderer/web/main.js`, Ton: `renderer/audio.py`). Die Inhaberin fand es „top“. Der Aufbau folgt seit dem 23.12.2026 dem Schema unten.
+
+## Das Herzbloom-Schema (verbindlich ab 23.12.2026)
+
+Am 23.12.2026 hat die Inhaberin ein Referenzvideo geschickt: „Ich möchte das du alle Videos für Herzbloom mit diesem
+Schema erstellst.“ Das Referenzvideo war ein Erklärvideo von einem Podcast-Kanal zum Thema „offene Schleifen“: oben das
+Video im Rahmen, darunter große Untertitel und schwarze Piktogramme. Daraus ist das Herzbloom-Schema entstanden.
+Jedes Video folgt ihm, egal welches Format. Der Prompt oben („Gib alles!“) gilt weiter: Innerhalb des Schemas soll
+jedes Video Showreel-Niveau haben.
+
+**Werkzeug:** `renderer/lib/schema.js`. **Muster:** `renderer/videos/schema-muster/` (der Bloomy-Prolog im Schema,
+fertig: `docs/videos/2026-12-23-schema-muster-bloomy.mp4`).
+
+### Ablauf
+
+1. **Hook im Vollbild (etwa 0–3 s).** Bild 1 füllt den Bildschirm. Darüber große weiße Untertitel mit einer Frage oder
+   Behauptung, die neugierig macht („Diese Box wackelt … Keiner weiß, warum.“). Mit der Frage zeichnet sich ein rotes,
+   **offenes Herz**: Die Frage ist offen.
+2. **Erklär-Layout.** Das Bild schrumpft in einen abgerundeten Rahmen oben, das offene Herz wandert in dessen Ecke.
+   Darunter große Untertitel auf Creme, darunter **schwarze Piktogramme** auf einer gezeichneten Bodenlinie, mit kleiner
+   grauer Beschriftung in Großbuchstaben. Im Rahmen wechseln die 4 Bilder mit der Geschichte (Kamerafahrt, harte Schnitte,
+   kleine Effekte im Bild).
+3. **Offene Fragen.** Jeder Satz macht neugierig auf den nächsten („Aber Tassen wackeln nicht.“, „und da war … jemand.“).
+   Ein rotes „?“ oder „!“ und ein Pulsieren des Herzens in der Ecke markieren die Wendepunkte.
+4. **Antwort.** Erst spät kommt die Auflösung. Dann fliegt das offene Herz herbei und **schließt sich**, mit
+   Herzchen-Explosion und Klang. Danach darf eine neue kleine Frage öffnen (z. B. „und hat ganz viel vor. Was genau?“).
+5. **Schluss im Vollbild (die letzten 3–4 s).** Bild 4 groß, Aufruf in Untertiteln („Folge Bloomy, dann verpasst du
+   nichts.“). Die **Folgen-Karte** mit dem Herzbloom-Profilbild fällt herein, der Knopf „Folgen“ wird angetippt und zeigt
+   „Gefolgt ✓“. Darunter klein „SHOP-ERÖFFNUNG · 01.01.2027“ (bis Silvester) und bei Tassen „Ab 2 Tassen 10 % sparen“.
+
+### Untertitel
+
+- 1 bis 3 Wörter pro Einblendung, harte Wechsel ohne Überblendung, jede neue Einblendung auf einem Schlag der Musik.
+- Ein Schlüsselwort pro Einblendung in Weinrot (`*Wort*` im Code). Im Vollbild weiß mit Schatten, Schlüsselwort Blushrosa.
+- Manrope ExtraBold, sehr groß (etwa 100 px). Längere Einblendungen werden automatisch kleiner.
+- Der Text der Inhaberin aus dem Content-Plan steckt wörtlich im Drehbuch. Das Drehbuch steht in
+  `bilder/<datum>/README.md` (Abschnitt DREHBUCH). Fehlt es, schreibt Claude es selbst nach diesem Schema.
+
+### Piktogramme
+
+- Schwarze Silhouetten mit Rot als einziger Akzentfarbe, einfach und sofort lesbar, auf der Bodenlinie stehend.
+- Sie tauchen federnd auf, wenn ihr Wort kommt, und verschwinden, wenn das Thema wechselt. Höchstens 3 gleichzeitig.
+- Fertig in `schema.js`: Geschenkbox (`picGift`, auch mit Deckel und Augen), Tasse mit Herz-Henkel (`picMug`), Teddy
+  (`picTeddy`, winkt), Strichfigur (`picFigure`), Sprechblase (`picBubble`), „?“ und „!“ (`picMark`), Zitterlinien
+  (`picShake`), Haus (`picHouse`), Kalender (`picCalendar`), Weihnachtsbaum (`picTree`), Schneeflocke, Dampf, Wellen,
+  Tropfen, Puzzleteil, Handy (`picPhone`), Feuerwerk, Kreis, Bodenlinie (`ground`) und Beschriftung (`label`).
+  Fehlt eins, im `main.js` des Tages selbst zeichnen, im selben Stil.
+
+### Ton
+
+Keine Stimme. Die Untertitel „sprechen“: Jede Einblendung klickt leise. Dazu eigene Musik im Takt (Apple-Style etwa
+100 BPM, Teddy-Serie etwa 120 BPM), Geräusche zu jedem Piktogramm, ein Klang, wenn sich das Herz schließt, und ein
+Schlussakkord. Beim Hook und an Wendepunkten darf die Musik kurz aussetzen.
+
+### Bildschirm (1080 × 1920)
+
+Rahmen x 64–1016, y 172–940 · Untertitel-Grundlinie y 1062 (Mitte x 505) · Bodenlinie y 1468 · Beschriftung y 1518.
+Darunter bleibt frei: Dort liegen Text und Knöpfe von TikTok und Instagram.
 
 ## Für jeden Tag angepasst
 
 - **Material:** die 4 Bilder aus `bilder/<datum>/` (von der Inhaberin in ChatGPT gemacht, meist 2:3 Hochformat; auf 1080×1920 zuschneiden). Dazu Produktfotos aus `renderer/web/assets/` und das Logo aus `logo/export/`.
-- **Inhalt:** die Zeile des Tages aus dem Content-Plan. „Idee (Hook + Szene)“ gibt die Geschichte vor. „Sprechertext / Folientexte“ wird als animierter Text im Bild gezeigt, in kurze Stücke geteilt. Es gibt keine Sprecherstimme.
+- **Inhalt:** die Zeile des Tages aus dem Content-Plan. „Idee (Hook + Szene)“ gibt die Geschichte vor. „Sprechertext / Folientexte“ steckt wörtlich im Drehbuch des Schemas und wird als Untertitel gezeigt. Es gibt keine Sprecherstimme.
 - **Ton:** eigene, synthetisierte Musik mit Sound-Effekten, genau auf die Bewegungen geschnitten, wie in `renderer/audio.py`. Keine fremde Musik.
 - **Format:** 1080×1920, 15 bis 20 s. Fertige Datei mit 30 fps und höchstens etwa 15 MB (siehe `renderer/make_video.sh`).
-- **Marke:** Farben, Schriften und Herzen wie im ersten Video. Am Ende eine Schlusskarte mit dem Herzbloom-Logo und einem kurzen Aufruf.
+- **Marke:** Creme, Blushrosa und Weinrot. Am Ende die Folgen-Karte mit dem Herzbloom-Profilbild und ein kurzer Aufruf (siehe Schema).
 
-### Je Format
+### Je Format (Tonfall innerhalb des Schemas)
 
-- **Apple-Style:** ruhig, edel, Produkt im Mittelpunkt. Viel Dunkelheit und Licht, große Schrift, präzise Schnitte.
+- **Apple-Style:** ruhig, edel, Produkt im Mittelpunkt. Ruhiger Takt, viel Luft, wenige perfekte Piktogramme, im Rahmen gezieltes Licht.
 - **Teddy-Serie (Bloomy):** verspielt, warm, Figur im Mittelpunkt. Bewegungen mit Federung, Herzchen, kleine Überraschungen.
-- **KI-Avatar-Serie (Lina und Ben, später Mara):** kleine Geschichte in 4 Bildern, wie ein Mini-Film, mit Untertitel-Text.
+- **KI-Avatar-Serie (Lina und Ben, später Mara):** kleine Geschichte in 4 Bildern, wie ein Mini-Film. Die Figuren als Strichfiguren mit Sprechblasen, wie im Referenzvideo.
 
 ## Regeln
 

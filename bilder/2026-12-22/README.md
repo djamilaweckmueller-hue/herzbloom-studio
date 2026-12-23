@@ -5,10 +5,11 @@
 
 ## So geht's
 
-1. Mach in ChatGPT die 4 Bilder nacheinander, Bild 1 bis Bild 4 (Kopier-Knopf oben rechts im grauen Kasten). Aus den 4 Bildern baut Claude ein 15-Sekunden-Motion-Design-Video.
+1. Mach in ChatGPT die 4 Bilder nacheinander, Bild 1 bis Bild 4 (Kopier-Knopf oben rechts im grauen Kasten). Aus den 4 Bildern baut Claude mit dem Prompt ganz unten ein 15- bis 20-Sekunden-Motion-Design-Video.
 2. Über jedem Prompt steht mit 📎, welches Produktfoto du in ChatGPT **zusammen mit dem Prompt** hochlädst. Nimm dafür dein eigenes Produktfoto, damit das Design genau stimmt.
-3. Hier tritt Bloomy zum ersten Mal auf. Mach alle Bilder mit Bloomy im selben ChatGPT-Chat, auch an den späteren Tagen, damit Bloomy immer gleich aussieht.
-4. Lade die 4 Bilder hier in diesen Ordner hoch: oben rechts **Add file → Upload files**, dann unten **Commit changes**. Am besten heißen sie `1`, `2`, `3`, `4`; sonst ordne ich sie nach Inhalt zu.
+3. Neues Schema seit 23.12.: Im Video steht das Bild meist in einem breiten Rahmen. Achte darauf, dass Produkt und Figuren in der Bildmitte sind und nicht am oberen oder unteren Rand.
+4. Hier tritt Bloomy zum ersten Mal auf. Mach alle Bilder mit Bloomy im selben ChatGPT-Chat, auch an den späteren Tagen, damit Bloomy immer gleich aussieht.
+5. Lade die 4 Bilder hier in diesen Ordner hoch: oben rechts **Add file → Upload files**, dann unten **Commit changes**. Am besten heißen sie `1`, `2`, `3`, `4`; sonst ordne ich sie nach Inhalt zu.
 
 ## Bild 1
 
@@ -40,4 +41,67 @@ Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown t
 
 ```text
 Cozy soft 3D animated scene, vertical 9:16. Bloomy, a small fluffy light-brown teddy bear with round black button eyes and a tiny blush-pink bow, sits on the edge of an open cream gift box with blush-pink tissue paper, hugging a glossy white mug with a heart-shaped handle and a watercolor rose bouquet and smiling at the camera. Soft bokeh fairy lights, warm light, calm empty space in the upper third of the image, no text. Keep the mug design exactly as in the uploaded reference image.
+```
+
+## Prompt für Claude Code: das Video aus den 4 Bildern
+
+Erst wenn alle 4 Bilder in diesem Ordner liegen: Prompt kopieren und in Claude Code im Repository `herzbloom-studio` einfügen. Der Nachtlauf benutzt ihn auch von selbst.
+
+```text
+Erstelle ein dynamisches 15-20 Sekunden-Motion-Graphics-Video, das zeigt, was für ein unglaublicher Motion-Designer du bist – so, als wäre es dein Showreel für deine Bewerbung für einen shop. Gib alles!
+
+WORUM ES GEHT
+Werbevideo für Herzbloom, einen kleinen Shop für personalisierte Geschenke. Es erscheint am Di, 22.12.2026 auf TikTok und als Instagram-Reel.
+Produkt: Herztasse „Rosenstrauß“
+Content-Idee: Prolog: Eine Geschenkbox wackelt, der Deckel hebt sich, Teddy Bloomy schaut heraus und winkt.
+
+SCHEMA (gilt für jedes Herzbloom-Video, nach dem Referenzvideo der Inhaberin)
+Baue das Video mit renderer/lib/schema.js. Muster: renderer/videos/schema-muster/ (Code, Ton, Zeitplan).
+1. HOOK im Vollbild: Bild 1 füllt den Bildschirm, darüber große weiße Untertitel. Eine Frage oder Behauptung, die neugierig macht. Dabei zeichnet sich ein rotes, offenes Herz: Die Frage ist offen.
+2. ERKLÄR-LAYOUT: Das Bild schrumpft in einen abgerundeten Rahmen oben, das offene Herz wandert in seine Ecke. Darunter große Untertitel auf Creme, darunter schwarze Piktogramme auf einer gezeichneten Bodenlinie mit kleiner grauer Beschriftung. Im Rahmen wechseln die Bilder mit der Geschichte, mit Kamerafahrt, harten Schnitten und Effekten.
+3. OFFENE FRAGEN: Jeder Satz macht neugierig auf den nächsten. Die Auflösung kommt erst spät.
+4. ANTWORT: Das offene Herz fliegt herbei und schließt sich, mit Herzchen-Explosion und Klang.
+5. SCHLUSS im Vollbild: Bild 4 groß, Aufruf in Untertiteln, die Folgen-Karte von Herzbloom fällt herein und wird angetippt.
+Untertitel: 1 bis 3 Wörter pro Einblendung, ein Schlüsselwort in Weinrot, neue Einblendung auf dem Schlag der Musik.
+
+MATERIAL
+Die 4 Bilder liegen im Ordner bilder/2026-12-22/ (Repository herzbloom-studio). Sieh dir jedes Bild zuerst an und ordne es nach Inhalt Bild 1 bis 4 zu. Im Rahmen ist meist nur ein breiter Ausschnitt zu sehen: Wähle ihn so, dass Produkt und Figuren drin sind. Produkt und Figuren dürfen sich nicht verändern.
+
+STIL
+Teddy-Serie mit Bloomy: verspielt, warm, kuschelig. Bloomy als Teddy-Piktogramm, federnde Bewegungen, Herzchen, kleine Überraschungen, etwa 120 BPM.
+Marke: Farben Creme, Blushrosa und Weinrot, Schriften wie im Muster.
+
+DREHBUCH (Untertitel wörtlich; „/“ = neue Einblendung, *Wort* = Schlüsselwort in Weinrot)
+HOOK (Vollbild, Bild 1, etwa 0–3 s): Diese *Box* / *wackelt* / seit heute / Morgen. / Keiner weiß, / *warum*.
+   Das offene Herz öffnet sich bei „warum“.
+ERKLÄREN (Rahmen, Bild 1 → 2): Drinnen: / eine *Tasse* / mit *Herz*-Henkel. / Aber Tassen / *wackeln* nicht.
+   Piktogramm: Geschenkbox, daneben Tasse (Herz-Henkel wird rot), Box zittert, rotes „?“
+WENDUNG (Rahmen, Bild 2 → 3): Also haben wir / *reingeschaut* … / und da war / *jemand*. / *Klein*. / *Flauschig*. / Mit *Schleife*.
+   Piktogramm: Deckel hebt sich, Augen im Spalt, Teddy taucht auf, rotes „!“, rote Schleife
+ANTWORT (Rahmen, Bild 3 → 4): Er sagt: / *Hallo!* / Das ist / *Bloomy*.
+   Piktogramm: Teddy winkt, Sprechblase „Hallo!“; das Herz fliegt herbei und schließt sich
+NEUE FRAGE (Rahmen, Bild 4): Ab heute / wohnt er bei / *Herzbloom* / und hat / ganz viel *vor*. / Was *genau*?
+   Piktogramm: Haus mit Herzfenster, Teddy hüpft hinein; Kalender „01.01.“, rotes „?“
+SCHLUSS (Vollbild, Bild 4, die letzten 3–4 s): *Folge* Bloomy, / dann verpasst / du *nichts*.
+Schlusskarte: Folgen-Karte mit dem Herzbloom-Profilbild, Zeile „Shop-Eröffnung · 01.01.2027“, kleine Zeile „Ab 2 Tassen 10 % sparen“.
+
+IM BILD (was im Rahmen passiert)
+- Bild 1: Szene aus Bild 1, passend zur Idee.
+- Bild 2: Szene aus Bild 2, passend zur Idee.
+- Bild 3: Szene aus Bild 3, passend zur Idee.
+- Bild 4: Szene aus Bild 4, passend zur Idee.
+In den ersten 2 Sekunden muss etwas passieren, das zum Weiterschauen zwingt.
+
+TON
+Selbst erzeugte Musik und Soundeffekte, genau auf Schnitte, Untertitel und Piktogramme gesetzt (leises Klicken bei jeder Einblendung, Klang beim Schließen des Herzens). Keine fremde Musik, keine Stimme.
+
+TECHNIK UND REGELN
+- Hochformat 1080×1920, 30 fps, MP4 mit Ton, 15 bis 20 Sekunden, höchstens etwa 15 MB.
+- Nichts Wichtiges in die unteren 20 % und an den rechten Rand, dort liegen die Knöpfe von TikTok und Instagram.
+- Keine Preise, Versandkosten, Lieferzeiten, Bewertungen oder Rabattcodes. Nichts erfinden.
+- Arbeite mit dem Renderer in renderer/ und halte dich an automation/VIDEO-PROMPT.md.
+- Keine kostenpflichtigen Dienste.
+
+BEVOR DU FERTIG BIST
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```

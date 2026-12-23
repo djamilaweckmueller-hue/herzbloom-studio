@@ -26,6 +26,7 @@ function serve() { return new Promise(r => { const s = http.createServer((q, res
   const outDir = path.join(root, mode === 'stills' ? 'stills' : 'frames', NAME);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'fps.txt'), String(fps));
+  fs.writeFileSync(path.join(outDir, 'dur.txt'), String(dur));
   const save = async (i, name) => {
     const url = await page.evaluate(i => { window.renderFrame(i); return window.grab(.95); }, i);
     fs.writeFileSync(path.join(outDir, name), Buffer.from(url.split(',')[1], 'base64'));

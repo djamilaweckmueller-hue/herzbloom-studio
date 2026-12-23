@@ -8,8 +8,9 @@
 
 1. Mach in ChatGPT die 4 Bilder nacheinander, Bild 1 bis Bild 4 (Kopier-Knopf oben rechts im grauen Kasten). Aus den 4 Bildern baut Claude mit dem Prompt ganz unten ein 15- bis 20-Sekunden-Motion-Design-Video.
 2. Über jedem Prompt steht mit 📎, welches Produktfoto du in ChatGPT **zusammen mit dem Prompt** hochlädst. Nimm dafür dein eigenes Produktfoto, damit das Design genau stimmt.
-3. Damit Lina und Ben gleich aussehen: Mach die Bilder im selben ChatGPT-Chat wie die ersten Bilder von Lina und Ben ([2026-12-26](../2026-12-26/)) und schreib unter jeden Prompt mit Lina und Ben: `Keep Lina and Ben exactly as in the earlier image of them.` Ist das ein neuer Chat, lade ein Bild aus dem Ordner 2026-12-26 dazu hoch.
-4. Lade die 4 Bilder hier in diesen Ordner hoch: oben rechts **Add file → Upload files**, dann unten **Commit changes**. Am besten heißen sie `1`, `2`, `3`, `4`; sonst ordne ich sie nach Inhalt zu.
+3. Neues Schema seit 23.12.: Im Video steht das Bild meist in einem breiten Rahmen. Achte darauf, dass Produkt und Figuren in der Bildmitte sind und nicht am oberen oder unteren Rand.
+4. Damit Lina und Ben gleich aussehen: Mach die Bilder im selben ChatGPT-Chat wie die ersten Bilder von Lina und Ben ([2026-12-26](../2026-12-26/)) und schreib unter jeden Prompt mit Lina und Ben: `Keep Lina and Ben exactly as in the earlier image of them.` Ist das ein neuer Chat, lade ein Bild aus dem Ordner 2026-12-26 dazu hoch.
+5. Lade die 4 Bilder hier in diesen Ordner hoch: oben rechts **Add file → Upload files**, dann unten **Commit changes**. Am besten heißen sie `1`, `2`, `3`, `4`; sonst ordne ich sie nach Inhalt zu.
 
 ## Bild 1
 
@@ -56,27 +57,43 @@ Produkt: Herztasse „Rosenstrauß“
 Content-Idee: Folge 2: Lina scrollt auf dem Sofa durch Geschenkideen, Ben schaut über ihre Schulter und zeigt auf eine Herztasse.
 Ziel: Ein Wiedererkennungsmoment für Paare: Einer sucht noch, der andere weiß es längst. Am Ende will man die eigenen Namen auf der Tasse sehen.
 
+SCHEMA (gilt für jedes Herzbloom-Video, nach dem Referenzvideo der Inhaberin)
+Baue das Video mit renderer/lib/schema.js. Muster: renderer/videos/schema-muster/ (Code, Ton, Zeitplan).
+1. HOOK im Vollbild: Bild 1 füllt den Bildschirm, darüber große weiße Untertitel. Eine Frage oder Behauptung, die neugierig macht. Dabei zeichnet sich ein rotes, offenes Herz: Die Frage ist offen.
+2. ERKLÄR-LAYOUT: Das Bild schrumpft in einen abgerundeten Rahmen oben, das offene Herz wandert in seine Ecke. Darunter große Untertitel auf Creme, darunter schwarze Piktogramme auf einer gezeichneten Bodenlinie mit kleiner grauer Beschriftung. Im Rahmen wechseln die Bilder mit der Geschichte, mit Kamerafahrt, harten Schnitten und Effekten.
+3. OFFENE FRAGEN: Jeder Satz macht neugierig auf den nächsten. Die Auflösung kommt erst spät.
+4. ANTWORT: Das offene Herz fliegt herbei und schließt sich, mit Herzchen-Explosion und Klang.
+5. SCHLUSS im Vollbild: Bild 4 groß, Aufruf in Untertiteln, die Folgen-Karte von Herzbloom fällt herein und wird angetippt.
+Untertitel: 1 bis 3 Wörter pro Einblendung, ein Schlüsselwort in Weinrot, neue Einblendung auf dem Schlag der Musik.
+
 MATERIAL
-Die 4 Bilder liegen im Ordner bilder/2026-12-29/ (Repository herzbloom-studio). Sieh dir jedes Bild zuerst an und ordne es nach Inhalt Bild 1 bis 4 zu. Animiere sie wirklich: freistellen, Ebenen, Parallaxe, Licht, Partikel. Keine einfache Diashow. Produkt und Figuren dürfen sich dabei nicht verändern.
+Die 4 Bilder liegen im Ordner bilder/2026-12-29/ (Repository herzbloom-studio). Sieh dir jedes Bild zuerst an und ordne es nach Inhalt Bild 1 bis 4 zu. Im Rahmen ist meist nur ein breiter Ausschnitt zu sehen: Wähle ihn so, dass Produkt und Figuren drin sind. Produkt und Figuren dürfen sich nicht verändern.
 
 STIL
-KI-Avatar-Serie: ein Mini-Film in 4 Bildern mit Anfang, Wendung und Gefühl. Filmische Kamerafahrten, Tiefe durch Parallaxe, Untertitel-Text passend zur Geschichte.
-Marke: Farben Creme, Blushrosa und Weinrot, Schriften und Herzen wie im ersten Herzbloom-Video.
+KI-Avatar-Serie: ein Mini-Film mit Anfang, Wendung und Gefühl. Lina und Ben als Strichfiguren wie im Referenzvideo, mit Sprechblasen, Fragezeichen und Herzen, etwa 110 BPM.
+Marke: Farben Creme, Blushrosa und Weinrot, Schriften wie im Muster.
 
-ABLAUF (etwa 18 Sekunden, Zeiten dürfen leicht abweichen)
-0–4 s: Bild 1 (Lina scrollt am Handy): Hook. Geschenkideen fliegen als stilisierte Karten schnell am Bild vorbei, das Tempo passt zum Scrollen, Lina bleibt ratlos.
-4–7,5 s: Bild 2 (Ben zeigt auf das Display): Wendung. Abrupter Stopp der Musik, alles friert ein, nur Bens Finger bewegt sich.
-7,5–11,5 s: Bild 3 (Nahaufnahme Display mit Herztasse): Enthüllung. Die Kamera taucht ins Display ein, die Herztasse kommt groß aus dem Handy heraus. Nutze hier die 3D-Tasse und lass die Namen „Lina“ und „Ben“ Buchstabe für Buchstabe darauf entstehen.
-11,5–15 s: Bild 4 (beide lächeln sich an): Gefühl. Warmes Licht, die beiden Namen schweben als Schriftzug mit Herz dazwischen über den beiden.
-15–18 s: Schlusskarte mit Herzbloom-Logo (aus logo/export/), „Shop-Eröffnung · 01.01.2027“, kleine Zeile „Ab 2 Tassen 10 % sparen“. Das Produkt bleibt sichtbar.
-In den ersten 2 Sekunden muss etwas passieren, das zum Weiterschauen zwingt. Jeder Übergang ist anders und entsteht aus dem Bild heraus.
+DREHBUCH (Untertitel wörtlich; „/“ = neue Einblendung, *Wort* = Schlüsselwort in Weinrot)
+HOOK (Vollbild, Bild 1, etwa 0–3 s): Lina scrollt / und scrollt / und *scrollt* …
+   Das offene Herz öffnet sich beim dritten „scrollt“.
+ERKLÄREN (Rahmen, Bild 1 → 2): Sie sucht / schon das / nächste *Geschenk*. / Aber *welches*?
+   Piktogramm: Handy wie im Referenzvideo mit laufenden Zeilen, Figur Lina mit rotem „?“
+WENDUNG (Rahmen, Bild 2 → 3): Da kommt *Ben* / und zeigt / auf *eins*.
+   Piktogramm: zweite Figur, gezeichneter Pfeil aufs Handy, auf dem Handy eine Tasse
+ANTWORT (Rahmen, Bild 3 → 4): Ben weiß genau, / welche *Tasse* / es sein soll – / mit ihren / *beiden Namen* / drauf.
+   Piktogramm: Tasse mit „LINA + BEN“, Herz zwischen den Figuren; das Herz schließt sich bei „beiden Namen“
+SCHLUSS (Vollbild, Bild 4, die letzten 3–4 s): Eure *Namen*. / Eure *Tasse*. / Bei *Herzbloom*.
+Schlusskarte: Folgen-Karte mit dem Herzbloom-Profilbild, Zeile „Shop-Eröffnung · 01.01.2027“, kleine Zeile „Ab 2 Tassen 10 % sparen“.
 
-TEXT IM VIDEO (wörtlich, in kurze Stücke geteilt, animiert im Takt)
-„Lina sucht schon das nächste Geschenk. Ben weiß genau, welche Tasse es sein soll – mit ihren beiden Namen drauf.“
-Höchstens 2 kurze Zeilen gleichzeitig, auf dem Handy gut lesbar. Keine Sprecherstimme.
+IM BILD (was im Rahmen passiert)
+- Bild 1 (Lina scrollt am Handy): Hook. Geschenkideen fliegen als stilisierte Karten schnell am Bild vorbei, das Tempo passt zum Scrollen, Lina bleibt ratlos.
+- Bild 2 (Ben zeigt auf das Display): Wendung. Abrupter Stopp der Musik, alles friert ein, nur Bens Finger bewegt sich.
+- Bild 3 (Nahaufnahme Display mit Herztasse): Enthüllung. Die Kamera taucht ins Display ein, die Herztasse kommt groß aus dem Handy heraus. Nutze hier die 3D-Tasse und lass die Namen „Lina“ und „Ben“ Buchstabe für Buchstabe darauf entstehen.
+- Bild 4 (beide lächeln sich an): Gefühl. Warmes Licht, die beiden Namen schweben als Schriftzug mit Herz dazwischen über den beiden.
+In den ersten 2 Sekunden muss etwas passieren, das zum Weiterschauen zwingt.
 
 TON
-Moderner, lockerer Beat mit Wisch- und Klickgeräuschen, bei der Wendung kurze Stille, danach warm und fröhlich. Selbst erzeugte Musik und Soundeffekte, genau auf Schnitte und Bewegungen gesetzt. Keine fremde Musik.
+Moderner, lockerer Beat mit Wisch- und Klickgeräuschen, bei der Wendung kurze Stille, danach warm und fröhlich. Selbst erzeugte Musik und Soundeffekte, genau auf Schnitte, Untertitel und Piktogramme gesetzt (leises Klicken bei jeder Einblendung, Klang beim Schließen des Herzens). Keine fremde Musik, keine Stimme.
 
 TECHNIK UND REGELN
 - Hochformat 1080×1920, 30 fps, MP4 mit Ton, 15 bis 20 Sekunden, höchstens etwa 15 MB.
@@ -86,5 +103,5 @@ TECHNIK UND REGELN
 - Keine kostenpflichtigen Dienste.
 
 BEVOR DU FERTIG BIST
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts ungewollt unscharf, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```

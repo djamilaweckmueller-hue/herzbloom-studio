@@ -116,7 +116,7 @@ def cmd_assets(a):
         print(f"Bild {k}: {p.name} {im.size[0]}×{im.size[1]} → {ziel.relative_to(ROOT)}/{k}.jpg")
     idx = VIDEOS / a.datum / "index.html"
     if not idx.exists():
-        shutil.copy(VIDEOS / "2026-12-22" / "index.html", idx)
+        shutil.copy(VIDEOS / "schema-muster" / "index.html", idx)   # lädt lib/herzbloom.js und lib/schema.js
         print(f"index.html angelegt: {idx.relative_to(ROOT)}")
 
 

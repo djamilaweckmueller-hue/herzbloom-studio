@@ -359,7 +359,8 @@ function renderWith(compose, fx, t, frame) {
     ctx.save(); for (let k = 1; k <= 6; k++) { const s = 1 + zb * k / 6; ctx.globalAlpha = .16; ctx.drawImage(TMP, W / 2 - W * s / 2, H / 2 - H * s / 2, W * s, H * s); } ctx.restore();
   }
   for (const [t0, a, d, col] of (fx.flashes || [])) { const v = t >= t0 ? a * (1 - E.outCubic(P(t, t0, t0 + d))) : 0; if (v > 0) { ctx.fillStyle = `rgba(${col},${v})`; ctx.fillRect(0, 0, W, H); } }
-  ctx.drawImage(VIGN, 0, 0);
+  const vg = typeof fx.vign === 'function' ? fx.vign(t) : (fx.vign ?? 1);   // Vignette (hell gestaltete Videos: weniger)
+  if (vg > 0) { ctx.globalAlpha = vg; ctx.drawImage(VIGN, 0, 0); ctx.globalAlpha = 1; }
   ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .075;
   const gi = GRAIN[frame % 3], R = rng(frame * 13 + 5), ox = -R() * 200, oy = -R() * 200;
   ctx.drawImage(gi, ox, oy, 1280, 2275); ctx.restore();
