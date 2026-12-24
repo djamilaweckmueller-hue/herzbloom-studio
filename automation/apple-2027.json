@@ -1,0 +1,428 @@
+[
+ {
+  "datum": "2027-01-02",
+  "produkt": "Alle 3 + Pärchen-Vorteil",
+  "ref": [
+   "herztasse",
+   "zaubertasse_schwarz",
+   "fotopuzzle"
+  ],
+  "apple": {
+   "titel": "these three exact products on a dark stage at a product launch.",
+   "szene": [
+    "Three low round matte cream pedestals side by side, the middle one slightly higher and further forward",
+    "Left: the heart mug, bouquet facing the camera. Middle: the black color-changing mug. Right: the finished photo puzzle, standing upright on an invisible support",
+    "Same realistic scale between the products, clear space between them, none overlapping"
+   ],
+   "licht": [
+    "One narrow soft spotlight from above for each product, delicate light cones visible in very fine haze",
+    "Weak blush-pink rim light from behind separates the products from the dark"
+   ],
+   "hintergrund": [
+    "Near darkness, almost black with a hint of deep wine red, soft falloff"
+   ],
+   "kamera": [
+    "50mm lens, f/11, camera at product height, all three products sharp",
+    "The three pedestals together about 85 percent of the image width",
+    "Calm empty space in the upper third of the image"
+   ],
+   "vermeiden": "a fourth product, audience, stage equipment",
+   "personen": "people or faces outside the printed photo, hands"
+  }
+ },
+ {
+  "datum": "2027-01-05",
+  "produkt": "Zaubertasse „Rosenstrauß“",
+  "ref": [
+   "zaubertasse_schwarz"
+  ],
+  "apple": {
+   "titel": "this exact black mug waiting in the dark.",
+   "szene": [
+    "The black mug stands centered on a glossy black surface with a soft, complete reflection",
+    "Fine steam curls rise calmly from the opening",
+    "The silhouette with rim and handle is clearly recognizable against the dark"
+   ],
+   "licht": [
+    "One single soft spotlight from above",
+    "Two thin rim lights trace the left and right edge of the mug, the steam is lit from behind"
+   ],
+   "hintergrund": [
+    "Near darkness, almost black with a hint of deep wine red, soft falloff"
+   ],
+   "kamera": [
+    "85mm lens, f/8, camera at mug height",
+    "Mug about 50 percent of the image width including the handle",
+    "Calm empty space in the upper third of the image"
+   ],
+   "vermeiden": "coffee beans, spoon, saucer, visible motif, second mug"
+  }
+ },
+ {
+  "datum": "2027-01-08",
+  "produkt": "Fotopuzzle",
+  "ref": [
+   "fotopuzzle"
+  ],
+  "apple": {
+   "titel": "the pieces of this exact photo puzzle floating in the air shortly before they come together.",
+   "szene": [
+    "About 40 jigsaw pieces float at different depths and angles, denser in the middle, looser at the edges",
+    "In the middle, a connected part of the puzzle already shows a recognizable section of the photo",
+    "Each piece has a real cardboard edge, a printed front and natural thickness",
+    "A few pieces close to the camera are softly out of focus"
+   ],
+   "licht": [
+    "Large softbox from the upper left, weaker fill light from the right",
+    "Soft backlight on the piece edges"
+   ],
+   "hintergrund": [
+    "Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners"
+   ],
+   "kamera": [
+    "85mm lens, f/4, camera frontal",
+    "Cloud of pieces about 80 percent of the image width"
+   ],
+   "vermeiden": "puzzle pieces with impossible shapes, table, box",
+   "personen": "people or faces outside the printed photo, hands"
+  }
+ },
+ {
+  "datum": "2027-01-11",
+  "produkt": "Herztasse „Rosenstrauß“",
+  "ref": [
+   "herztasse"
+  ],
+  "apple": {
+   "titel": "this exact mug on a slowly rotating turntable.",
+   "szene": [
+    "The mug stands centered on a thin round matte cream turntable, turned slightly so that the bouquet and a wide, empty part of the print area next to it are visible",
+    "The empty print area is smooth and clean, names will be added there later in the video",
+    "A very soft shadow lies under the turntable"
+   ],
+   "licht": [
+    "Large softbox from the upper left, weaker fill light from the right",
+    "One long soft highlight down the side of the mug"
+   ],
+   "hintergrund": [
+    "Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners"
+   ],
+   "kamera": [
+    "85mm lens, f/8, slightly above eye level, a little of the mug's inside visible",
+    "Mug about 55 to 60 percent of the image width including the handle"
+   ],
+   "vermeiden": "second mug, motion blur on the mug, flowers"
+  }
+ },
+ {
+  "datum": "2027-01-14",
+  "produkt": "Herztasse „Rosenstrauß“",
+  "ref": [
+   "herztasse"
+  ],
+  "apple": {
+   "titel": "this exact mug inside a frozen crown of milk.",
+   "szene": [
+    "The mug stands in a shallow, perfectly white pool of milk",
+    "A crown-shaped splash of milk rises around the base up to about one third of the mug height, with smooth rounded tips and a few round drops above it",
+    "The milk is thick, silky and opaque with soft shadows, the bouquet and the handle stay completely free"
+   ],
+   "licht": [
+    "Large softbox from the upper left, weaker fill light from the right",
+    "Gentle side light models the milk crown and keeps it distinct from the white ceramic"
+   ],
+   "hintergrund": [
+    "Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners"
+   ],
+   "kamera": [
+    "100mm lens, f/11, 1/8000 s shutter, every drop frozen, camera at mug height",
+    "Mug about 50 percent of the image width including the handle"
+   ],
+   "vermeiden": "coffee, milk on the print, second mug"
+  }
+ },
+ {
+  "datum": "2027-01-17",
+  "produkt": "Herztasse + Pärchen-Vorteil",
+  "ref": [
+   "herztasse"
+  ],
+  "apple": {
+   "titel": "two identical copies of this exact mug forming a heart with their handles.",
+   "szene": [
+    "Exactly two mugs float in mid-air at the same height, mirrored to each other, handles pointing inward",
+    "The two heart-shaped handles almost touch in the middle of the image, a gap of about 1 cm between them",
+    "Bouquet visible on both mugs, both designs identical and not mirrored in themselves",
+    "A very soft shadow on the floor far below"
+   ],
+   "licht": [
+    "Large softbox from the upper left, weaker fill light from the right",
+    "A small warm glow exactly between the two handles"
+   ],
+   "hintergrund": [
+    "Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners"
+   ],
+   "kamera": [
+    "85mm lens, f/11, camera at mug height, both mugs equally sharp",
+    "Both mugs together about 85 percent of the image width"
+   ],
+   "vermeiden": "a third mug, merged handles, loose hearts"
+  }
+ },
+ {
+  "datum": "2027-01-20",
+  "produkt": "Zaubertasse „Rosenstrauß“",
+  "ref": [
+   "zaubertasse_schwarz"
+  ],
+  "apple": {
+   "titel": "this exact black mug in front of a fogged window pane.",
+   "szene": [
+    "The black mug stands on a matte cream sill close to a large fogged glass pane",
+    "The condensation is even and fine, a few single drops have run down and left clear trails",
+    "Gentle steam rises from the opening in front of the glass",
+    "The area of glass above the mug is empty, a heart will be drawn there later in the video"
+   ],
+   "licht": [
+    "Soft blush-pink backlight shines diffusely through the condensation",
+    "Thin rim light on the rim and handle, weak fill light from the front so that the black surface keeps its shape"
+   ],
+   "hintergrund": [
+    "Only soft, blurred blush-pink and warm light spots behind the fogged glass"
+   ],
+   "kamera": [
+    "85mm lens, f/5.6, camera at mug height",
+    "Mug about 45 percent of the image width including the handle",
+    "Calm empty space in the upper third of the image"
+   ],
+   "vermeiden": "drawing on the glass, curtains, city view, visible motif, second mug"
+  }
+ },
+ {
+  "datum": "2027-01-23",
+  "produkt": "Fotopuzzle",
+  "ref": [
+   "fotopuzzle"
+  ],
+  "apple": {
+   "titel": "the pieces of this exact photo puzzle flowing out of a glowing box.",
+   "szene": [
+    "An open, plain cream gift box without print, tilted toward the camera, lid leaning behind it",
+    "Warm golden light glows softly from inside",
+    "Photo puzzle pieces flow over the front edge like a small waterfall and gather on the surface in front of it",
+    "The pieces show fragments of the photo, each with a real cardboard edge and natural thickness"
+   ],
+   "licht": [
+    "Golden light from the box as the main accent, large softbox from the upper left for the rest"
+   ],
+   "hintergrund": [
+    "Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners"
+   ],
+   "kamera": [
+    "70mm lens, f/8, camera slightly above, looking down at about 20 degrees",
+    "Box about 60 percent of the image width"
+   ],
+   "vermeiden": "printed box, ribbon with lettering, confetti",
+   "personen": "people or faces outside the printed photo, hands"
+  }
+ },
+ {
+  "datum": "2027-01-26",
+  "produkt": "Herztasse „Rosenstrauß“",
+  "ref": [
+   "herztasse"
+  ],
+  "apple": {
+   "titel": "this exact mug resting on soft pink clouds.",
+   "szene": [
+    "The mug rests upright on a thick, fluffy cloud and sinks in by about 1 cm",
+    "More clouds in pastel pink and cream lie in several layers in front and behind",
+    "Thin wisps of cloud drift past the base, the bouquet and the handle stay free"
+   ],
+   "licht": [
+    "Low, warm sunrise light from the right, soft pink light in the shadows of the clouds",
+    "Delicate golden rim light on the rim and handle"
+   ],
+   "hintergrund": [
+    "Clear sky in a soft gradient from blush-pink to warm cream, no sun visible"
+   ],
+   "kamera": [
+    "85mm lens, f/8, slightly above eye level, a little of the mug's inside visible",
+    "Mug about 50 percent of the image width including the handle",
+    "Calm empty space in the upper third of the image"
+   ],
+   "vermeiden": "cotton wool look, birds, stars, rainbow, second mug"
+  }
+ },
+ {
+  "datum": "2027-01-29",
+  "produkt": "Herztasse + Zaubertasse",
+  "ref": [
+   "herztasse",
+   "zaubertasse_schwarz"
+  ],
+  "apple": {
+   "titel": "these two exact mugs side by side in swirling golden dust.",
+   "szene": [
+    "Exactly two mugs: the white heart mug on the left, the black color-changing mug on the right, close together without touching, same realistic scale",
+    "Very fine golden dust swirls around both in one elegant spiral and is thicker near the floor",
+    "The dust never covers the bouquet, a few particles close to the camera are blurred",
+    "Glossy black reflective floor with a soft, complete reflection"
+   ],
+   "licht": [
+    "Two soft narrow lights from the upper left and right, thin rim light on the black mug",
+    "The dust glows warm in the backlight"
+   ],
+   "hintergrund": [
+    "Near darkness, almost black with a hint of deep wine red, soft falloff"
+   ],
+   "kamera": [
+    "85mm lens, f/11, camera at mug height, both mugs equally sharp",
+    "Both mugs together about 80 percent of the image width"
+   ],
+   "vermeiden": "glitter confetti, smoke, fire, a third mug"
+  }
+ },
+ {
+  "datum": "2027-02-01",
+  "produkt": "Zaubertasse „Rosenstrauß“",
+  "ref": [
+   "zaubertasse_schwarz"
+  ],
+  "apple": {
+   "titel": "this exact black mug in a ring of candles.",
+   "szene": [
+    "The black mug stands centered on a dark reflective surface",
+    "About 10 small plain cream candles stand in an even circle around it, at a safe distance, front ones lower so that they do not cover the mug",
+    "Calm, natural flames of slightly different height, reflected softly in the surface"
+   ],
+   "licht": [
+    "Warm amber candlelight as the main light, visible as soft reflections along the black mug",
+    "Weak blush-pink rim light from behind"
+   ],
+   "hintergrund": [
+    "Near darkness, almost black with a hint of deep wine red, soft falloff"
+   ],
+   "kamera": [
+    "85mm lens, f/5.6, camera slightly above mug height",
+    "Mug about 45 percent of the image width including the handle"
+   ],
+   "vermeiden": "large flames, wax on the mug, candle holders, rose petals, visible motif, second mug"
+  }
+ },
+ {
+  "datum": "2027-02-04",
+  "produkt": "Herztasse „Rosenstrauß“",
+  "ref": [
+   "herztasse"
+  ],
+  "apple": {
+   "titel": "this exact mug rising out of falling rose petals.",
+   "szene": [
+    "The mug floats upright just above a soft bed of blush-pink rose petals",
+    "Real, velvety single petals fall slowly around it at different depths and angles, a few close to the camera are blurred",
+    "No petal covers the bouquet or the handle",
+    "Very light pink mist close to the ground"
+   ],
+   "licht": [
+    "Large softbox from the upper left, weaker fill light from the right",
+    "Soft backlight shines through the thin petals"
+   ],
+   "hintergrund": [
+    "Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners"
+   ],
+   "kamera": [
+    "85mm lens, f/5.6, 1/2000 s shutter, petals frozen, camera at mug height",
+    "Mug about 50 percent of the image width including the handle"
+   ],
+   "vermeiden": "whole roses, artificial petals, second mug"
+  }
+ },
+ {
+  "datum": "2027-02-07",
+  "produkt": "Geschenkgutschein",
+  "ref": [],
+  "apple": {
+   "titel": "an elegant envelope with a gift card floating in the air.",
+   "szene": [
+    "One envelope made of heavy matte blush-pink paper with fine paper texture floats in the middle, tilted slightly, flap open",
+    "A plain cream gift card made of thick matte paper, completely blank, slides out of it by about half",
+    "8 to 10 real blush-pink rose petals float around it, none in front of the card",
+    "A very soft shadow on the floor far below"
+   ],
+   "licht": [
+    "Large softbox from the upper left, weaker fill light from the right",
+    "Grazing light brings out the paper texture and the clean edges"
+   ],
+   "hintergrund": [
+    "Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners"
+   ],
+   "kamera": [
+    "85mm lens, f/8, camera frontal",
+    "Envelope about 60 percent of the image width",
+    "Calm empty space in the upper third of the image"
+   ],
+   "vermeiden": "wax seal, stamp, handwriting, ribbon"
+  }
+ },
+ {
+  "datum": "2027-02-10",
+  "produkt": "Herztasse + Gutschein",
+  "ref": [
+   "herztasse"
+  ],
+  "apple": {
+   "titel": "this exact mug in the middle of a large minimalist clock.",
+   "szene": [
+    "A large round matte cream clock face lies flat like a stage, without numerals, only 12 fine rose-gold marks",
+    "The mug stands upright exactly in the center, bouquet facing the camera",
+    "Two slim rose-gold hands start under the mug and point to just before twelve",
+    "The clock face is seen in correct perspective as an ellipse"
+   ],
+   "licht": [
+    "Large softbox from the upper left, weaker fill light from the right",
+    "Long, soft shadows of the mug and the hands fall across the clock face"
+   ],
+   "hintergrund": [
+    "Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners"
+   ],
+   "kamera": [
+    "70mm lens, f/11, camera looking down at about 25 degrees",
+    "Clock face about 90 percent, mug about 40 percent of the image width"
+   ],
+   "vermeiden": "wall clock, a third hand, gears, second mug"
+  }
+ },
+ {
+  "datum": "2027-02-13",
+  "produkt": "Alle 3 + Gutschein",
+  "ref": [
+   "herztasse",
+   "zaubertasse_schwarz",
+   "fotopuzzle"
+  ],
+  "apple": {
+   "titel": "these exact products together with a gift card in one elegant group picture.",
+   "szene": [
+    "Smooth matte cream surface, everything arranged in a calm group with clear space between the items",
+    "Front left: the white heart mug. Front right: the black color-changing mug. Behind them: the finished photo puzzle, standing upright",
+    "In front: one blush-pink envelope made of matte paper, lying flat. A plain cream gift card made of thick matte paper, completely blank, looks halfway out of it",
+    "Same realistic scale between the products, none covering a motif"
+   ],
+   "licht": [
+    "One large soft light cone from above on the whole group, gentle falloff toward the edges",
+    "Weak blush-pink rim light from behind"
+   ],
+   "hintergrund": [
+    "Blush-pink to deep dusty rose, darker toward the edges"
+   ],
+   "kamera": [
+    "50mm lens, f/11, camera slightly above, all products sharp",
+    "Group about 85 percent of the image width",
+    "Calm empty space in the upper third of the image"
+   ],
+   "vermeiden": "additional products, flowers, hearts",
+   "personen": "people or faces outside the printed photo, hands"
+  }
+ }
+]

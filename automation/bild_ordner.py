@@ -8,6 +8,9 @@ tage.json ist eine Liste von Tagen aus dem Content-Plan, je Tag 4 Clips:
     "clips": [{"prompt": "...", "ref": ["herztasse"]}, ... 4 Stück],
     "regie": {"ziel": "...", "szenen": ["Bild 1 (...): ...", ... 4 Stück], "musik": "..."}}, ...]
 
+Apple-Style-Tage: Statt "prompt" steht im Clip "apple" (Titel, Szene, Licht, Hintergrund, Kamera).
+Daraus baut automation/apple_style.py den ausführlichen Prompt. Das gilt für jeden Apple-Style-Tag.
+
 Für jeden Tag entsteht bilder/<datum>/README.md mit 4 Prompts zum Kopieren
 und ganz unten dem Prompt für Claude Code, der aus den 4 Bildern das Video macht.
 Die Inhaberin erzeugt die 4 Bilder in der ChatGPT-App und lädt sie in denselben Ordner hoch.
@@ -18,6 +21,8 @@ import json
 import pathlib
 import re
 import sys
+
+import apple_style
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BILDER = ROOT / "bilder"
@@ -212,6 +217,9 @@ def readme_uebersicht():
 def main():
     tage = json.loads(pathlib.Path(sys.argv[1]).read_text())
     for tag in tage:
+        for clip in tag["clips"]:
+            if "apple" in clip:  # Apple-Style: ausführlicher Prompt aus dem festen Schema
+                clip["prompt"] = apple_style.prompt(clip)
         ordner = BILDER / tag["datum"]
         ordner.mkdir(parents=True, exist_ok=True)
         (ordner / "README.md").write_text(readme_tag(tag))

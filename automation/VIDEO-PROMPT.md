@@ -89,6 +89,13 @@ Darunter bleibt frei: Dort liegen Text und Knöpfe von TikTok und Instagram.
 - **Teddy-Serie (Bloomy):** verspielt, warm, Figur im Mittelpunkt. Bewegungen mit Federung, Herzchen, kleine Überraschungen.
 - **KI-Avatar-Serie (Lina und Ben, später Mara):** kleine Geschichte in 4 Bildern, wie ein Mini-Film. Die Figuren als Strichfiguren mit Sprechblasen, wie im Referenzvideo.
 
+## Bild-Prompts für Apple-Style (seit 24.12.2026)
+
+Die Inhaberin will für jedes Apple-Style-Bild einen ausführlichen ChatGPT-Prompt mit den Abschnitten PRODUCT, SCENE,
+LIGHT, BACKGROUND, CAMERA, STYLE und AVOID. Kurze Prompts gibt es für dieses Format nicht mehr. Das Schema steht in
+`automation/apple_style.py`; im Plan steht pro Bild nur, was sich ändert (`"apple": {...}`). Die Hauptbilder für alle
+Apple-Tage ab 2027 sind schon geschrieben: `automation/apple-2027.json`, lesbar in `bilder/apple-style-2027.md`.
+
 ## Regeln
 
 - Nichts erfinden: keine Preise, Lieferzeiten oder Bewertungen. Keine Rabattcodes im Video. Bei Tassen steht auf der Schlusskarte klein „Ab 2 Tassen 10 % sparen“.

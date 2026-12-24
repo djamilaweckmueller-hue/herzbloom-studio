@@ -16,7 +16,44 @@
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Herztasse** (weiße Tasse mit Herzhenkel und Rosenstrauß)
 
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. A glossy white ceramic mug with a heart-shaped handle, printed with a watercolor bouquet of blush-pink and cream roses, floating just above a calm, crystal-clear water surface. Soft blush-pink gradient background, gentle studio light, tiny droplets in the air. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: this exact mug floating above still water. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Heart mug: glossy white ceramic, same proportions, heart-shaped handle with the same thickness and curve
+- Same pale, muted blush-pink print area with its white borders, and the same watercolor bouquet: identical number, position and color of the pink and cream roses, green leaves, white lace wrap, pink satin bow and visible stems
+- Same print size and position. Keep the soft original colors, not stronger, darker or more saturated
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- The mug floats upright 3 to 4 cm above calm, crystal-clear water, not touching it
+- Fine concentric ripples directly below the mug, fading outward into an almost still surface
+- Complete, physically correct mirror reflection of the mug, slightly softened and gently broken by the ripples
+- Small natural sparkles on the wave crests, 6 to 10 clear water droplets of different sizes in the air, none in front of the bouquet
+
+LIGHT
+- Large softbox from the upper left, weaker fill light from the right
+- Subtle pink light bouncing from the water onto the underside of the mug
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners
+- Soft transition into the water, no hard horizon line
+
+CAMERA
+- 85mm lens, f/8, slightly above eye level, a little of the mug's inside visible
+- Mug about 55 to 60 percent of the image width including the handle
+- Free space in the top fifth of the image
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, loose flowers or petals, second mug.
 ```
 
 ## Bild 2
@@ -24,7 +61,43 @@ Photorealistic product photo, vertical 9:16, premium minimal commercial look. A 
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Herztasse** (weiße Tasse mit Herzhenkel und Rosenstrauß)
 
 ```text
-Photorealistic underwater product photo, vertical 9:16, premium minimal commercial look. A glossy white ceramic mug with a heart-shaped handle and a watercolor rose bouquet sinks slowly through crystal-clear water, surrounded by rising bubbles and soft light rays, gentle blush-pink tint. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: this exact mug sinking slowly through crystal-clear water. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Heart mug: glossy white ceramic, same proportions, heart-shaped handle with the same thickness and curve
+- Same pale, muted blush-pink print area with its white borders, and the same watercolor bouquet: identical number, position and color of the pink and cream roses, green leaves, white lace wrap, pink satin bow and visible stems
+- Same print size and position. Keep the soft original colors, not stronger, darker or more saturated
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- The mug is fully underwater, tilted about 15 degrees, sinking calmly, bouquet facing the camera
+- A trail of fine bubbles rises from the rim and handle, larger soft-focus bubbles in the foreground and background, none covering the bouquet
+- Tiny air bubbles cling to the glaze
+- The rippling water surface is visible from below at the very top of the image
+
+LIGHT
+- Soft sunlight falls from above in clearly visible, delicate light rays
+- Gentle moving caustic patterns on the white ceramic, very subtle on the print
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Clear water with a gentle blush-pink tint, brighter at the top, deeper dusty rose at the bottom
+- Same color world as a blush-pink studio, no blue swimming pool look
+
+CAMERA
+- Underwater housing, 50mm lens, f/5.6, camera at mug height
+- Mug about 55 to 60 percent of the image width including the handle
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, fish, plants, sea floor, murky water, second mug.
 ```
 
 ## Bild 3
@@ -32,7 +105,40 @@ Photorealistic underwater product photo, vertical 9:16, premium minimal commerci
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Zaubertasse kalt** (ganz schwarz, Motiv noch unsichtbar)
 
 ```text
-Photorealistic underwater product photo, vertical 9:16, premium minimal commercial look. A matte black mug floats in crystal-clear water among rising bubbles and light rays, a warm golden glow starting to spread across its surface. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: this exact black mug underwater at the moment its transformation begins. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Color-changing mug in its cold state: completely black surface, same proportions, same handle shape and same surface finish as in its reference image, no visible motif unless the scene below asks for it
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- The black mug floats upright in crystal-clear water, tilted very slightly
+- A warm golden glow starts at the lower edge of the mug and spreads upward like a thin, glowing line, the rest of the surface is still black
+- Fine golden sparks and bubbles spiral loosely around the mug, more below, fewer above
+- No roses visible yet, only the promise of change
+
+LIGHT
+- Soft light rays from above, a narrow rim light traces the black silhouette and the handle
+- The golden glow lights the nearest bubbles from the inside
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Clear water in deep dusty rose, almost wine red at the bottom, brighter blush-pink at the top
+
+CAMERA
+- Underwater housing, 50mm lens, f/5.6, camera at mug height
+- Mug about 55 to 60 percent of the image width including the handle
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, fire, lava, cracks in the mug, fish, plants, visible motif, second mug.
 ```
 
 ## Bild 4
@@ -40,7 +146,43 @@ Photorealistic underwater product photo, vertical 9:16, premium minimal commerci
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Zaubertasse warm** (Rosenstrauß sichtbar)
 
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. A mug showing a watercolor bouquet of blush-pink and cream roses bursts up out of crystal-clear water in a splash of sparkling droplets, frozen in mid-air above a reflective surface, soft blush-pink gradient background. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: this exact mug bursting up out of the water. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Color-changing mug in its warm state: same proportions and same handle shape as in its reference image, with the same watercolor bouquet: identical number, position and color of the pink and cream roses, green leaves, white lace wrap, pink satin bow and visible stems
+- Same print size, position and background color as in its reference image, soft original colors, not more saturated
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- The mug is frozen in mid-air 10 cm above the water, tilted about 10 degrees, bouquet fully visible and facing the camera
+- A crown-shaped splash opens below it, with thin sheets of water and strings of clear droplets flying outward
+- Water streams off the base and the handle, a few small drops sit on the glaze
+- The front of the bouquet stays free of splashes
+
+LIGHT
+- Large softbox from the upper left, weaker fill light from the right
+- Backlight from behind makes the water edges and droplets sparkle
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners
+- Rippled reflective water surface in the lower quarter, soft transition into the background
+
+CAMERA
+- 85mm lens, f/8, 1/8000 s shutter, every droplet frozen, camera at mug height
+- Mug about 50 percent of the image width including the handle
+- Free space in the top fifth of the image
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, milky water, second mug, loose petals.
 ```
 
 ## Prompt für Claude Code: das Video aus den 4 Bildern

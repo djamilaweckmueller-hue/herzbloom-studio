@@ -72,28 +72,113 @@
   "sprecher": "Manche Geschenke zeigen erst, was in ihnen steckt, wenn es warm wird. Herzbloom. Ab dem ersten Januar.",
   "clips": [
    {
-    "prompt": "Photorealistic product photo, vertical 9:16, premium minimal commercial look. A glossy white ceramic mug with a heart-shaped handle, printed with a watercolor bouquet of blush-pink and cream roses, floating just above a calm, crystal-clear water surface. Soft blush-pink gradient background, gentle studio light, tiny droplets in the air. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "herztasse"
-    ]
+    ],
+    "apple": {
+     "titel": "this exact mug floating above still water.",
+     "szene": [
+      "The mug floats upright 3 to 4 cm above calm, crystal-clear water, not touching it",
+      "Fine concentric ripples directly below the mug, fading outward into an almost still surface",
+      "Complete, physically correct mirror reflection of the mug, slightly softened and gently broken by the ripples",
+      "Small natural sparkles on the wave crests, 6 to 10 clear water droplets of different sizes in the air, none in front of the bouquet"
+     ],
+     "licht": [
+      "Large softbox from the upper left, weaker fill light from the right",
+      "Subtle pink light bouncing from the water onto the underside of the mug"
+     ],
+     "hintergrund": [
+      "Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners",
+      "Soft transition into the water, no hard horizon line"
+     ],
+     "kamera": [
+      "85mm lens, f/8, slightly above eye level, a little of the mug's inside visible",
+      "Mug about 55 to 60 percent of the image width including the handle",
+      "Free space in the top fifth of the image"
+     ],
+     "vermeiden": "loose flowers or petals, second mug"
+    }
    },
    {
-    "prompt": "Photorealistic underwater product photo, vertical 9:16, premium minimal commercial look. A glossy white ceramic mug with a heart-shaped handle and a watercolor rose bouquet sinks slowly through crystal-clear water, surrounded by rising bubbles and soft light rays, gentle blush-pink tint. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "herztasse"
-    ]
+    ],
+    "apple": {
+     "titel": "this exact mug sinking slowly through crystal-clear water.",
+     "szene": [
+      "The mug is fully underwater, tilted about 15 degrees, sinking calmly, bouquet facing the camera",
+      "A trail of fine bubbles rises from the rim and handle, larger soft-focus bubbles in the foreground and background, none covering the bouquet",
+      "Tiny air bubbles cling to the glaze",
+      "The rippling water surface is visible from below at the very top of the image"
+     ],
+     "licht": [
+      "Soft sunlight falls from above in clearly visible, delicate light rays",
+      "Gentle moving caustic patterns on the white ceramic, very subtle on the print"
+     ],
+     "hintergrund": [
+      "Clear water with a gentle blush-pink tint, brighter at the top, deeper dusty rose at the bottom",
+      "Same color world as a blush-pink studio, no blue swimming pool look"
+     ],
+     "kamera": [
+      "Underwater housing, 50mm lens, f/5.6, camera at mug height",
+      "Mug about 55 to 60 percent of the image width including the handle"
+     ],
+     "vermeiden": "fish, plants, sea floor, murky water, second mug"
+    }
    },
    {
-    "prompt": "Photorealistic underwater product photo, vertical 9:16, premium minimal commercial look. A matte black mug floats in crystal-clear water among rising bubbles and light rays, a warm golden glow starting to spread across its surface. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "zaubertasse_schwarz"
-    ]
+    ],
+    "apple": {
+     "titel": "this exact black mug underwater at the moment its transformation begins.",
+     "szene": [
+      "The black mug floats upright in crystal-clear water, tilted very slightly",
+      "A warm golden glow starts at the lower edge of the mug and spreads upward like a thin, glowing line, the rest of the surface is still black",
+      "Fine golden sparks and bubbles spiral loosely around the mug, more below, fewer above",
+      "No roses visible yet, only the promise of change"
+     ],
+     "licht": [
+      "Soft light rays from above, a narrow rim light traces the black silhouette and the handle",
+      "The golden glow lights the nearest bubbles from the inside"
+     ],
+     "hintergrund": [
+      "Clear water in deep dusty rose, almost wine red at the bottom, brighter blush-pink at the top"
+     ],
+     "kamera": [
+      "Underwater housing, 50mm lens, f/5.6, camera at mug height",
+      "Mug about 55 to 60 percent of the image width including the handle"
+     ],
+     "vermeiden": "fire, lava, cracks in the mug, fish, plants, visible motif, second mug"
+    }
    },
    {
-    "prompt": "Photorealistic product photo, vertical 9:16, premium minimal commercial look. A mug showing a watercolor bouquet of blush-pink and cream roses bursts up out of crystal-clear water in a splash of sparkling droplets, frozen in mid-air above a reflective surface, soft blush-pink gradient background. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "zaubertasse_warm"
-    ]
+    ],
+    "apple": {
+     "titel": "this exact mug bursting up out of the water.",
+     "szene": [
+      "The mug is frozen in mid-air 10 cm above the water, tilted about 10 degrees, bouquet fully visible and facing the camera",
+      "A crown-shaped splash opens below it, with thin sheets of water and strings of clear droplets flying outward",
+      "Water streams off the base and the handle, a few small drops sit on the glaze",
+      "The front of the bouquet stays free of splashes"
+     ],
+     "licht": [
+      "Large softbox from the upper left, weaker fill light from the right",
+      "Backlight from behind makes the water edges and droplets sparkle"
+     ],
+     "hintergrund": [
+      "Seamless blush-pink studio gradient with a soft glow behind the product and slightly darker image corners",
+      "Rippled reflective water surface in the lower quarter, soft transition into the background"
+     ],
+     "kamera": [
+      "85mm lens, f/8, 1/8000 s shutter, every droplet frozen, camera at mug height",
+      "Mug about 50 percent of the image width including the handle",
+      "Free space in the top fifth of the image"
+     ],
+     "vermeiden": "milky water, second mug, loose petals"
+    }
    }
   ],
   "regie": {
@@ -282,28 +367,111 @@
   "sprecher": "Draußen Schnee. Drinnen Wärme. Und dann zeigt sich, was in ihr steckt. Die Zaubertasse von Herzbloom.",
   "clips": [
    {
-    "prompt": "Photorealistic product photo, vertical 9:16, premium minimal commercial look. A matte black mug standing in fresh white snow, snowflakes falling, cool blue twilight with a soft blush-pink glow. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "zaubertasse_schwarz"
-    ]
+    ],
+    "apple": {
+     "titel": "this exact black mug standing alone in fresh snow.",
+     "szene": [
+      "The black mug stands upright in untouched, powdery snow and is sunk in by about 1 cm",
+      "A few snowflakes lie on the rim and handle, single ice crystals are visible in the snow",
+      "Large, slow snowflakes fall at different depths, none in front of the middle of the mug",
+      "Everything is still and cold, no steam yet"
+     ],
+     "licht": [
+      "Soft, cool twilight from above, a thin blush-pink rim light traces the silhouette and the handle"
+     ],
+     "hintergrund": [
+      "Quiet winter twilight in cool blue, softly out of focus, with a faint blush-pink glow near the horizon"
+     ],
+     "kamera": [
+      "85mm lens, f/5.6, camera at mug height, very low above the snow",
+      "Mug about 45 percent of the image width including the handle",
+      "Calm empty space in the upper third of the image"
+     ],
+     "vermeiden": "trees in focus, houses, Christmas decoration, footprints, visible motif, second mug"
+    }
    },
    {
-    "prompt": "Photorealistic product photo, vertical 9:16, premium minimal commercial look. Close-up of a matte black mug in fresh snow, warm steam rising from it, the snow around its base starting to melt into sparkling droplets, cool blue twilight with a soft blush-pink glow. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "zaubertasse_schwarz"
-    ]
+    ],
+    "apple": {
+     "titel": "a close view of this exact black mug as it starts to warm the snow around it.",
+     "szene": [
+      "Hot drink inside the mug, not visible, delicate white steam rises in fine curls from the opening",
+      "The snow directly around the base melts in a small irregular ring into clear, sparkling droplets",
+      "Snowflakes on the rim turn into tiny beads of water, which reflect the light",
+      "A few snowflakes still fall in the background"
+     ],
+     "licht": [
+      "Cool twilight from the left, a warm golden light starts at the base of the mug and spreads softly over the melting snow",
+      "Backlight makes the steam clearly visible against the dark background"
+     ],
+     "hintergrund": [
+      "Quiet winter twilight in cool blue, softly out of focus, with a faint blush-pink glow near the horizon"
+     ],
+     "kamera": [
+      "100mm macro lens, f/8, camera at mug height",
+      "Mug about 65 percent of the image width including the handle, still completely visible"
+     ],
+     "vermeiden": "thick smoke, fire, puddles of mud, visible motif, second mug"
+    }
    },
    {
-    "prompt": "Photorealistic product photo, vertical 9:16, premium minimal commercial look. A mug standing in melting snow, its black surface fading away to reveal a watercolor bouquet of blush-pink and cream roses, warm golden light mixing with blue twilight, sparkling droplets. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
+     "zaubertasse_schwarz",
      "zaubertasse_warm"
-    ]
+    ],
+    "apple": {
+     "titel": "this exact color-changing mug in the middle of its transformation, from black to roses.",
+     "szene": [
+      "One single mug stands in melting snow",
+      "The lower half already shows the warm state with the bouquet, the upper half is still black, the transition between them is soft and irregular like evaporating mist",
+      "Where the motif is visible, it matches the warm reference exactly in position and size",
+      "Fine steam rises from the opening, clear droplets sparkle in the snow around the base"
+     ],
+     "licht": [
+      "Warm golden light from the lower right meets cool blue twilight from the upper left",
+      "A narrow edge of light runs exactly along the color transition"
+     ],
+     "hintergrund": [
+      "Quiet winter twilight in cool blue, softly out of focus, with a faint blush-pink glow near the horizon",
+      "The blue turns into warm gold on the right side"
+     ],
+     "kamera": [
+      "85mm lens, f/8, camera at mug height",
+      "Mug about 55 to 60 percent of the image width including the handle"
+     ],
+     "vermeiden": "two mugs, hard straight dividing line, peeling paint, cracks, fire"
+    }
    },
    {
-    "prompt": "Photorealistic product photo, vertical 9:16, premium minimal commercial look. Hero shot of a mug with a watercolor bouquet of blush-pink and cream roses on a small snowy pedestal, warm glow, softly blurred snowflakes, calm empty space in the upper third of the image. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "zaubertasse_warm"
-    ]
+    ],
+    "apple": {
+     "titel": "the hero shot of this exact mug on a small snowy pedestal.",
+     "szene": [
+      "The mug stands centered on a low round pedestal of smooth, compact snow, bouquet facing the camera",
+      "Very fine steam rises from the opening",
+      "A few softly blurred snowflakes float in the background, none in front of the mug",
+      "A small ring of clear droplets glitters around the base"
+     ],
+     "licht": [
+      "Warm, soft key light from the upper left, a long gentle light sweep across the glaze beside the bouquet",
+      "Cool blue fill light in the snow for contrast"
+     ],
+     "hintergrund": [
+      "Smooth gradient from twilight blue at the edges to warm blush-pink and gold behind the mug"
+     ],
+     "kamera": [
+      "85mm lens, f/8, slightly above eye level",
+      "Mug about 50 percent of the image width including the handle",
+      "Calm empty space in the upper third of the image"
+     ],
+     "vermeiden": "trees, Christmas decoration, second mug"
+    }
    }
   ],
   "regie": {
@@ -492,28 +660,111 @@
   "sprecher": "Manche Dinge muss man langsam enthüllen. Die Herztasse von Herzbloom. Übermorgen.",
   "clips": [
    {
-    "prompt": "Photorealistic product photo, vertical 9:16, premium minimal commercial look. A cream pedestal with a mug almost completely hidden under flowing blush-pink silk fabric, only the heart-shaped handle peeking out from under the silk, soft studio light, mysterious calm mood, cream background. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "herztasse"
-    ]
+    ],
+    "apple": {
+     "titel": "this exact mug hidden under silk, only its heart-shaped handle can be seen.",
+     "szene": [
+      "A low round cream pedestal with a matte surface, the mug stands on it, completely covered by the silk",
+      "Only the heart-shaped handle peeks out on the left and is clearly recognizable",
+      "Real heavy silk satin in blush-pink with natural folds, fine weave and a soft sheen",
+      "The fabric follows the shape of the mug and flows over the edge of the pedestal"
+     ],
+     "licht": [
+      "One soft, narrow light from the upper left, the rest falls gently into shadow, mysterious and calm",
+      "A small bright highlight on the handle draws the eye"
+     ],
+     "hintergrund": [
+      "Seamless warm cream studio background, soft gradient, slightly darker image corners, darker than in a normal product photo"
+     ],
+     "kamera": [
+      "85mm lens, f/8, camera at mug height",
+      "Covered mug about 55 percent of the image width",
+      "Calm empty space in the upper third of the image"
+     ],
+     "vermeiden": "visible print, ghost-like shape, second mug, flowers, ribbon, box"
+    }
    },
    {
-    "prompt": "Photorealistic product photo, vertical 9:16, premium minimal commercial look. A glossy white mug with a heart-shaped handle and a watercolor rose bouquet on a cream pedestal, partly covered by flowing blush-pink silk fabric, soft studio light. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "herztasse"
-    ]
+    ],
+    "apple": {
+     "titel": "this exact mug half revealed from under flowing silk.",
+     "szene": [
+      "The mug stands on a low round matte cream pedestal",
+      "The silk covers the right half and the rim, the left half with the handle and part of the bouquet is free",
+      "Real heavy silk satin in blush-pink with natural folds, fine weave and a soft sheen",
+      "The fabric is just starting to slide, long elegant folds run diagonally from the upper right to the lower left"
+     ],
+     "licht": [
+      "Large softbox from the upper left, weaker fill light from the right",
+      "Grazing light brings out the folds and the sheen of the silk"
+     ],
+     "hintergrund": [
+      "Seamless warm cream studio background, soft gradient, slightly darker image corners"
+     ],
+     "kamera": [
+      "85mm lens, f/8, slightly above eye level",
+      "Mug about 55 to 60 percent of the image width including the handle"
+     ],
+     "vermeiden": "second mug, transparent fabric, flowers, ribbon, box"
+    }
    },
    {
-    "prompt": "Photorealistic product photo, vertical 9:16, premium minimal commercial look. Blush-pink silk fabric slides off and falls in mid-air, almost fully revealing a glossy white mug with a heart-shaped handle and a watercolor rose bouquet on a cream pedestal, soft studio light. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "herztasse"
-    ]
+    ],
+    "apple": {
+     "titel": "the moment the silk falls and reveals this exact mug.",
+     "szene": [
+      "The mug stands still on a low round matte cream pedestal, bouquet fully visible and facing the camera",
+      "The silk flies off to the right in mid-air, frozen in a large elegant wave, only one corner still touches the rim",
+      "Real heavy silk satin in blush-pink with natural folds, fine weave and a soft sheen",
+      "No fabric in front of the bouquet"
+     ],
+     "licht": [
+      "Large softbox from the upper left, weaker fill light from the right",
+      "Soft backlight shines through the thin edges of the flying silk"
+     ],
+     "hintergrund": [
+      "Seamless warm cream studio background, soft gradient, slightly darker image corners"
+     ],
+     "kamera": [
+      "85mm lens, f/8, 1/2000 s shutter, fabric frozen with crisp edges, camera slightly above eye level",
+      "Mug about 45 percent of the image width including the handle, enough room for the silk on the right"
+     ],
+     "vermeiden": "second mug, torn fabric, flowers, ribbon, box"
+    }
    },
    {
-    "prompt": "Photorealistic product photo, vertical 9:16, premium minimal commercial look. Hero shot of a glossy white mug with a heart-shaped handle and a watercolor rose bouquet on a cream pedestal, blush-pink silk pooled softly at its base, a soft light sweep across the glaze, calm empty space in the upper third of the image. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.",
     "ref": [
      "herztasse"
-    ]
+    ],
+    "apple": {
+     "titel": "the hero shot of this exact mug on a pedestal.",
+     "szene": [
+      "The mug stands centered on a low round matte cream pedestal, bouquet facing the camera, heart-shaped handle on the left fully visible",
+      "The silk lies pooled in soft folds around the base and flows over the edge of the pedestal",
+      "Real heavy silk satin in blush-pink with natural folds, fine weave and a soft sheen",
+      "Nothing else in the picture"
+     ],
+     "licht": [
+      "Large softbox from the upper left, weaker fill light from the right",
+      "One long, soft light sweep across the glaze beside the bouquet",
+      "Gentle glow behind the mug"
+     ],
+     "hintergrund": [
+      "Seamless warm cream studio background, soft gradient, slightly darker image corners"
+     ],
+     "kamera": [
+      "85mm lens, f/8, slightly above eye level, a little of the mug's inside visible",
+      "Mug about 50 percent of the image width including the handle",
+      "Calm empty space in the upper third of the image"
+     ],
+     "vermeiden": "second mug, flowers, ribbon, box"
+    }
    }
   ],
   "regie": {

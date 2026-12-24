@@ -16,7 +16,43 @@
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Herztasse** (weiße Tasse mit Herzhenkel und Rosenstrauß)
 
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. A cream pedestal with a mug almost completely hidden under flowing blush-pink silk fabric, only the heart-shaped handle peeking out from under the silk, soft studio light, mysterious calm mood, cream background. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: this exact mug hidden under silk, only its heart-shaped handle can be seen. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Heart mug: glossy white ceramic, same proportions, heart-shaped handle with the same thickness and curve
+- Same pale, muted blush-pink print area with its white borders, and the same watercolor bouquet: identical number, position and color of the pink and cream roses, green leaves, white lace wrap, pink satin bow and visible stems
+- Same print size and position. Keep the soft original colors, not stronger, darker or more saturated
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- A low round cream pedestal with a matte surface, the mug stands on it, completely covered by the silk
+- Only the heart-shaped handle peeks out on the left and is clearly recognizable
+- Real heavy silk satin in blush-pink with natural folds, fine weave and a soft sheen
+- The fabric follows the shape of the mug and flows over the edge of the pedestal
+
+LIGHT
+- One soft, narrow light from the upper left, the rest falls gently into shadow, mysterious and calm
+- A small bright highlight on the handle draws the eye
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Seamless warm cream studio background, soft gradient, slightly darker image corners, darker than in a normal product photo
+
+CAMERA
+- 85mm lens, f/8, camera at mug height
+- Covered mug about 55 percent of the image width
+- Calm empty space in the upper third of the image
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, visible print, ghost-like shape, second mug, flowers, ribbon, box.
 ```
 
 ## Bild 2
@@ -24,7 +60,42 @@ Photorealistic product photo, vertical 9:16, premium minimal commercial look. A 
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Herztasse** (weiße Tasse mit Herzhenkel und Rosenstrauß)
 
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. A glossy white mug with a heart-shaped handle and a watercolor rose bouquet on a cream pedestal, partly covered by flowing blush-pink silk fabric, soft studio light. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: this exact mug half revealed from under flowing silk. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Heart mug: glossy white ceramic, same proportions, heart-shaped handle with the same thickness and curve
+- Same pale, muted blush-pink print area with its white borders, and the same watercolor bouquet: identical number, position and color of the pink and cream roses, green leaves, white lace wrap, pink satin bow and visible stems
+- Same print size and position. Keep the soft original colors, not stronger, darker or more saturated
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- The mug stands on a low round matte cream pedestal
+- The silk covers the right half and the rim, the left half with the handle and part of the bouquet is free
+- Real heavy silk satin in blush-pink with natural folds, fine weave and a soft sheen
+- The fabric is just starting to slide, long elegant folds run diagonally from the upper right to the lower left
+
+LIGHT
+- Large softbox from the upper left, weaker fill light from the right
+- Grazing light brings out the folds and the sheen of the silk
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Seamless warm cream studio background, soft gradient, slightly darker image corners
+
+CAMERA
+- 85mm lens, f/8, slightly above eye level
+- Mug about 55 to 60 percent of the image width including the handle
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, second mug, transparent fabric, flowers, ribbon, box.
 ```
 
 ## Bild 3
@@ -32,7 +103,42 @@ Photorealistic product photo, vertical 9:16, premium minimal commercial look. A 
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Herztasse** (weiße Tasse mit Herzhenkel und Rosenstrauß)
 
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. Blush-pink silk fabric slides off and falls in mid-air, almost fully revealing a glossy white mug with a heart-shaped handle and a watercolor rose bouquet on a cream pedestal, soft studio light. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: the moment the silk falls and reveals this exact mug. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Heart mug: glossy white ceramic, same proportions, heart-shaped handle with the same thickness and curve
+- Same pale, muted blush-pink print area with its white borders, and the same watercolor bouquet: identical number, position and color of the pink and cream roses, green leaves, white lace wrap, pink satin bow and visible stems
+- Same print size and position. Keep the soft original colors, not stronger, darker or more saturated
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- The mug stands still on a low round matte cream pedestal, bouquet fully visible and facing the camera
+- The silk flies off to the right in mid-air, frozen in a large elegant wave, only one corner still touches the rim
+- Real heavy silk satin in blush-pink with natural folds, fine weave and a soft sheen
+- No fabric in front of the bouquet
+
+LIGHT
+- Large softbox from the upper left, weaker fill light from the right
+- Soft backlight shines through the thin edges of the flying silk
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Seamless warm cream studio background, soft gradient, slightly darker image corners
+
+CAMERA
+- 85mm lens, f/8, 1/2000 s shutter, fabric frozen with crisp edges, camera slightly above eye level
+- Mug about 45 percent of the image width including the handle, enough room for the silk on the right
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, second mug, torn fabric, flowers, ribbon, box.
 ```
 
 ## Bild 4
@@ -40,7 +146,44 @@ Photorealistic product photo, vertical 9:16, premium minimal commercial look. Bl
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Herztasse** (weiße Tasse mit Herzhenkel und Rosenstrauß)
 
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. Hero shot of a glossy white mug with a heart-shaped handle and a watercolor rose bouquet on a cream pedestal, blush-pink silk pooled softly at its base, a soft light sweep across the glaze, calm empty space in the upper third of the image. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: the hero shot of this exact mug on a pedestal. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Heart mug: glossy white ceramic, same proportions, heart-shaped handle with the same thickness and curve
+- Same pale, muted blush-pink print area with its white borders, and the same watercolor bouquet: identical number, position and color of the pink and cream roses, green leaves, white lace wrap, pink satin bow and visible stems
+- Same print size and position. Keep the soft original colors, not stronger, darker or more saturated
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- The mug stands centered on a low round matte cream pedestal, bouquet facing the camera, heart-shaped handle on the left fully visible
+- The silk lies pooled in soft folds around the base and flows over the edge of the pedestal
+- Real heavy silk satin in blush-pink with natural folds, fine weave and a soft sheen
+- Nothing else in the picture
+
+LIGHT
+- Large softbox from the upper left, weaker fill light from the right
+- One long, soft light sweep across the glaze beside the bouquet
+- Gentle glow behind the mug
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Seamless warm cream studio background, soft gradient, slightly darker image corners
+
+CAMERA
+- 85mm lens, f/8, slightly above eye level, a little of the mug's inside visible
+- Mug about 50 percent of the image width including the handle
+- Calm empty space in the upper third of the image
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, second mug, flowers, ribbon, box.
 ```
 
 ## Prompt für Claude Code: das Video aus den 4 Bildern

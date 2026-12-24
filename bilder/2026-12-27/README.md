@@ -16,7 +16,40 @@
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Zaubertasse kalt** (ganz schwarz, Motiv noch unsichtbar)
 
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. A matte black mug standing in fresh white snow, snowflakes falling, cool blue twilight with a soft blush-pink glow. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: this exact black mug standing alone in fresh snow. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Color-changing mug in its cold state: completely black surface, same proportions, same handle shape and same surface finish as in its reference image, no visible motif unless the scene below asks for it
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- The black mug stands upright in untouched, powdery snow and is sunk in by about 1 cm
+- A few snowflakes lie on the rim and handle, single ice crystals are visible in the snow
+- Large, slow snowflakes fall at different depths, none in front of the middle of the mug
+- Everything is still and cold, no steam yet
+
+LIGHT
+- Soft, cool twilight from above, a thin blush-pink rim light traces the silhouette and the handle
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Quiet winter twilight in cool blue, softly out of focus, with a faint blush-pink glow near the horizon
+
+CAMERA
+- 85mm lens, f/5.6, camera at mug height, very low above the snow
+- Mug about 45 percent of the image width including the handle
+- Calm empty space in the upper third of the image
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, trees in focus, houses, Christmas decoration, footprints, visible motif, second mug.
 ```
 
 ## Bild 2
@@ -24,15 +57,84 @@ Photorealistic product photo, vertical 9:16, premium minimal commercial look. A 
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Zaubertasse kalt** (ganz schwarz, Motiv noch unsichtbar)
 
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. Close-up of a matte black mug in fresh snow, warm steam rising from it, the snow around its base starting to melt into sparkling droplets, cool blue twilight with a soft blush-pink glow. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: a close view of this exact black mug as it starts to warm the snow around it. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Color-changing mug in its cold state: completely black surface, same proportions, same handle shape and same surface finish as in its reference image, no visible motif unless the scene below asks for it
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- Hot drink inside the mug, not visible, delicate white steam rises in fine curls from the opening
+- The snow directly around the base melts in a small irregular ring into clear, sparkling droplets
+- Snowflakes on the rim turn into tiny beads of water, which reflect the light
+- A few snowflakes still fall in the background
+
+LIGHT
+- Cool twilight from the left, a warm golden light starts at the base of the mug and spreads softly over the melting snow
+- Backlight makes the steam clearly visible against the dark background
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Quiet winter twilight in cool blue, softly out of focus, with a faint blush-pink glow near the horizon
+
+CAMERA
+- 100mm macro lens, f/8, camera at mug height
+- Mug about 65 percent of the image width including the handle, still completely visible
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, thick smoke, fire, puddles of mud, visible motif, second mug.
 ```
 
 ## Bild 3
 
-📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Zaubertasse warm** (Rosenstrauß sichtbar)
+📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Zaubertasse kalt** (ganz schwarz, Motiv noch unsichtbar) + Produktfoto der **Zaubertasse warm** (Rosenstrauß sichtbar)
 
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. A mug standing in melting snow, its black surface fading away to reveal a watercolor bouquet of blush-pink and cream roses, warm golden light mixing with blue twilight, sparkling droplets. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded images as the strict product references and create a new photorealistic advertising photo: this exact color-changing mug in the middle of its transformation, from black to roses. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Color-changing mug in its cold state: completely black surface, same proportions, same handle shape and same surface finish as in its reference image, no visible motif unless the scene below asks for it
+- Color-changing mug in its warm state: same proportions and same handle shape as in its reference image, with the same watercolor bouquet: identical number, position and color of the pink and cream roses, green leaves, white lace wrap, pink satin bow and visible stems
+- Same print size, position and background color as in its reference image, soft original colors, not more saturated
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- One single mug stands in melting snow
+- The lower half already shows the warm state with the bouquet, the upper half is still black, the transition between them is soft and irregular like evaporating mist
+- Where the motif is visible, it matches the warm reference exactly in position and size
+- Fine steam rises from the opening, clear droplets sparkle in the snow around the base
+
+LIGHT
+- Warm golden light from the lower right meets cool blue twilight from the upper left
+- A narrow edge of light runs exactly along the color transition
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Quiet winter twilight in cool blue, softly out of focus, with a faint blush-pink glow near the horizon
+- The blue turns into warm gold on the right side
+
+CAMERA
+- 85mm lens, f/8, camera at mug height
+- Mug about 55 to 60 percent of the image width including the handle
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, two mugs, hard straight dividing line, peeling paint, cracks, fire.
 ```
 
 ## Bild 4
@@ -40,7 +142,42 @@ Photorealistic product photo, vertical 9:16, premium minimal commercial look. A 
 📎 **Mit diesem Prompt in ChatGPT hochladen:** Produktfoto der **Zaubertasse warm** (Rosenstrauß sichtbar)
 
 ```text
-Photorealistic product photo, vertical 9:16, premium minimal commercial look. Hero shot of a mug with a watercolor bouquet of blush-pink and cream roses on a small snowy pedestal, warm glow, softly blurred snowflakes, calm empty space in the upper third of the image. No text, no logos, no people. Keep the product design exactly as in the uploaded reference image.
+Use the uploaded image as the strict product reference and create a new photorealistic advertising photo: the hero shot of this exact mug on a small snowy pedestal. Vertical 9:16, highest available quality.
+
+PRODUCT (must stay identical to the reference)
+- Color-changing mug in its warm state: same proportions and same handle shape as in its reference image, with the same watercolor bouquet: identical number, position and color of the pink and cream roses, green leaves, white lace wrap, pink satin bow and visible stems
+- Same print size, position and background color as in its reference image, soft original colors, not more saturated
+- If names, a date or placeholder lettering are visible in the reference, leave them out and continue the plain print area there
+
+SCENE
+- The mug stands centered on a low round pedestal of smooth, compact snow, bouquet facing the camera
+- Very fine steam rises from the opening
+- A few softly blurred snowflakes float in the background, none in front of the mug
+- A small ring of clear droplets glitters around the base
+
+LIGHT
+- Warm, soft key light from the upper left, a long gentle light sweep across the glaze beside the bouquet
+- Cool blue fill light in the snow for contrast
+- Crisp, elongated highlights on edges and curves of the product, none covering the motif
+- Whites stay clean with visible detail, blacks keep visible shape, nothing overexposed
+
+BACKGROUND
+- Smooth gradient from twilight blue at the edges to warm blush-pink and gold behind the mug
+
+CAMERA
+- 85mm lens, f/8, slightly above eye level
+- Mug about 50 percent of the image width including the handle
+- Calm empty space in the upper third of the image
+- Main subject horizontally centered, its middle slightly above the center of the image, never close to the top or bottom edge, so that a wide crop of the middle still shows it completely
+- Main subject sharp from front to back, background softly blurred
+
+STYLE
+- Real high-end commercial studio photography, natural material texture, fine realistic detail
+- Calm, minimal, precise composition with a lot of empty space
+- Not a 3D render, not an illustration, no plastic look, no excessive bloom
+
+AVOID
+Any added text, letters or numbers, logos, watermarks, people, hands, extra objects, changed product design, deformed or missing handle, cropped product, trees, Christmas decoration, second mug.
 ```
 
 ## Prompt für Claude Code: das Video aus den 4 Bildern
