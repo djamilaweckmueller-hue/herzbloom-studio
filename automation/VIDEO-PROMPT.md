@@ -93,8 +93,8 @@ Darunter bleibt frei: Dort liegen Text und Knöpfe von TikTok und Instagram.
 
 Die Inhaberin will für jedes Apple-Style-Bild einen ausführlichen ChatGPT-Prompt mit den Abschnitten PRODUCT, SCENE,
 LIGHT, BACKGROUND, CAMERA, STYLE und AVOID. Kurze Prompts gibt es für dieses Format nicht mehr. Das Schema steht in
-`automation/apple_style.py`; im Plan steht pro Bild nur, was sich ändert (`"apple": {...}`). Die Hauptbilder für alle
-Apple-Tage ab 2027 sind schon geschrieben: `automation/apple-2027.json`, lesbar in `bilder/apple-style-2027.md`.
+`automation/apple_style.py`; im Plan steht pro Bild nur, was sich ändert (`"apple": {...}`). Jedes Video
+hat 4 Bild-Prompts. Für alle Apple-Tage ab 2027 sind sie schon geschrieben: `automation/apple-2027.json`, lesbar in `bilder/apple-style-2027.md`.
 
 ## Regeln
 

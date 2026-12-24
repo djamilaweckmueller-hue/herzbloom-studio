@@ -73,14 +73,15 @@ def prompt(clip):
     z += liste("SCENE", a["szene"])
     z += liste("LIGHT", a["licht"] + FEST["licht"])
     z += liste("BACKGROUND", a["hintergrund"])
-    z += liste("CAMERA", a["kamera"] + FEST["kamera"])
+    z += liste("CAMERA", a["kamera"] + (FEST["kamera"][1:] if a.get("anschnitt") else FEST["kamera"]))
     z += liste("STYLE", FEST["stil"])
     verbot = [] if a.get("schrift") else ["Any added text, letters or numbers"]
     verbot += ["logos, watermarks", a.get("personen", "people, hands"), "extra objects"]
     if refs:
         verbot.append("changed product design, deformed or missing handle" if any("tasse" in r for r in refs)
                       else "changed product design")
-    verbot.append("cropped product")
+    if not a.get("anschnitt"):  # Nahaufnahmen dürfen das Produkt anschneiden
+        verbot.append("cropped product")
     if a.get("vermeiden"):
         verbot.append(a["vermeiden"])
     text = ", ".join(verbot)
@@ -92,14 +93,17 @@ def main():
     from bild_ordner import REFERENZ, datum_de
     tage = json.loads(pathlib.Path(sys.argv[1]).read_text())
     z = ["# Apple-Style 2027: Bild-Prompts", "",
-         "Ein ausführlicher ChatGPT-Prompt pro Apple-Tag im Content-Plan (jeweils das Hauptbild). "
-         "Die Ordner mit allen 4 Bildern pro Tag entstehen später mit `automation/bild_ordner.py`.", ""]
+         "Für jeden Apple-Tag im Content-Plan 4 ausführliche ChatGPT-Prompts, Bild 1 bis Bild 4 in der Reihenfolge des Videos. "
+         "Mach die 4 Bilder eines Tages im selben ChatGPT-Chat, dann passen sie besser zusammen.", "",
+         "Die Ordner zum Hochladen entstehen später mit `automation/bild_ordner.py` aus denselben Daten.", ""]
     for t in tage:
-        assert dt.date.fromisoformat(t["datum"])
-        z += [f"## {datum_de(t['datum'])} · {t['produkt']}", ""]
-        if t["ref"]:
-            z += ["📎 **Mit diesem Prompt in ChatGPT hochladen:** " + " + ".join(REFERENZ[r] for r in t["ref"]), ""]
-        z += ["```text", prompt(t), "```", ""]
+        assert dt.date.fromisoformat(t["datum"]) and len(t["clips"]) == 4
+        z += [f"## {datum_de(t['datum'])} · {t['produkt']}", "", f"**Szene:** {t['idee']}", ""]
+        for n, clip in enumerate(t["clips"], 1):
+            z += [f"### Bild {n}", ""]
+            if clip["ref"]:
+                z += ["📎 **Mit diesem Prompt in ChatGPT hochladen:** " + " + ".join(REFERENZ[r] for r in clip["ref"]), ""]
+            z += ["```text", prompt(clip), "```", ""]
     print("\n".join(z).rstrip())
 
 
