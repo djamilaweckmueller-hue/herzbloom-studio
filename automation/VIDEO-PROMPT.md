@@ -75,6 +75,13 @@ Schlussakkord. Beim Hook und an Wendepunkten darf die Musik kurz aussetzen.
 Rahmen x 64–1016, y 172–940 · Untertitel-Grundlinie y 1062 (Mitte x 505) · Bodenlinie y 1468 · Beschriftung y 1518.
 Darunter bleibt frei: Dort liegen Text und Knöpfe von TikTok und Instagram.
 
+## Personalisierung: Pflicht in jedem Tassen-Video (seit 25.12.2026)
+
+Wunsch der Inhaberin: Sobald eine Herztasse oder Zaubertasse vorkommt, zeigt das Video, dass man sie personalisieren kann.
+Eine eigene Szene von etwa 2 bis 3 s nach der ANTWORT: Namen und Datum tippen sich ein und erscheinen auf der Tasse.
+Der genaue Auftrag steht als Block PERSONALISIERUNG im Prompt jedes Tages (`PERSONALISIERUNG` in `automation/bild_ordner.py`).
+Fehlt er in einem älteren Prompt, gilt er trotzdem. Reine Fotopuzzle-Videos sind ausgenommen.
+
 ## Für jeden Tag angepasst
 
 - **Material:** die 4 Bilder aus `bilder/<datum>/` (von der Inhaberin in ChatGPT gemacht, meist 2:3 Hochformat; auf 1080×1920 zuschneiden). Dazu Produktfotos aus `renderer/web/assets/` und das Logo aus `logo/export/`.

@@ -221,6 +221,15 @@ ANTWORT (Rahmen, Bild 3 → 4): Und dann / zeigt sich, / was in ihr / *steckt*.
 SCHLUSS (Vollbild, Bild 4, die letzten 3–4 s): Die *Zaubertasse* / von *Herzbloom*.
 Schlusskarte: Folgen-Karte mit dem Herzbloom-Profilbild, Zeile „Shop-Eröffnung · 01.01.2027“, kleine Zeile „Ab 2 Tassen 10 % sparen“.
 
+PERSONALISIERUNG (Pflicht in jedem Tassen-Video)
+Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und einem Datum. Eigene kleine Szene, etwa 2 bis 3 Sekunden, am besten direkt nach der ANTWORT und vor dem SCHLUSS. Das Video bleibt insgesamt bei 15 bis 20 Sekunden.
+- Ablauf: Erst steht dort „Name + Name“ und „Datum“. Dann tippen sich Beispielnamen und ein Datum Buchstabe für Buchstabe ein, mit blinkendem Cursor und leisem Tippgeräusch, und erscheinen gleichzeitig auf der Tasse. Zum Abschluss ein kleines Funkeln.
+- Beispiel: „Mia + Ben“ und „12.05.2023“. Kommen im Video Figuren vor, nimm ihre Namen (z. B. „Lina + Ben“, „Bloomy + Du“). Keine echten Kundendaten.
+- Untertitel dazu, zusätzlich zum Drehbuch: „Mit *euren* / *Namen*. / Und eurem / *Datum*.“ Kommen die Namen schon im Drehbuch vor, zeig die Szene genau dort und ergänze nur das Datum.
+- Herztasse: 3D-Tasse mit drawMug und updateTex aus renderer/lib/herzbloom.js, sie dreht sich zur Seite mit den Namen. Vorbild ist die Tipp-Szene in renderer/web/main.js (mugText, cardUI), fertig zu sehen in docs/videos/2026-12-21-herztasse-showreel.mp4.
+- Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
+- Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (schwarze Tasse im Schnee): Hook. Kaltes Blau, Stille, Schneeflocken in mehreren Tiefen, extrem langsame Kamerafahrt. Die Tasse ist zuerst nur eine Silhouette.
 - Bild 2 (Dampf steigt auf, der Schnee schmilzt): Wandel. Dampf zieht durchs Bild, Tropfen glitzern, von der Tasse aus breitet sich warmes Licht aus.
@@ -239,5 +248,5 @@ TECHNIK UND REGELN
 - Keine kostenpflichtigen Dienste.
 
 BEVOR DU FERTIG BIST
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```

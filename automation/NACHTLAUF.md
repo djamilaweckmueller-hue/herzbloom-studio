@@ -50,6 +50,7 @@ in einer normalen Sitzung, nicht nachts.
    Musik, Schlusskarte). Das **DREHBUCH** darin enthält die Untertitel wörtlich, nach Phasen (HOOK, ERKLÄREN, WENDUNG,
    ANTWORT, SCHLUSS), mit Ideen für die Piktogramme. Fehlt das Drehbuch, schreib es selbst nach dem Schema;
    der Sprechertext der Inhaberin steckt dann wörtlich darin.
+   Bei Tassen ist der Block **PERSONALISIERUNG** Pflicht: Namen und Datum tippen sich ein und erscheinen auf der Tasse.
 2. Sieh dir **jedes** Bild im Ordner an (Read-Tool). Die Dateinamen sind frei gewählt, meist von ChatGPT.
    Ordne die Bilder nach Inhalt den Prompts Bild 1–4 zu. Weitere Dateien im Ordner sind Produktfotos
    oder iPhone-Screenshots. Die darfst du als Material nutzen, aber nie mit Bildschirm-Oberfläche zeigen.
@@ -144,6 +145,7 @@ Sieh dir die Übersicht an. Prüfe außerdem Standbilder mitten in jedem Überga
 - Keine schwarzen Ränder.
 - Nichts verschwommen außerhalb der Übergänge.
 - Das Produkt ist gut zu sehen.
+- Bei Tassen: Die Personalisierung (Namen und Datum) kommt vor, ist gut lesbar und steht mindestens 1 s fertig da.
 - Die Sicherheitszonen sind frei.
 
 Dann das ganze Video rendern, etwa 1 Minute:
