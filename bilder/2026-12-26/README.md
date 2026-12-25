@@ -57,11 +57,26 @@ Produkt: Zaubertasse „Rosenstrauß“
 Content-Idee: Folge 1: Lina und Ben am Weihnachtsmorgen. Ben gießt Kakao in eine schwarze Tasse, Rosen erscheinen, Lina staunt.
 Ziel: Den Überraschungsmoment der Zaubertasse zeigen: ein normaler Morgen, dann ein Staunen, das man selbst verschenken will.
 
+HOOK UND REICHWEITE (wichtigster Teil, die ersten 3 Sekunden entscheiden)
+- Hook-Art: Beziehungs-Moment mit Fallhöhe
+- START, das allererste Bild: Bild 1 mit schnellem Zoom auf die schwarze Tasse, dann Ruck zurück auf beide. Schallplatten-Kratzer.
+- Warum man es weiterschickt: Mitfühlen und Lachen: „Stell dir vor, er schenkt dir das.“
+- Schleife: Der Zoom fährt am Ende wieder auf die Tasse, die abkühlt und schwarz wird: Das ist das erste Bild.
+- Bild 0 ist scharf, hell genug und schon in Bewegung: keine Einblendung, kein Weißblitz, keine Unschärfe, kein Logo, keine Begrüßung. Es muss auch als Standbild neugierig machen.
+- Der Hook wirkt dreifach gleichzeitig: Bewegung im Bild, Text und ein auffälliges Geräusch auf Bild 0. Alle drei erzählen dasselbe.
+- Die erste Einblendung steht ab Bild 0 lesbar da. Spätestens nach 2,5 s ist der ganze Hook-Satz gelesen, auch ohne Ton.
+- Etwa alle 1 bis 2 s ändert sich sichtbar etwas: Schnitt, Zoom, neues Piktogramm oder Effekt. Kein Standbild länger als 1,5 s, außer zum Lesen der Namen.
+- Kurz vor der Auflösung ein Moment Stille (0,3 bis 0,5 s), dann Bild, Ton und Text auf denselben Schlag.
+- Halte, was der Hook verspricht: Die Auflösung muss klar zu sehen sein. Keine erfundenen Geschichten, Zahlen oder Kundenstimmen.
+- Länge: lieber 15 bis 17 s als 20 s. Streiche Leerlauf, nicht die Lesezeit.
+- Schleife im Ton: Nach dem Schlussakkord führt ein kurzer Auftakt zurück zum ersten Geräusch. Die Folgen-Karte ist vorher vollständig zu sehen und verschwindet in den letzten 0,3 s.
+- Kein Wasserzeichen einer anderen App.
+
 SCHEMA (gilt für jedes Herzbloom-Video, nach dem Referenzvideo der Inhaberin)
 Baue das Video mit renderer/lib/schema.js. Muster: renderer/videos/schema-muster/ (Code, Ton, Zeitplan).
-1. HOOK im Vollbild: Bild 1 füllt den Bildschirm, darüber große weiße Untertitel. Eine Frage oder Behauptung, die neugierig macht. Dabei zeichnet sich ein rotes, offenes Herz: Die Frage ist offen.
+1. HOOK im Vollbild (höchstens 2,5 s): Das stärkste Bild füllt den Bildschirm und bewegt sich ab dem ersten Bild, darüber große weiße Untertitel. Eine konkrete Frage oder Behauptung, die neugierig macht. Dabei zeichnet sich ein rotes, offenes Herz: Die Frage ist offen.
 2. ERKLÄR-LAYOUT: Das Bild schrumpft in einen abgerundeten Rahmen oben, das offene Herz wandert in seine Ecke. Darunter große Untertitel auf Creme, darunter schwarze Piktogramme auf einer gezeichneten Bodenlinie mit kleiner grauer Beschriftung. Im Rahmen wechseln die Bilder mit der Geschichte, mit Kamerafahrt, harten Schnitten und Effekten.
-3. OFFENE FRAGEN: Jeder Satz macht neugierig auf den nächsten. Die Auflösung kommt erst spät.
+3. OFFENE FRAGEN: Jeder Satz macht neugierig auf den nächsten. Alle 2 bis 3 Sekunden gibt es eine kleine Belohnung (neues Bild, Bewegung, Pointe). Die große Auflösung kommt etwa nach der Hälfte bis zwei Dritteln.
 4. ANTWORT: Das offene Herz fliegt herbei und schließt sich, mit Herzchen-Explosion und Klang.
 5. SCHLUSS im Vollbild: Bild 4 groß, Aufruf in Untertiteln, die Folgen-Karte von Herzbloom fällt herein und wird angetippt.
 Untertitel: 1 bis 3 Wörter pro Einblendung, ein Schlüsselwort in Weinrot, neue Einblendung auf dem Schlag der Musik.
@@ -74,32 +89,33 @@ KI-Avatar-Serie: ein Mini-Film mit Anfang, Wendung und Gefühl. Lina und Ben als
 Marke: Farben Creme, Blushrosa und Weinrot, Schriften wie im Muster.
 
 DREHBUCH (Untertitel wörtlich; „/“ = neue Einblendung, *Wort* = Schlüsselwort in Weinrot)
-HOOK (Vollbild, Bild 1, etwa 0–3 s): Diese *schwarze* Tasse / hat ein / *Geheimnis*.
-   Das offene Herz öffnet sich bei „Geheimnis“.
-ERKLÄREN (Rahmen, Bild 1 → 2): Das sind / *Lina* / und *Ben*. / Ein ganz / *normaler* / Weihnachtsmorgen –
-   Piktogramm: zwei Figuren wie im Referenzvideo (Beschriftung LINA, BEN), schwarze Tasse zwischen ihnen
-WENDUNG (Rahmen, Bild 2 → 3): Ben gießt / *Kakao* ein … / bis die Tasse / *warm* wird.
-   Piktogramm: Kanne, Tropfen, Dampf steigt; über Lina ein rotes „?“
-ANTWORT (Rahmen, Bild 3 → 4): *Rosen*. / Einfach / *aufgeblüht*.
-   Piktogramm: rotes Herz blüht auf der Tasse auf, über Lina ein „!“, Herz zwischen den Figuren; das Herz schließt sich bei „Rosen“
+HOOK (Vollbild, etwa 0–2,5 s, Start siehe HOOK UND REICHWEITE): Er schenkt ihr / eine *schwarze* Tasse. / Zu *Weihnachten*.
+   Das offene Herz öffnet sich bei „Weihnachten“.
+ERKLÄREN (Rahmen, Bild 1 → 2): Das sind / *Lina* und *Ben*. / Ein ganz / *normaler* / Weihnachtsmorgen –
+   Piktogramm: zwei Figuren (LINA, BEN), schwarze Tasse dazwischen, über Lina „…“
+WENDUNG (Rahmen, Bild 2 → 3): bis die *Tasse* / *warm* wird. / Warte …
+   Piktogramm: Kanne, Kakao, Dampf steigt, rotes „?“ über Lina, die Musik wird fast still
+ANTWORT (Rahmen, Bild 3 → 4): *Rosen*. / Überall *Rosen*.
+   Piktogramm: Rosen blühen auf der Tasse auf, über Lina „!“, Herz zwischen den Figuren; das Herz schließt sich beim ersten „Rosen“
+PERSONALISIEREN (Rahmen, eigene Szene, etwa 2–3 s): Und ihre / *Namen*. / Und ihr / *Datum*.
+   Piktogramm: Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein („Lina + Ben“)
 SCHLUSS (Vollbild, Bild 4, die letzten 3–4 s): Ab dem / *ersten Januar* / bei *Herzbloom*.
 Schlusskarte: Folgen-Karte mit dem Herzbloom-Profilbild, Zeile „Shop-Eröffnung · 01.01.2027“, kleine Zeile „Ab 2 Tassen 10 % sparen“.
 
 PERSONALISIERUNG (Pflicht in jedem Tassen-Video)
-Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und einem Datum. Eigene kleine Szene, etwa 2 bis 3 Sekunden, am besten direkt nach der ANTWORT und vor dem SCHLUSS. Das Video bleibt insgesamt bei 15 bis 20 Sekunden.
+Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und einem Datum. Eigene kleine Szene, etwa 2 bis 3 Sekunden, an der Stelle PERSONALISIEREN im Drehbuch (sonst direkt nach der ANTWORT). Das Video bleibt insgesamt bei 15 bis 20 Sekunden.
 - Ablauf: Erst steht dort „Name + Name“ und „Datum“. Dann tippen sich Beispielnamen und ein Datum Buchstabe für Buchstabe ein, mit blinkendem Cursor und leisem Tippgeräusch, und erscheinen gleichzeitig auf der Tasse. Zum Abschluss ein kleines Funkeln.
 - Beispiel: „Mia + Ben“ und „12.05.2023“. Kommen im Video Figuren vor, nimm ihre Namen (z. B. „Lina + Ben“, „Bloomy + Du“). Keine echten Kundendaten.
-- Untertitel dazu, zusätzlich zum Drehbuch: „Mit *euren* / *Namen*. / Und eurem / *Datum*.“ Kommen die Namen schon im Drehbuch vor, zeig die Szene genau dort und ergänze nur das Datum.
+- Untertitel dazu stehen im Drehbuch unter PERSONALISIEREN. Fehlt die Zeile dort, nimm: „Mit *euren* / *Namen*. / Und eurem / *Datum*.“
 - Herztasse: 3D-Tasse mit drawMug und updateTex aus renderer/lib/herzbloom.js, sie dreht sich zur Seite mit den Namen. Vorbild ist die Tipp-Szene in renderer/web/main.js (mugText, cardUI), fertig zu sehen in docs/videos/2026-12-21-herztasse-showreel.mp4.
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
 IM BILD (was im Rahmen passiert)
-- Bild 1 (Lina und Ben am Küchentisch): Hook. Wie ein Filmanfang mit sanfter Parallaxe. Die Namen „Lina“ und „Ben“ erscheinen verspielt neben den Figuren. Die schwarze Tasse steht geheimnisvoll in der Mitte.
+- Bild 1 (Lina und Ben am Küchentisch): Hook. Schneller Zoom auf die schwarze Tasse, Musikstopp, Ruck zurück auf beide. Die Namen kommen erst danach.
 - Bild 2 (Ben gießt Kakao ein): Spannung. Schneller Schnitt auf die Nahaufnahme, Dampf steigt auf, die Kamera sinkt mit dem Kakao in Richtung Tasse, der Beat wird dichter.
 - Bild 3 (die Rosen erscheinen): Der Wow-Moment. Das Motiv blüht von unten nach oben auf, mit Lichtkante, Funken und Blütenblättern. Kurz die Zeit anhalten.
 - Bild 4 (Lina staunt und umarmt Ben): Auflösung. Warmes Licht flutet das Bild, Herzen und Funken, die Kamera zieht langsam zurück, sodass die Tasse im Vordergrund gut zu sehen ist.
-In den ersten 2 Sekunden muss etwas passieren, das zum Weiterschauen zwingt.
 
 TON
 Warm und filmisch: Klavier und Streicher, vor der Verwandlung fast still, dann ein heller, glücklicher Einsatz. Selbst erzeugte Musik und Soundeffekte, genau auf Schnitte, Untertitel und Piktogramme gesetzt (leises Klicken bei jeder Einblendung, Klang beim Schließen des Herzens). Keine fremde Musik, keine Stimme.
@@ -112,5 +128,6 @@ TECHNIK UND REGELN
 - Keine kostenpflichtigen Dienste.
 
 BEVOR DU FERTIG BIST
+Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
 Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```

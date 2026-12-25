@@ -50,6 +50,8 @@ in einer normalen Sitzung, nicht nachts.
    Musik, Schlusskarte). Das **DREHBUCH** darin enthält die Untertitel wörtlich, nach Phasen (HOOK, ERKLÄREN, WENDUNG,
    ANTWORT, SCHLUSS), mit Ideen für die Piktogramme. Fehlt das Drehbuch, schreib es selbst nach dem Schema;
    der Sprechertext der Inhaberin steckt dann wörtlich darin.
+   Der Block **HOOK UND REICHWEITE** ist der wichtigste Teil (Hintergrund: `automation/VIRAL-RECHERCHE.md`). Widerspricht ihm
+   das Muster-Video oder diese Anleitung, gilt der Block.
    Bei Tassen ist der Block **PERSONALISIERUNG** Pflicht: Namen und Datum tippen sich ein und erscheinen auf der Tasse.
 2. Sieh dir **jedes** Bild im Ordner an (Read-Tool). Die Dateinamen sind frei gewählt, meist von ChatGPT.
    Ordne die Bilder nach Inhalt den Prompts Bild 1–4 zu. Weitere Dateien im Ordner sind Produktfotos
@@ -141,6 +143,8 @@ python3 ../automation/tagesvideo.py bogen <datum>     # Übersicht nach /tmp/bog
 ```
 
 Sieh dir die Übersicht an. Prüfe außerdem Standbilder mitten in jedem Übergang. Erst weiter, wenn alles stimmt:
+- Hook: Standbilder bei 0, 0.5, 1 und 2.5 s zusätzlich rendern. Bild 0 ist scharf, in Bewegung und macht neugierig,
+  ohne Weißblitz oder Unschärfe. Der Hook-Satz ist nach 2,5 s gelesen. Das letzte Bild geht ohne Bruch ins erste über.
 - Text gut lesbar und nirgends abgeschnitten. Kein Piktogramm, „?“ oder Deckel ragt in den Untertitel.
 - Keine schwarzen Ränder.
 - Nichts verschwommen außerhalb der Übergänge.
@@ -155,7 +159,8 @@ ffprobe -v error -show_entries format=duration,size -of compact videos/<datum>/v
 ffmpeg -loglevel error -y -i videos/<datum>/video.mp4 -vf "fps=1,scale=270:480,tile=7x3" -frames:v 1 /tmp/kontrolle.jpg
 ```
 Sieh dir `/tmp/kontrolle.jpg` an. Der Ton wird mit `audio.py` erzeugt.
-Er sollte an den Schnitten Akzente haben und zum Schluss einen klaren Schlussakkord.
+Er beginnt sofort mit einem auffälligen Geräusch, hat an den Schnitten Akzente und zum Schluss einen klaren Schlussakkord
+mit kurzem Auftakt zurück zum Anfang.
 
 Dann ablegen und hochladen. Der Kurzname ist klein und ohne Umlaute, z. B. `bloomy-wunschzettel`:
 ```bash
@@ -169,7 +174,8 @@ Bei einem Netzwerkfehler den Push bis zu 4-mal wiederholen und dazwischen warten
 
 Schreib `automation/captions/<datum>.txt` nach diesen Regeln der Inhaberin:
 - Warm, liebevoll und verspielt, Du-Form, Deutsch, 2 bis 4 kurze Sätze.
-- Erster Satz als Haken, am Ende eine Frage an die Zuschauer.
+- Erster Satz als Haken, passend zum Hook im Video, mit dem Wort, nach dem man suchen würde (z. B. „personalisierte Tasse“).
+  Am Ende eine leichte, echte Frage an die Zuschauer. Kein Betteln um Likes, Kommentare oder Markierungen.
 - Höchstens 2 Emojis.
 - Nichts erfinden: keine Preise, Lieferzeiten, Bewertungen. Andere Rabatte als die zwei hier nie erwähnen.
 - **Pärchen-Vorteil** (von der Inhaberin am 22.12.2026 bestätigt): Kommt eine Herztasse oder Zaubertasse vor,

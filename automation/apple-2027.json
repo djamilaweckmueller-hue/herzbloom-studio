@@ -125,7 +125,55 @@
      "personen": "people or faces outside the printed photo, hands"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Entscheidungsfrage",
+   "erstes_bild": "Bild 4 für 0,4 s hell erleuchtet, dann knallt das Licht aus und nur Bild 1 bleibt. Lauter Schalter-Klack.",
+   "weiterschicken": "Mitentscheiden: Man schreibt seine Zahl in die Kommentare.",
+   "loop": "Am Ende geht das Licht aus, das nächste Einschalten ist das erste Bild."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "*Drei* Geschenke. / Du darfst nur / *eins* behalten.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „eins“"
+   ],
+   [
+    "ERKLÄREN",
+    "Nummer *1*: / Die *Herztasse*.",
+    "große rote „1“, Tasse mit Herz-Henkel"
+   ],
+   [
+    "WENDUNG",
+    "Nummer *2*: / Die *Zaubertasse*. / Nummer *3*: / Das *Fotopuzzle*.",
+    "„2“ mit schwarzer Tasse und Dampf, „3“ mit Puzzleteil"
+   ],
+   [
+    "ANTWORT",
+    "Oder *alle*: / Herzbloom / ist *offen*.",
+    "alle drei zusammen; das Herz schließt sich bei „offen“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Tassen mit / *euren Namen* / und *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein, auf der Herztasse"
+   ],
+   [
+    "SCHLUSS",
+    "Und ab zwei Tassen / *zehn Prozent* – / unser *Pärchen-Vorteil*. / *1*, *2* oder *3*?",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Eröffnung mit Mitmach-Frage: Jeder soll im Kopf sofort sein Lieblingsprodukt wählen.",
+   "szenen": [
+    "Bild 1 (Licht auf der Herztasse): Hook und Nummer 1. Lichtkegel springt mit einem Klack an, schneller Zoom auf den Herz-Henkel.",
+    "Bild 2 (Licht auf der Zaubertasse): Der Kegel wischt weiter, die schwarze Silhouette bekommt eine Lichtkante.",
+    "Bild 3 (Licht auf dem Fotopuzzle): Der Kegel wischt weiter, ein Puzzleteil rastet mit Klick ein.",
+    "Bild 4 (alle drei): Volles Licht auf den Schlag, kurze Fahrt nach hinten, alle drei zu sehen."
+   ],
+   "musik": "Großer, trockener Beat mit Schalter-Klacks, vor „offen“ ein Takt Spannung, dann voller Einsatz."
+  }
  },
  {
   "datum": "2027-01-05",
@@ -238,7 +286,55 @@
      "vermeiden": "spoon, saucer, beans, second mug"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Warnung mit Pointe",
+   "erstes_bild": "Bild 2, der Kaffeestrahl trifft schon die Tasse, Dampf schießt hoch. Zischen.",
+   "weiterschicken": "Staunen: Das zeigt man dem Kaffeemenschen, den man kennt.",
+   "loop": "Die Rosen verblassen am Ende wieder zu Schwarz, der nächste Kaffeestrahl startet."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Gieß hier / *niemals* / Kaffee rein …",
+    "keins (Vollbild); das offene Herz öffnet sich bei „niemals“"
+   ],
+   [
+    "ERKLÄREN",
+    "… wenn du / *Überraschungen* / nicht magst. / Kalt: *schwarz*.",
+    "schwarze Tasse, Kaffeekanne mit rotem Verbotskreis, der wackelt"
+   ],
+   [
+    "WENDUNG",
+    "Zu *spät*. / Es *passiert* schon.",
+    "Kanne kippt, Dampf, Tasse füllt sich von unten rot, Musik hält kurz an"
+   ],
+   [
+    "ANTWORT",
+    "Warm: / voller *Rosen*. / Die *Zaubertasse* / von Herzbloom –",
+    "Rosen blühen auf der Tasse auf; das Herz schließt sich bei „Rosen“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "auf Wunsch / mit *euren Namen*. / Und eurem *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein"
+   ],
+   [
+    "SCHLUSS",
+    "Wem würdest *du* / Kaffee eingießen?",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Die Verwandlung der Zaubertasse so zeigen, dass man sie sofort jemandem vorführen will.",
+   "szenen": [
+    "Bild 1 (schwarze Tasse im Dunkeln): Kurz nach dem Hook, Lichtkante läuft um die Silhouette.",
+    "Bild 2 (Kaffee wird eingegossen): Hook. Strahl, Dampf und Spritzer ab dem ersten Bild, Kamera nah dran.",
+    "Bild 3 (Verwandlung): Lichtkante läuft von unten nach oben über die Tasse, Zeit hält kurz an.",
+    "Bild 4 (Tasse voller Rosen): Hero-Shot, Lichtschweif über die Glasur."
+   ],
+   "musik": "Dunkler, reduzierter Beat, Zischen und Tropfen im Takt, bei den Rosen öffnet sich ein warmer Akkord."
+  }
  },
  {
   "datum": "2027-01-08",
@@ -353,7 +449,50 @@
      "personen": "people or faces outside the printed photo, hands"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Schockierende Behauptung",
+   "erstes_bild": "Bild 4 für 0,3 s, dann zerspringt das Foto in seine Teile (Bild 1). Glasklarer Knacks.",
+   "weiterschicken": "Gefühl und Erinnerung: Man denkt an das eigene Lieblingsfoto.",
+   "loop": "Das fertige Puzzle zerspringt am Ende wieder: das erste Bild."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Dieses *Foto* / ist in *Teile* / zerbrochen.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Teile“"
+   ],
+   [
+    "ERKLÄREN",
+    "*Absichtlich*. / Euer *schönster* / Moment.",
+    "Foto mit zwei Figuren zerfällt in Puzzleteile, rotes „?“"
+   ],
+   [
+    "WENDUNG",
+    "In vielen / *kleinen* Teilen. / Eins *fehlt* noch …",
+    "Teile setzen sich im Takt zusammen, eine Lücke blinkt rot"
+   ],
+   [
+    "ANTWORT",
+    "*Klick*. / Und am Ende / wieder *ganz*.",
+    "letztes Teil fällt in die Lücke, Musikstopp vor dem Klick; das Herz schließt sich bei „ganz“"
+   ],
+   [
+    "SCHLUSS",
+    "Das *Fotopuzzle* / von Herzbloom. / *Welches* Foto / wäre eures?",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Kurz erschrecken, dann berühren: Das Zusammensetzen ist das Geschenk.",
+   "szenen": [
+    "Bild 1 (schwebende Teile): Hook. Das Foto zerspringt, die Teile fliegen auf die Kamera zu und bleiben in der Luft stehen.",
+    "Bild 2 (zwei Teile vor dem Einrasten): Nahaufnahme, Klick auf den Schlag.",
+    "Bild 3 (ein Teil fehlt): Spannung, die Lücke pulsiert, Kamera kriecht heran.",
+    "Bild 4 (fertiges Puzzle): Licht läuft über das ganze Bild, warmer Schein."
+   ],
+   "musik": "Zart und rhythmisch aus Klick-Geräuschen, vor dem letzten Teil Stille, dann ein warmer Akkord."
+  }
  },
  {
   "datum": "2027-01-11",
@@ -463,7 +602,50 @@
      "vermeiden": "second mug, flowers, glitter confetti"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Unmögliches, das man sieht",
+   "erstes_bild": "Bild 2, ein Lichtpunkt schreibt schon den ersten Buchstaben auf die Tasse. Kratzen eines Füllers.",
+   "weiterschicken": "Staunen und der Gedanke an die eigenen zwei Namen",
+   "loop": "Die Schrift löst sich am Ende in Lichtpunkte auf und beginnt von vorn."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Diese *Tasse* / schreibt sich / *selbst*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „selbst“"
+   ],
+   [
+    "ERKLÄREN",
+    "Kein *Stift*. / Keine *Hand*. / Nur ein Name …",
+    "Stift und Hand werden rot durchgestrichen, Tasse mit leerer Fläche"
+   ],
+   [
+    "PERSONALISIEREN",
+    "*Zwei* Namen. / Ein *Herz*. / Und ein *Datum*.",
+    "Namen und Datum schreiben sich vor den Augen auf die Tasse, das ist die Hauptszene"
+   ],
+   [
+    "ANTWORT",
+    "Bei *Herzbloom* / trägst du sie / einfach *ein* – / und wir *drucken* / sie für dich.",
+    "Handy mit Eingabefeld, Pfeil zur Tasse; das Herz schließt sich bei „einfach ein“"
+   ],
+   [
+    "SCHLUSS",
+    "Welche *zwei* / Namen / wären *deine*?",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Die Personalisierung selbst ist der Star: Man will die eigenen Namen dort sehen.",
+   "szenen": [
+    "Bild 1 (Tasse auf dem Drehteller): Zweite Einstellung, Tasse dreht sich zügig ins Licht.",
+    "Bild 2 (leere Druckfläche nah): Hook. Der Lichtpunkt schreibt sofort, Funken folgen der Linie.",
+    "Bild 3 (Vorderansicht mit Platz für Namen): Namen und Datum stehen vollständig, kurzer Halt zum Lesen.",
+    "Bild 4 (Hero-Shot): Eine ruhige Umdrehung, Lichtschweif."
+   ],
+   "musik": "Klavier und feiner Beat, jeder Buchstabe ein leiser Ton einer Melodie."
+  }
  },
  {
   "datum": "2027-01-14",
@@ -573,7 +755,55 @@
      "vermeiden": "coffee, cookies, second mug"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Suchauftrag, der zum zweiten Ansehen führt",
+   "erstes_bild": "Bild 2, die Milchkrone explodiert schon um die Tasse. Satter Platsch in Zeitlupe.",
+   "weiterschicken": "Man schickt es weiter mit „Hast du es gesehen?“",
+   "loop": "Die Tropfen fallen am Ende zurück in die glatte Milch, der nächste Spritzer startet."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "In dieser *Milch* / ist ein *Herz*. / Siehst du es?",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Herz“"
+   ],
+   [
+    "ERKLÄREN",
+    "Hier *nicht*. / Hier auch *nicht*.",
+    "Lupe wandert über Tropfen, zweimal rotes Kreuz"
+   ],
+   [
+    "WENDUNG",
+    "Es ist nur / *einen* Moment da. / *Jetzt*.",
+    "Zeitlupe, Musik hält an"
+   ],
+   [
+    "ANTWORT",
+    "*Weich* / wie dein / *Lieblingsmoment*.",
+    "Milch formt etwa 1 s lang ein deutliches Herz hinter der Tasse; das Herz schließt sich bei „Weich“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Die *Herztasse* / von Herzbloom – / mit *euren Namen*. / Und eurem *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein"
+   ],
+   [
+    "SCHLUSS",
+    "Hast du's / *gesehen*?",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Ein Suchspiel, das man bis zum Ende und gern ein zweites Mal ansieht.",
+   "szenen": [
+    "Bild 1 (glatte Milch): Nur kurz nach dem Hook, als Atempause vor dem nächsten Spritzer.",
+    "Bild 2 (Milchkrone): Hook. Explosion ab dem ersten Bild, Zeitlupe auf den Schlag.",
+    "Bild 3 (Milch formt ein Herz): Der Fund. Etwa 1 s klar zu sehen, Funkeln auf der Kante.",
+    "Bild 4 (Hero-Shot danach): Letzte Tropfen, ruhige Tasse."
+   ],
+   "musik": "Verspielt und spannend mit Tropfen im Takt, Stille vor „Jetzt“, dann weicher Einsatz."
+  }
  },
  {
   "datum": "2027-01-17",
@@ -683,7 +913,55 @@
      "vermeiden": "a third mug, merged handles, loose hearts"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Humor mit Vermenschlichung",
+   "erstes_bild": "Bild 1, die einzelne Tasse schwebt ins Bild und seufzt sichtbar (sinkt kurz ab). Trauriger Trompetenton.",
+   "weiterschicken": "Lachen: Man schickt es dem Partner oder der Single-Freundin.",
+   "loop": "Die zwei Tassen drehen sich am Ende auseinander, eine bleibt allein im Bild."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Diese *Tasse* / ist *Single*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Single“"
+   ],
+   [
+    "ERKLÄREN",
+    "*Noch*. / Eine Tasse / ist *schön*. / Aber dann …",
+    "eine Tasse mit hängendem Herz, daneben leerer Platz, rotes „?“"
+   ],
+   [
+    "WENDUNG",
+    "kommt *sie*. / Näher … / *näher* …",
+    "zweite Tasse rollt ins Bild, beide wackeln nervös"
+   ],
+   [
+    "ANTWORT",
+    "*Zwei* / sind ein *Herz*.",
+    "die Henkel berühren sich und bilden ein Herz, Herzchen-Explosion; das Herz schließt sich bei „Herz“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Mit *Namen*. / Und eurem *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein, je eine Tasse pro Name"
+   ],
+   [
+    "SCHLUSS",
+    "Und ab zwei Tassen / sparst du automatisch / *zehn Prozent*.",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Eine Mini-Liebesgeschichte zwischen zwei Tassen, die man verschickt, weil sie süß und lustig ist.",
+   "szenen": [
+    "Bild 1 (eine Tasse allein): Hook. Sie schwebt herein, sinkt mit einem Seufzer ab, blickt sich um (leichte Drehung).",
+    "Bild 2 (zwei Tassen schweben aufeinander zu): Beide zögern, dann immer schneller im Takt.",
+    "Bild 3 (Henkel kurz vor der Berührung): Extreme Nähe, Musik hält an.",
+    "Bild 4 (Henkel bilden ein Herz): Blitz, Herzchen, beide drehen sich gemeinsam."
+   ],
+   "musik": "Komisch-trauriger Anfang, dann verliebter Beat, vor der Berührung Stille, danach voller Einsatz."
+  }
  },
  {
   "datum": "2027-01-20",
@@ -795,7 +1073,55 @@
      "vermeiden": "curtains, city view, several hearts, second mug"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Rätselhafte Nachricht",
+   "erstes_bild": "Bild 2, ein Finger malt schon quietschend auf die beschlagene Scheibe.",
+   "weiterschicken": "Romantisches Staunen",
+   "loop": "Die Scheibe beschlägt am Ende neu, der Finger setzt wieder an."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Diese *Nachricht* / verschwindet / *gleich*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Nachricht“"
+   ],
+   [
+    "ERKLÄREN",
+    "Ein *Finger*. / Eine kalte *Scheibe*. / Ein *Herz*.",
+    "Fensterscheibe, Linie zeichnet ein Herz, Tropfen laufen herunter"
+   ],
+   [
+    "WENDUNG",
+    "Aber schau / auf die *Tasse* / davor.",
+    "Pfeil auf die schwarze Tasse, rotes „!“"
+   ],
+   [
+    "ANTWORT",
+    "Manche *Botschaften* / sieht man erst, / wenn es *warm* wird.",
+    "Tasse mit Dampf, Rosen blühen auf; das Herz schließt sich bei „warm“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Mit *euren* / *Namen*. / Und eurem / *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein"
+   ],
+   [
+    "SCHLUSS",
+    "Die *Zaubertasse* / von *Herzbloom*.",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Eine heimliche Liebesbotschaft, die zweimal erscheint: auf dem Glas und auf der Tasse.",
+   "szenen": [
+    "Bild 1 (Tasse vor beschlagener Scheibe): Kurzer Überblick nach dem Hook, Atem lässt das Glas beschlagen.",
+    "Bild 2 (Finger malt ein Herz): Hook. Bewegung und Quietschen ab dem ersten Bild.",
+    "Bild 3 (Verwandlung): Rosen erscheinen im selben Bogen, in dem das Herz gemalt wurde.",
+    "Bild 4 (Hero-Shot): Licht bricht durch das Herz auf dem Glas und trifft die Tasse."
+   ],
+   "musik": "Intim und leise mit Regen und Klavier, bei der Verwandlung ein warmer Streicher-Einsatz."
+  }
  },
  {
   "datum": "2027-01-23",
@@ -904,7 +1230,50 @@
      "personen": "people or faces outside the printed photo, hands"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Verbot, das sofort gebrochen wird",
+   "erstes_bild": "Bild 1, die Box rüttelt schon heftig, Licht blitzt aus den Ritzen. Rumpeln.",
+   "weiterschicken": "Überraschung und Freude",
+   "loop": "Der Deckel klappt am Ende zu, die Box beginnt wieder zu rütteln."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Diese *Box* / auf keinen Fall / *öffnen*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „öffnen“"
+   ],
+   [
+    "ERKLÄREN",
+    "Sie *wackelt*. / Sie *leuchtet*. / Was ist da *drin*?",
+    "Box zittert, Lichtstrahlen, rotes „?“"
+   ],
+   [
+    "WENDUNG",
+    "Okay. / *Einmal* gucken. / *Ups*.",
+    "Deckel hebt sich, Augen im Spalt, dann explodiert die Box, vorher ein Schlag Stille"
+   ],
+   [
+    "ANTWORT",
+    "In *jedem* Teil / steckt ein Stück / von *euch*.",
+    "Puzzleteile regnen und fügen sich zum Foto; das Herz schließt sich bei „euch“"
+   ],
+   [
+    "SCHLUSS",
+    "Das *Fotopuzzle* / von Herzbloom – / mit deinem / *Lieblingsfoto*.",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Neugier, die man kaum aushält, und eine Explosion als Belohnung.",
+   "szenen": [
+    "Bild 1 (geschlossene Box mit Licht): Hook. Sie rüttelt und springt fast vom Tisch.",
+    "Bild 2 (Box platzt auf): Lichtblitz auf den Schlag, erste Teile fliegen in die Kamera.",
+    "Bild 3 (Teile strömen heraus): Wasserfall aus Teilen, Kamera fliegt hindurch.",
+    "Bild 4 (fertiges Puzzle): Teile rasten nacheinander ein, warmer Schein."
+   ],
+   "musik": "Schelmisch mit Pizzicato und Rumpeln, Stille vor „Ups“, dann ein Schwall aus Klicks und Glocken."
+  }
  },
  {
   "datum": "2027-01-26",
@@ -1010,7 +1379,55 @@
      "vermeiden": "cotton wool look, birds, stars, rainbow, second mug"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Gefahr, die sich auflöst",
+   "erstes_bild": "Bild 2, die Tasse stürzt schon durch die Wolken, starker Fahrtwind.",
+   "weiterschicken": "Erst Schreck, dann Wärme",
+   "loop": "Die Wolke gibt am Ende nach, die Tasse fällt wieder."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Gleich / *zerbricht* sie. / Oder?",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Oder“"
+   ],
+   [
+    "ERKLÄREN",
+    "Sie *fällt*. / Und fällt. / Und *fällt*.",
+    "Tasse stürzt an gezeichneten Wolken vorbei, Höhenmesser läuft herunter"
+   ],
+   [
+    "WENDUNG",
+    "*Drei*. / *Zwei*. / *Eins*. / …",
+    "große Zahlen, Boden kommt näher, komplette Stille"
+   ],
+   [
+    "ANTWORT",
+    "*Puff*. / Ein Geschenk / wie ein Tag / auf *Wolke sieben*.",
+    "Tasse landet weich auf einer Wolke und federt; das Herz schließt sich bei „Wolke sieben“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Mit *euren* / *Namen*. / Und eurem / *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein"
+   ],
+   [
+    "SCHLUSS",
+    "Die *Herztasse* / von *Herzbloom*.",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Kurzer Nervenkitzel, dann das weichste Ende der Welt.",
+   "szenen": [
+    "Bild 1 (Tasse hoch über den Wolken): Nur ein Wimpernschlag, um die Höhe zu zeigen.",
+    "Bild 2 (Tasse sinkt durch Wolken): Hook. Schneller Sturz mit Windstreifen, die Kamera fällt mit.",
+    "Bild 3 (Landung): Zeitlupe, die Wolke drückt sich ein und federt zurück.",
+    "Bild 4 (Tasse ruht auf Wolken): Ruhe, warmes Licht, kleine Herzen steigen auf."
+   ],
+   "musik": "Windrauschen und schneller Puls, völlige Stille vor der Landung, dann ein wattig weicher Akkord."
+  }
  },
  {
   "datum": "2027-01-29",
@@ -1118,7 +1535,55 @@
      "vermeiden": "glitter confetti, smoke, fire, a third mug"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Verwandlung aus dem Nichts",
+   "erstes_bild": "Bild 1, ein Schwall Goldstaub explodiert auf die Kamera zu. Tiefer Windstoß.",
+   "weiterschicken": "Staunen, für Paare gemacht",
+   "loop": "Die Tassen zerfallen am Ende wieder zu Goldstaub."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Das ist / nur *Staub*. / *Noch*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Noch“"
+   ],
+   [
+    "ERKLÄREN",
+    "Er *wirbelt*. / Er sucht / eine *Form*.",
+    "Goldpunkte bilden kurz ein „?“"
+   ],
+   [
+    "WENDUNG",
+    "Da: / ein *Henkel*. / Und *noch* einer.",
+    "Punkte zeichnen erst den Herz-Henkel, dann den zweiten Henkel"
+   ],
+   [
+    "ANTWORT",
+    "*Zwei* Tassen, / ein *Paar*.",
+    "Herztasse und schwarze Tasse nebeneinander, Blitz; das Herz schließt sich bei „Paar“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Mit *euren* / *Namen*. / Und eurem / *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein, auf der Herztasse"
+   ],
+   [
+    "SCHLUSS",
+    "Nur noch bis zum / *achten Februar* / bestellen – / und ab zwei Tassen / *zehn Prozent* sparen.",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Ein edler Zaubertrick, der zeigt: Die beiden gehören zusammen.",
+   "szenen": [
+    "Bild 1 (Goldstaub im Dunkeln): Hook. Explosion auf die Kamera zu, dann Wirbel.",
+    "Bild 2 (Herztasse formt sich): Der Staub zeichnet zuerst den Herz-Henkel.",
+    "Bild 3 (beide fast fertig): Letzte Körner fliegen an ihren Platz, Musik hält an.",
+    "Bild 4 (beide Tassen im Goldstaub): Blitz, klare Tassen, langsame Drehung."
+   ],
+   "musik": "Orchestral und kurz, Wirbel aus feinen Glöckchen, Stille vor der Form, dann großer Einsatz."
+  }
  },
  {
   "datum": "2027-02-01",
@@ -1227,7 +1692,55 @@
      "vermeiden": "large flames, wax on the mug, candle holders, rose petals, second mug"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Spielregel, die man verfolgt",
+   "erstes_bild": "Bild 1, ein Streichholz flammt groß auf und zündet die nächste Kerze an. Zischen.",
+   "weiterschicken": "Romantik und Staunen",
+   "loop": "Alle Kerzen gehen am Ende mit einem Hauch aus, das Streichholz flammt neu auf."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Mit jeder *Kerze* / verschwindet / etwas *Schwarz*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Schwarz“"
+   ],
+   [
+    "ERKLÄREN",
+    "*Eine*. / *Noch* eine. / Und *noch* eine.",
+    "Kerzen gehen im Takt an, die schwarze Tasse füllt sich stückweise rot"
+   ],
+   [
+    "WENDUNG",
+    "Jetzt die / *letzte* …",
+    "letzter Docht, Musik hält an"
+   ],
+   [
+    "ANTWORT",
+    "Ein bisschen / *Wärme* – / und alles / wird *sichtbar*.",
+    "Rosen blühen auf der Tasse auf; das Herz schließt sich bei „sichtbar“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Mit *euren* / *Namen*. / Und eurem / *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein"
+   ],
+   [
+    "SCHLUSS",
+    "Die *Zaubertasse* / von Herzbloom. / Bestell bis zum / *achten Februar*.",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Eine Regel, deren Ende man sehen will: Was erscheint bei der letzten Kerze?",
+   "szenen": [
+    "Bild 1 (nur die erste Kerze brennt): Hook. Streichholz flammt nah an der Kamera auf.",
+    "Bild 2 (Kerzenring): Die Kerzen springen im Takt an, die Kamera kreist.",
+    "Bild 3 (Verwandlung): Warmes Licht wandert über die Tasse, die Rosen erscheinen.",
+    "Bild 4 (Tasse im Kerzenschein): Hero-Shot, Flammen flackern im Bokeh."
+   ],
+   "musik": "Jede Kerze ein höherer Ton, Stille vor der letzten, dann ein voller warmer Akkord."
+  }
  },
  {
   "datum": "2027-02-04",
@@ -1335,7 +1848,55 @@
      "vermeiden": "whole roses, artificial petals, second mug"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Verborgenes, das sich bewegt",
+   "erstes_bild": "Bild 2, die Rosenblätter beben schon, etwas drückt von unten. Dumpfes Pochen.",
+   "weiterschicken": "Romantik: „So eins will ich.“",
+   "loop": "Neue Rosenblätter decken die Tasse am Ende zu, der Haufen bebt wieder."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Unter diesen *Rosen* / bewegt sich / *etwas*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „etwas“"
+   ],
+   [
+    "ERKLÄREN",
+    "Da! / Schon *wieder*. / Was *ist* das?",
+    "Blätterhaufen hüpft im Takt, rotes „?“"
+   ],
+   [
+    "WENDUNG",
+    "Ein *Herzhenkel*, / ein *Rosenstrauß*,",
+    "erst taucht der rote Henkel auf, dann der Strauß, Musik steigt"
+   ],
+   [
+    "PERSONALISIEREN",
+    "*eure Namen*. / Und euer *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein"
+   ],
+   [
+    "ANTWORT",
+    "Die *Herztasse* / von *Herzbloom*.",
+    "Tasse schießt aus den Blättern, Blätterregen; das Herz schließt sich bei „Herztasse“"
+   ],
+   [
+    "SCHLUSS",
+    "Bestell bis zum / *achten Februar*.",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Kleines Rätsel mit großer romantischer Auflösung vor Valentinstag.",
+   "szenen": [
+    "Bild 1 (fallende Rosenblätter): Kurze Zwischenschnitte, Blätter fliegen nah an der Kamera vorbei.",
+    "Bild 2 (Tasse taucht aus den Blättern auf): Hook. Zuerst nur der bebende Blätterhaufen, die Tasse kaum zu sehen.",
+    "Bild 3 (Tasse steigt auf): Sie schießt nach oben, Blätter wirbeln in einer Spirale.",
+    "Bild 4 (Hero-Shot): Zeitlupe, letzte Blätter fallen, Lichtschweif."
+   ],
+   "musik": "Pochender Puls unter Streichern, der dichter wird, beim Auftauchen ein großer Einsatz."
+  }
  },
  {
   "datum": "2027-02-07",
@@ -1441,7 +2002,50 @@
      "vermeiden": "wax seal, stamp, handwriting, ribbon"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Ertappt: Problem ansprechen",
+   "erstes_bild": "Bild 2, der Umschlag reißt schon auf, Rosenblätter schießen heraus. Papier-Ratsch.",
+   "weiterschicken": "Man schickt es dem, der es immer vergisst.",
+   "loop": "Der Umschlag schließt sich am Ende und fliegt erneut heran."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Valentinstag / in *7 Tagen*. / Und *du*?",
+    "keins (Vollbild); das offene Herz öffnet sich bei „du“"
+   ],
+   [
+    "ERKLÄREN",
+    "Noch *kein* / Geschenk? / Morgen ist / *Bestellschluss*.",
+    "Kalender 14.02. eingekreist, Figur mit rotem „!“"
+   ],
+   [
+    "WENDUNG",
+    "Und wer sich / nicht *entscheiden* / kann?",
+    "Tasse, Puzzle und Umschlag drehen sich, rotes „?“, Musik hält an"
+   ],
+   [
+    "ANTWORT",
+    "Der / *Herzbloom-Gutschein* / kommt *sofort* / per *Mail*.",
+    "Umschlag fliegt ins Handy, „Pling“; das Herz schließt sich bei „sofort“"
+   ],
+   [
+    "SCHLUSS",
+    "*Durchatmen*. / Du schaffst das.",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Freundlich ertappen und sofort erlösen, ohne Druck.",
+   "szenen": [
+    "Bild 1 (Umschlag schwebt): Kurze Ruhe nach dem Hook, Schein von innen.",
+    "Bild 2 (Umschlag öffnet sich): Hook. Er reißt auf, Blätter fliegen in die Kamera.",
+    "Bild 3 (Gutschein kommt heraus): Die Karte dreht sich ins Licht.",
+    "Bild 4 (Gutschein und Umschlag): Hero-Shot, kurzer Funkel-Lauf über die Kante."
+   ],
+   "musik": "Leicht nervöses Ticken mit Humor, bei „sofort“ ein erlösendes Pling und fröhlicher Beat."
+  }
  },
  {
   "datum": "2027-02-10",
@@ -1554,7 +2158,55 @@
      "vermeiden": "stamp, handwriting, flowers, second mug"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Humor: gemeinsames Geheimnis",
+   "erstes_bild": "Bild 2, die Uhrzeiger rasen schon im Zeitraffer an der Tasse vorbei. Hektisches Ticken.",
+   "weiterschicken": "Lachen: Man schickt es dem Vergesslichen.",
+   "loop": "Die Zeiger springen am Ende wieder an und rasen los."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Geschenk / *vergessen*? / Wir verraten / *nichts*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „vergessen“"
+   ],
+   [
+    "ERKLÄREN",
+    "Noch *4* Tage. / Die Uhr / *läuft*.",
+    "Uhr mit rotem Zeiger, Figur schaut ertappt"
+   ],
+   [
+    "WENDUNG",
+    "Bestellschluss / *verpasst*? / *Stopp*.",
+    "Zeiger frieren ein, komplette Stille"
+   ],
+   [
+    "ANTWORT",
+    "Kein *Problem*: / Der Herzbloom-Gutschein / kommt *sofort* / per *Mail*.",
+    "Umschlag gleitet ins Bild, Handy macht „Pling“; das Herz schließt sich bei „Kein Problem“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Die Tasse dann mit / *euren Namen* / und *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein"
+   ],
+   [
+    "SCHLUSS",
+    "Unser / *Geheimnis*.",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Mit einem Augenzwinkern aus der Patsche helfen.",
+   "szenen": [
+    "Bild 1 (Tasse in der Uhr): Überblick, die Tasse ist die ruhige Mitte im Chaos.",
+    "Bild 2 (Zeiger ziehen vorbei): Hook. Zeitraffer ab dem ersten Bild, Bewegungsunschärfe an den Zeigern.",
+    "Bild 3 (Umschlag gleitet heran): Zeit steht still, nur der Umschlag bewegt sich.",
+    "Bild 4 (Tasse mit Umschlag): Hero-Shot, Zeiger laufen ganz entspannt weiter."
+   ],
+   "musik": "Schnelles Ticken wird zum Beat, bei „Stopp“ totale Stille, danach entspannt und fröhlich."
+  }
  },
  {
   "datum": "2027-02-13",
@@ -1680,6 +2332,54 @@
      "personen": "people or faces outside the printed photo, hands"
     }
    }
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Dringlichkeit mit Humor",
+   "erstes_bild": "Bild 4 für 0,3 s hell, dann Licht aus, eine Sirene als rote Lichtspur huscht vorbei. Kurzer Alarmton.",
+   "weiterschicken": "Man schickt es allen, die morgen noch nichts haben.",
+   "loop": "Das Licht geht am Ende aus, der Alarm vom Anfang setzt ein."
+  },
+  "skript": [
+   [
+    "HOOK",
+    "Morgen ist / *Valentinstag*. / Kein *Geschenk*?",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Geschenk“"
+   ],
+   [
+    "ERKLÄREN",
+    "Keine *Panik*. / *Herztasse*, / *Zaubertasse*, / *Fotopuzzle* –",
+    "Figur rennt im Kreis und bleibt stehen, dann die drei Silhouetten nacheinander"
+   ],
+   [
+    "WENDUNG",
+    "und für alle / *Last-Minute-Herzen*",
+    "Uhr kurz vor zwölf, Musik hält an"
+   ],
+   [
+    "ANTWORT",
+    "der *Gutschein*.",
+    "Umschlag landet mit „Pling“ im Handy; das Herz schließt sich bei „Gutschein“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Tassen mit / *euren Namen* / und *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein, auf der Herztasse"
+   ],
+   [
+    "SCHLUSS",
+    "*Herzbloom*. / Geschenke, / die von *Herzen* / kommen.",
+    "Folgen-Karte"
+   ]
+  ],
+  "regie": {
+   "ziel": "Der letzte Rettungsanker vor Valentinstag, mit Lächeln statt Druck.",
+   "szenen": [
+    "Bild 1 (Licht auf der Herztasse): Hook. Alarm-Lichtspur, dann klackt der Kegel an.",
+    "Bild 2 (Herztasse und Zaubertasse): Der Kegel wird mit einem Klack breiter.",
+    "Bild 3 (dazu das Fotopuzzle): Nächster Klack, schnelle Fahrt entlang der Produkte.",
+    "Bild 4 (alle mit Gutschein): Der Gutschein bekommt als Einziger einen goldenen Schein."
+   ],
+   "musik": "Alarm wird zum treibenden Beat, vor dem Gutschein Stille, dann ein warmes Finale."
+  }
  }
 ]

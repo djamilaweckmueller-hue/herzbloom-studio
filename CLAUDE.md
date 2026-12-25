@@ -5,6 +5,8 @@
 - Geplanter Nachtlauf: Wenn der Auftrag „Nachtlauf“ lautet, arbeite `automation/NACHTLAUF.md` Schritt für Schritt ab.
 - Videos macht Claude selbst als Motion Design (`renderer/`), nach `automation/VIDEO-PROMPT.md`.
   Seit 23.12.2026 folgt jedes Video dem Herzbloom-Schema (`renderer/lib/schema.js`, Muster: `renderer/videos/schema-muster/`).
+- Die ersten 3 Sekunden entscheiden: Der Block HOOK UND REICHWEITE in jedem Video-Prompt geht vor.
+  Grundlage: `automation/VIRAL-RECHERCHE.md`.
 - In jedem Video mit einer Tasse wird die Personalisierung gezeigt (Namen und Datum erscheinen auf der Tasse).
   Der Block PERSONALISIERUNG steht immer im Claude-Code-Prompt, gebaut von `automation/bild_ordner.py`.
 - Das Repository ist öffentlich: nie Schlüssel, Tokens oder persönliche Daten hineinschreiben.

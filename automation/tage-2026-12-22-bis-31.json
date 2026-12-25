@@ -184,7 +184,7 @@
   "regie": {
    "ziel": "Neugier auf die Verwandlung wecken: außen eine Tasse, unter Wasser ein kleines Wunder. Der Zuschauer soll denken: „Wie haben die das gemacht?“",
    "szenen": [
-    "Bild 1 (Herztasse schwebt über dem Wasser): Hook. Absolute Ruhe, ein Tropfen fällt, die Kamera fährt langsam heran. Dann kippt die Tasse, ein kurzer Moment Stille, und sie stürzt ins Wasser. Der Aufprall ist der erste große Schnitt.",
+    "Bild 1 (Herztasse über dem Wasser): Hook. Keine ruhige Einleitung: Die Tasse fällt ab dem ersten Bild, Aufprall nach 0,5 s, die Kamera taucht mit ein.",
     "Bild 2 (Herztasse sinkt unter Wasser): Zeitlupe. Blasen steigen in mehreren Ebenen auf, Lichtstrahlen wandern, die Tasse sinkt und dreht sich leicht. Alles klingt gedämpft.",
     "Bild 3 (schwarze Zaubertasse unter Wasser): Verwandlung. Ein goldenes Glühen läuft über die Tasse, aus Weiß wird Schwarz, Funken und Blasen wirbeln, die Spannung steigt.",
     "Bild 4 (Zaubertasse mit Rosen schießt aus dem Wasser): Höhepunkt. Explosion aus Tropfen, Blitz, kurzer Freeze in der Luft, die Kamera umkreist das Motiv, dann läuft die Zeit weiter."
@@ -194,30 +194,41 @@
   "skript": [
    [
     "HOOK",
-    "Was passiert, / wenn diese *Tasse* / ins *Wasser* fällt?",
-    "keins (Vollbild); das offene Herz öffnet sich bei „Wasser“"
+    "Diese *Tasse* / fällt ins Wasser. / Achte auf die *Farbe*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Farbe“"
    ],
    [
     "ERKLÄREN",
-    "Weiß. / Mit *Herz*-Henkel. / Ein Tropfen … / und *platsch*.",
-    "Tasse mit Herz-Henkel (Henkel rot), ein Tropfen fällt, Wellenlinien"
+    "Erst: / *weiß*. / Sie sinkt … / *tiefer* …",
+    "Tasse mit rotem Herz-Henkel sinkt unter die Wellenlinie, Blasen steigen"
    ],
    [
     "WENDUNG",
-    "Sie sinkt. / *Tiefer*. / Und dann / wird sie *schwarz*.",
-    "Tasse sinkt unter die Wellenlinie, Blasen steigen; rotes „?“"
+    "Und jetzt: / *schwarz*. / Warum?",
+    "Tasse wird schlagartig schwarz, rotes „?“, Musik setzt einen Schlag aus"
    ],
    [
     "ANTWORT",
     "Manche *Geschenke* / zeigen erst, / was in ihnen *steckt*, / wenn es *warm* wird.",
-    "Tasse mit Dampf, rotes Herz erscheint auf ihr, Beschriftung ZAUBERTASSE; das Herz schließt sich bei „warm“"
+    "Tasse mit Dampf, Rosen blühen auf, Beschriftung ZAUBERTASSE; das Herz schließt sich bei „warm“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Mit *euren* / *Namen*. / Und eurem / *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein"
    ],
    [
     "SCHLUSS",
     "*Herzbloom*. / Ab dem / *ersten Januar*.",
     "Folgen-Karte"
    ]
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Ungewöhnliches Experiment",
+   "erstes_bild": "Bild 1, die Tasse ist schon gekippt und fällt. Nach 0,5 s schlägt sie mit großer Tropfenkrone auf, tiefer Platsch.",
+   "weiterschicken": "Staunen: „Das musst du sehen, die ändert ihre Farbe.“",
+   "loop": "Die Tasse schießt am Ende aus dem Wasser nach oben und fällt im ersten Bild wieder hinein."
+  }
  },
  {
   "datum": "2026-12-25",
@@ -254,7 +265,7 @@
   "regie": {
    "ziel": "Weihnachtliche Wärme und Schmunzeln. Man soll Bloomy ins Herz schließen und die Herztasse als Geschenk sehen, das man nie wieder hergibt.",
    "szenen": [
-    "Bild 1 (Bloomy schleicht zum Weihnachtsbaum): Hook. Dunkles Zimmer, nur Lichterketten. Bloomy hüpft auf Zehenspitzen im Takt ins Bild, bei jedem Schritt ein kleiner Ton.",
+    "Bild 1 (Bloomy schleicht zum Weihnachtsbaum): Hook. Bloomy ist sofort in Bewegung, ein Lichtkegel springt auf ihn, er erstarrt für einen Moment, dann schleicht er weiter.",
     "Bild 2 (Bloomy zieht an der Schleife): Vorfreude. Die Schachtel wackelt, die Schleife löst sich in einem langen, geschwungenen Schwung quer durchs Bild und wird zum Übergang.",
     "Bild 3 (Bloomy mit der Herztasse vor der offenen Box): Enthüllung. Der Deckel fliegt weg, warmes Licht strahlt heraus, Seidenpapier und Herzchen wirbeln hoch, Zoom auf Herzhenkel und Rosenstrauß.",
     "Bild 4 (Bloomy umarmt die Tasse): Gefühl. Tempo raus, sanftes Wiegen, kleine Herzen steigen auf, die Lichterketten verschwimmen zu großen Bokeh-Punkten."
@@ -264,30 +275,41 @@
   "skript": [
    [
     "HOOK",
-    "Psst … / Mitten in der *Nacht* / schleicht Bloomy / zum *Baum*.",
-    "keins (Vollbild); das offene Herz öffnet sich bei „Baum“"
+    "*Erwischt!* / Bloomy klaut / ein *Geschenk*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Geschenk“"
    ],
    [
     "ERKLÄREN",
-    "Da liegt / ein *Päckchen*. / Mit Schleife. / Für *wen*?",
-    "Weihnachtsbaum, kleiner Teddy, Geschenk mit roter Schleife, rotes „?“"
+    "Mitten in / der *Nacht*. / Auf *Zehenspitzen*. / Für *wen* ist es?",
+    "Weihnachtsbaum, Teddy schleicht, Geschenk mit Anhänger, rotes „?“"
    ],
    [
     "WENDUNG",
     "Er zieht … / und *zieht* … / *Plopp!*",
-    "Schleife löst sich, Deckel fliegt weg"
+    "Schleife löst sich, Deckel fliegt weg, kurze Stille vor „Plopp“"
    ],
    [
     "ANTWORT",
-    "Eine *Herztasse*. / Bloomy hat / sein erstes / *Weihnachtsgeschenk* / bekommen – / und will es / *nie wieder* / hergeben.",
-    "Tasse mit rotem Herz-Henkel, Teddy drückt sie an sich, Herzchen; das Herz schließt sich bei „Herztasse“"
+    "Da steht: / Für *Bloomy*! / Bloomy hat / sein erstes / *Weihnachtsgeschenk* / bekommen – / und will es / *nie wieder* / hergeben.",
+    "Anhänger dreht sich um („FÜR BLOOMY“), Tasse mit rotem Herz-Henkel, Teddy drückt sie an sich; das Herz schließt sich bei „Für Bloomy“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Mit *euren* / *Namen*. / Und eurem / *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein („Bloomy + Du“)"
    ],
    [
     "SCHLUSS",
     "Frohe *Weihnachten* / von *Herzbloom*.",
     "Folgen-Karte"
    ]
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Humor und kleine Straftat",
+   "erstes_bild": "Bild 1, Bloomy ist schon mitten im Schleichschritt, ein Taschenlampen-Lichtkegel erwischt ihn. Leises Tapsen, dann ein kurzes „Ding“.",
+   "weiterschicken": "Schmunzeln: „Das bist du an Weihnachten.“",
+   "loop": "Bloomy schaut am Ende ertappt zur Seite, der Lichtkegel vom Anfang fällt wieder auf ihn."
+  }
  },
  {
   "datum": "2026-12-26",
@@ -324,7 +346,7 @@
   "regie": {
    "ziel": "Den Überraschungsmoment der Zaubertasse zeigen: ein normaler Morgen, dann ein Staunen, das man selbst verschenken will.",
    "szenen": [
-    "Bild 1 (Lina und Ben am Küchentisch): Hook. Wie ein Filmanfang mit sanfter Parallaxe. Die Namen „Lina“ und „Ben“ erscheinen verspielt neben den Figuren. Die schwarze Tasse steht geheimnisvoll in der Mitte.",
+    "Bild 1 (Lina und Ben am Küchentisch): Hook. Schneller Zoom auf die schwarze Tasse, Musikstopp, Ruck zurück auf beide. Die Namen kommen erst danach.",
     "Bild 2 (Ben gießt Kakao ein): Spannung. Schneller Schnitt auf die Nahaufnahme, Dampf steigt auf, die Kamera sinkt mit dem Kakao in Richtung Tasse, der Beat wird dichter.",
     "Bild 3 (die Rosen erscheinen): Der Wow-Moment. Das Motiv blüht von unten nach oben auf, mit Lichtkante, Funken und Blütenblättern. Kurz die Zeit anhalten.",
     "Bild 4 (Lina staunt und umarmt Ben): Auflösung. Warmes Licht flutet das Bild, Herzen und Funken, die Kamera zieht langsam zurück, sodass die Tasse im Vordergrund gut zu sehen ist."
@@ -334,30 +356,41 @@
   "skript": [
    [
     "HOOK",
-    "Diese *schwarze* Tasse / hat ein / *Geheimnis*.",
-    "keins (Vollbild); das offene Herz öffnet sich bei „Geheimnis“"
+    "Er schenkt ihr / eine *schwarze* Tasse. / Zu *Weihnachten*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Weihnachten“"
    ],
    [
     "ERKLÄREN",
-    "Das sind / *Lina* / und *Ben*. / Ein ganz / *normaler* / Weihnachtsmorgen –",
-    "zwei Figuren wie im Referenzvideo (Beschriftung LINA, BEN), schwarze Tasse zwischen ihnen"
+    "Das sind / *Lina* und *Ben*. / Ein ganz / *normaler* / Weihnachtsmorgen –",
+    "zwei Figuren (LINA, BEN), schwarze Tasse dazwischen, über Lina „…“"
    ],
    [
     "WENDUNG",
-    "Ben gießt / *Kakao* ein … / bis die Tasse / *warm* wird.",
-    "Kanne, Tropfen, Dampf steigt; über Lina ein rotes „?“"
+    "bis die *Tasse* / *warm* wird. / Warte …",
+    "Kanne, Kakao, Dampf steigt, rotes „?“ über Lina, die Musik wird fast still"
    ],
    [
     "ANTWORT",
-    "*Rosen*. / Einfach / *aufgeblüht*.",
-    "rotes Herz blüht auf der Tasse auf, über Lina ein „!“, Herz zwischen den Figuren; das Herz schließt sich bei „Rosen“"
+    "*Rosen*. / Überall *Rosen*.",
+    "Rosen blühen auf der Tasse auf, über Lina „!“, Herz zwischen den Figuren; das Herz schließt sich beim ersten „Rosen“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Und ihre / *Namen*. / Und ihr / *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein („Lina + Ben“)"
    ],
    [
     "SCHLUSS",
     "Ab dem / *ersten Januar* / bei *Herzbloom*.",
     "Folgen-Karte"
    ]
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Beziehungs-Moment mit Fallhöhe",
+   "erstes_bild": "Bild 1 mit schnellem Zoom auf die schwarze Tasse, dann Ruck zurück auf beide. Schallplatten-Kratzer.",
+   "weiterschicken": "Mitfühlen und Lachen: „Stell dir vor, er schenkt dir das.“",
+   "loop": "Der Zoom fährt am Ende wieder auf die Tasse, die abkühlt und schwarz wird: Das ist das erste Bild."
+  }
  },
  {
   "datum": "2026-12-27",
@@ -477,7 +510,7 @@
   "regie": {
    "ziel": "Der Kontrast kalt gegen warm in einem einzigen edlen Bild. Die Zaubertasse soll wie ein Luxusprodukt wirken.",
    "szenen": [
-    "Bild 1 (schwarze Tasse im Schnee): Hook. Kaltes Blau, Stille, Schneeflocken in mehreren Tiefen, extrem langsame Kamerafahrt. Die Tasse ist zuerst nur eine Silhouette.",
+    "Bild 1 (schwarze Tasse im Schnee): Hook. Ein Windstoß fegt Schnee direkt an der Kamera vorbei und gibt die Tasse frei, schnelle Fahrt heran.",
     "Bild 2 (Dampf steigt auf, der Schnee schmilzt): Wandel. Dampf zieht durchs Bild, Tropfen glitzern, von der Tasse aus breitet sich warmes Licht aus.",
     "Bild 3 (die Rosen erscheinen): Verwandlung. Das Blau kippt zu Gold, der Rosenstrauß erscheint mit einer wandernden Lichtkante, Schneeflocken werden zu Funken.",
     "Bild 4 (Tasse auf dem Schneepodest): Hero-Shot. Ruhige Umkreisung, Lichtschweif über die Glasur, viel freier Raum oben für große Schrift."
@@ -487,8 +520,8 @@
   "skript": [
    [
     "HOOK",
-    "Eine *schwarze* Tasse. / Im *Schnee*. / Warum?",
-    "keins (Vollbild); das offene Herz öffnet sich bei „Warum“"
+    "Diese *Tasse* / ist nur schwarz, / solange sie *friert*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „friert“"
    ],
    [
     "ERKLÄREN",
@@ -497,20 +530,31 @@
    ],
    [
     "WENDUNG",
-    "Der Schnee / *schmilzt* … / und die Tasse / *verändert* sich.",
-    "Tropfen fallen, die Tasse füllt sich von unten mit Rot"
+    "*Drei*. / *Zwei*. / *Eins*.",
+    "große Zahlen im Takt, bei jeder schmilzt ein Stück Schnee und die Tasse füllt sich von unten rot"
    ],
    [
     "ANTWORT",
     "Und dann / zeigt sich, / was in ihr / *steckt*.",
-    "Tasse mit rotem Herz und Funkeln, Beschriftung ROSENSTRAUSS; das Herz schließt sich bei „steckt“"
+    "Tasse mit Rosen und Funkeln, Beschriftung ROSENSTRAUSS; das Herz schließt sich bei „steckt“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Mit *euren* / *Namen*. / Und eurem / *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein"
    ],
    [
     "SCHLUSS",
     "Die *Zaubertasse* / von *Herzbloom*.",
     "Folgen-Karte"
    ]
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Widerspruch, der eine Erklärung braucht",
+   "erstes_bild": "Bild 1, ein Windstoß mit Schnee fegt die Tasse frei. Eisiges Knistern.",
+   "weiterschicken": "Staunen über die Verwandlung",
+   "loop": "Am Ende weht Schnee durchs Bild und deckt auf die schwarze Tasse vom Anfang um."
+  }
  },
  {
   "datum": "2026-12-28",
@@ -547,7 +591,7 @@
   "regie": {
    "ziel": "Gemütlichkeit, die man spürt. Und Vorfreude: nur noch vier Tage bis zur Eröffnung.",
    "szenen": [
-    "Bild 1 (Bloomy schläft auf der Fensterbank): Hook. Blaues Morgenlicht, Bloomy atmet sichtbar, kleine „z z z“ schweben hoch und werden zu Schneeflocken.",
+    "Bild 1 (Bloomy schläft auf der Fensterbank): Hook. Der Wecker schrillt sofort, alles wackelt, nur Bloomy schläft weiter. Genau dieser Kontrast ist der Witz.",
     "Bild 2 (Bloomy streckt sich): Aufwachen. Sonnenstrahlen klappen wie ein Fächer auf, Bloomy federt hoch, die Farben wechseln von Blau zu Gold.",
     "Bild 3 (Bloomy neben der dampfenden Tasse): Entdeckung. Der Dampf formt für einen Moment ein Herz, Bloomy schaut neugierig, Zoom auf den Rosenstrauß.",
     "Bild 4 (Bloomy wärmt die Pfoten): Wohlgefühl. Langsames Wiegen, warmes Glühen, Herzchen. Dann springt ein großer Countdown „4“ ins Bild."
@@ -557,18 +601,18 @@
   "skript": [
    [
     "HOOK",
-    "Bloomy hat / ein *Geheimnis* / für kalte *Morgen*.",
-    "keins (Vollbild); das offene Herz öffnet sich bei „Geheimnis“"
+    "Sprich ihn *nicht* an. / Nicht vor der / ersten *Tasse*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „Tasse“"
    ],
    [
     "ERKLÄREN",
-    "Draußen: / *Schnee*. / Bloomy: / *müde*.",
-    "Schneeflocken, Teddy schläft, Sprechblase „Zzz“"
+    "*Montag*. / Sieben Uhr. / Bloomy: / *Zzz*.",
+    "Kalender MONTAG, Teddy schläft, Sprechblase „Zzz“"
    ],
    [
     "WENDUNG",
     "Dann *riecht* er / etwas … / *Warmes*.",
-    "Dampflinien ziehen von der Tasse zum Teddy, rotes „!“"
+    "Dampf zieht zum Teddy, ein Auge geht auf, rotes „!“"
    ],
    [
     "ANTWORT",
@@ -576,11 +620,22 @@
     "Teddy hält die Tasse mit rotem Herz-Henkel, Dampf, Herzchen; das Herz schließt sich bei „richtigen Tasse“"
    ],
    [
+    "PERSONALISIEREN",
+    "Mit *Namen* drauf, / damit sie / keiner *klaut*. / Und eurem *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein („Bloomy + Du“); eine fremde Hand zuckt zurück"
+   ],
+   [
     "SCHLUSS",
     "Noch *vier* Tage / bis Herzbloom / *öffnet*.",
     "Folgen-Karte"
    ]
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Humor zum Wiedererkennen",
+   "erstes_bild": "Bild 1, ein Wecker schrillt, das Bild wackelt, Bloomy rührt sich nicht.",
+   "weiterschicken": "Wiedererkennen: Man schickt es dem Morgenmuffel, den man kennt.",
+   "loop": "Bloomy nickt am Ende wieder ein, der Wecker vom Anfang klingelt."
+  }
  },
  {
   "datum": "2026-12-29",
@@ -617,7 +672,7 @@
   "regie": {
    "ziel": "Ein Wiedererkennungsmoment für Paare: Einer sucht noch, der andere weiß es längst. Am Ende will man die eigenen Namen auf der Tasse sehen.",
    "szenen": [
-    "Bild 1 (Lina scrollt am Handy): Hook. Geschenkideen fliegen als stilisierte Karten schnell am Bild vorbei, das Tempo passt zum Scrollen, Lina bleibt ratlos.",
+    "Bild 1 (Lina scrollt am Handy): Hook. Karten fliegen ab dem ersten Bild rasend schnell vorbei, eine Stoppuhr läuft mit.",
     "Bild 2 (Ben zeigt auf das Display): Wendung. Abrupter Stopp der Musik, alles friert ein, nur Bens Finger bewegt sich.",
     "Bild 3 (Nahaufnahme Display mit Herztasse): Enthüllung. Die Kamera taucht ins Display ein, die Herztasse kommt groß aus dem Handy heraus. Nutze hier die 3D-Tasse und lass die Namen „Lina“ und „Ben“ Buchstabe für Buchstabe darauf entstehen.",
     "Bild 4 (beide lächeln sich an): Gefühl. Warmes Licht, die beiden Namen schweben als Schriftzug mit Herz dazwischen über den beiden."
@@ -627,30 +682,41 @@
   "skript": [
    [
     "HOOK",
-    "Lina scrollt / und scrollt / und *scrollt* …",
-    "keins (Vollbild); das offene Herz öffnet sich beim dritten „scrollt“"
+    "Sie sucht: / *zwei Stunden*. / Er: / *zwei Sekunden*.",
+    "keins (Vollbild); das offene Herz öffnet sich bei „zwei Sekunden“"
    ],
    [
     "ERKLÄREN",
-    "Sie sucht / schon das / nächste *Geschenk*. / Aber *welches*?",
-    "Handy wie im Referenzvideo mit laufenden Zeilen, Figur Lina mit rotem „?“"
+    "Lina sucht / schon das / nächste *Geschenk*. / Und *findet* nichts.",
+    "Handy mit laufenden Zeilen, Figur Lina mit rotem „?“"
    ],
    [
     "WENDUNG",
-    "Da kommt *Ben* / und zeigt / auf *eins*.",
-    "zweite Figur, gezeichneter Pfeil aufs Handy, auf dem Handy eine Tasse"
+    "Ben schaut / *einmal* hin. / *Das* da.",
+    "zweite Figur, Pfeil aufs Handy, alles friert ein, Musikstopp"
    ],
    [
     "ANTWORT",
-    "Ben weiß genau, / welche *Tasse* / es sein soll – / mit ihren / *beiden Namen* / drauf.",
-    "Tasse mit „LINA + BEN“, Herz zwischen den Figuren; das Herz schließt sich bei „beiden Namen“"
+    "Ben weiß genau, / welche *Tasse* / es sein soll –",
+    "Tasse kommt groß aus dem Handy; das Herz schließt sich bei „Tasse“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "mit ihren / *beiden Namen* / drauf. / Und ihrem *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein („Lina + Ben“)"
    ],
    [
     "SCHLUSS",
-    "Eure *Namen*. / Eure *Tasse*. / Bei *Herzbloom*.",
+    "Und wer sucht / bei *euch*?",
     "Folgen-Karte"
    ]
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Vergleich: sie gegen ihn",
+   "erstes_bild": "Bild 1, Geschenkkarten rasen im Scroll-Tempo durchs Bild, dazu eine Stoppuhr. Schnelles Ticken.",
+   "weiterschicken": "Paare schicken es sich gegenseitig: „Das sind wir.“",
+   "loop": "Lina fängt am Ende wieder an zu scrollen, die Karten rasen los wie am Anfang."
+  }
  },
  {
   "datum": "2026-12-30",
@@ -770,7 +836,7 @@
   "regie": {
    "ziel": "Maximale Spannung vor der Eröffnung. Die Tasse wird enthüllt wie ein neues Spitzenprodukt.",
    "szenen": [
-    "Bild 1 (nur der Herzhenkel schaut unter der Seide hervor): Hook. Fast nichts passiert, die Seide atmet leicht, ein Lichtpunkt wandert über den Henkel. Ein Herzschlag gibt den Takt.",
+    "Bild 1 (nur der Herzhenkel schaut heraus): Hook. Die Seide rutscht sofort sichtbar und stoppt. Bewegung ab dem ersten Bild, kein langsames Atmen.",
     "Bild 2 (Tasse halb verdeckt): Spannung. Stoff gleitet in Zeitlupe, kurze Nahaufnahmen von Falten, Glanz und Rosen in präzisen Schnitten.",
     "Bild 3 (die Seide fällt): Enthüllung. Die Seide wischt als Übergang durch das ganze Bild und gibt die Tasse frei, der Beat setzt voll ein.",
     "Bild 4 (Hero-Shot auf dem Sockel): Ruhe nach dem Höhepunkt. Langsame Drehung, Lichtschweif über die Glasur, großes Wort „Übermorgen.“"
@@ -780,30 +846,41 @@
   "skript": [
    [
     "HOOK",
-    "Was liegt / unter der / *Seide*?",
+    "Rate, was / unter der *Seide* / liegt.",
     "keins (Vollbild); das offene Herz öffnet sich bei „Seide“"
    ],
    [
     "ERKLÄREN",
-    "Man sieht / nur einen / *Henkel*. / In *Herzform*.",
-    "Tuch als weicher Hügel, ein roter Herz-Henkel schaut heraus"
+    "Eine *Vase*? / Eine *Krone*? / Tipp: der *Henkel*.",
+    "Tuch als Hügel, darüber Vase und Krone als Umrisse, beide werden rot durchgestrichen, der Herz-Henkel leuchtet"
    ],
    [
     "WENDUNG",
     "Manche Dinge / muss man / *langsam* / enthüllen.",
-    "das Tuch rutscht Stück für Stück herunter"
+    "das Tuch rutscht ruckweise, bei jedem Ruck ein Herzschlag"
    ],
    [
     "ANTWORT",
     "Die *Herztasse* / von *Herzbloom*.",
-    "Tasse ganz zu sehen, Funkeln; das Herz schließt sich bei „Herztasse“"
+    "Tuch fliegt weg, Tasse ganz zu sehen, Funkeln; das Herz schließt sich bei „Herztasse“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Mit *euren* / *Namen*. / Und eurem / *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein"
    ],
    [
     "SCHLUSS",
-    "*Übermorgen*.",
+    "*Richtig* geraten? / *Übermorgen*.",
     "Folgen-Karte"
    ]
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Ratespiel",
+   "erstes_bild": "Bild 1, ein Lichtblitz läuft über den Henkel, die Seide rutscht sofort ein Stück und bleibt hängen. Stoffrascheln, ein Herzschlag.",
+   "weiterschicken": "Mitraten: Man will die eigene Lösung prüfen.",
+   "loop": "Am Ende fällt neue Seide über die Tasse und lässt nur den Henkel frei: das erste Bild."
+  }
  },
  {
   "datum": "2026-12-31",
@@ -843,7 +920,7 @@
   "regie": {
    "ziel": "Silvesterstimmung und Countdown: Morgen geht es los. Zum ersten Mal sieht man alle drei Produkte zusammen.",
    "szenen": [
-    "Bild 1 (Bloomy vor dem Kalender): Hook. Kalenderblätter fliegen im Takt weg, Zahlen zählen herunter, Bloomy wippt ungeduldig.",
+    "Bild 1 (Bloomy vor dem Kalender): Hook. Kalenderblätter fliegen sofort groß auf die Kamera zu, Bloomy schwankt müde.",
     "Bild 2 (Pfote streicht den Tag durch): Der Strich mit dem rosa Stift läuft groß durchs ganze Bild und wird zum Übergang.",
     "Bild 3 (Bloomy springt, Feuerwerk): Höhepunkt. Sprung mit Federung, Feuerwerk aus Herzen im Takt der Musik, Konfetti.",
     "Bild 4 (Bloomy zwischen allen drei Produkten): Vorstellung. Herztasse, Zaubertasse und Fotopuzzle bekommen nacheinander je einen Schlag, einen Lichtkegel und ihren Namen."
@@ -853,29 +930,40 @@
   "skript": [
    [
     "HOOK",
-    "Bloomy *zählt*. / Seit *Tagen*.",
+    "Bloomy hat / seit *Tagen* / nicht geschlafen.",
     "keins (Vollbild); das offene Herz öffnet sich bei „Tagen“"
    ],
    [
     "ERKLÄREN",
-    "Bloomy zählt / die *Tage*. / Strich … / für *Strich*.",
-    "Kalender, Striche werden gezogen"
+    "Der Grund: / Bloomy zählt / die *Tage*. / Strich … für *Strich*.",
+    "Teddy mit Augenringen, Kalender, Striche werden gezogen"
    ],
    [
     "WENDUNG",
-    "Heute ist / der *letzte*. / Und *morgen* …?",
-    "Kalender 31.12. wird durchgestrichen, Feuerwerk, rotes „?“"
+    "Und *heute* / ist der *letzte*.",
+    "Kalender 31.12. wird durchgestrichen, Musikstopp, dann Feuerwerk"
    ],
    [
     "ANTWORT",
     "Morgen öffnet / *Herzbloom* – / mit *Herztasse*, / *Zaubertasse* / und *Fotopuzzle*.",
-    "drei Silhouetten nacheinander mit Beschriftung: Tasse mit Herz-Henkel, schwarze Tasse mit Dampf, Puzzleteil; das Herz schließt sich bei „Herzbloom“"
+    "drei Silhouetten nacheinander mit Beschriftung; das Herz schließt sich bei „Herzbloom“"
+   ],
+   [
+    "PERSONALISIEREN",
+    "Mit *euren* / *Namen*. / Und eurem / *Datum*.",
+    "Eingabekarte und Tasse nebeneinander, Namen und Datum tippen sich ein, auf der Herztasse"
    ],
    [
     "SCHLUSS",
     "Guten *Rutsch*! / Bis *morgen*.",
     "Folgen-Karte"
    ]
-  ]
+  ],
+  "viral": {
+   "hook_typ": "Humor und Countdown",
+   "erstes_bild": "Bild 1, Kalenderblätter fliegen in die Kamera, Bloomy wackelt übermüdet. Ticken, das schneller wird.",
+   "weiterschicken": "Vorfreude und Silvesterstimmung",
+   "loop": "Das Feuerwerk am Ende blitzt weiß auf und wird zum ersten fliegenden Kalenderblatt."
+  }
  }
 ]

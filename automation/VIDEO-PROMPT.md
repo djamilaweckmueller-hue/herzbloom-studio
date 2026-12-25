@@ -31,7 +31,7 @@ fertig: `docs/videos/2026-12-23-schema-muster-bloomy.mp4`).
 
 ### Ablauf
 
-1. **Hook im Vollbild (etwa 0–3 s).** Bild 1 füllt den Bildschirm. Darüber große weiße Untertitel mit einer Frage oder
+1. **Hook im Vollbild (etwa 0–2,5 s).** Das stärkste Bild (meist Bild 1 oder 2) füllt den Bildschirm. Darüber große weiße Untertitel mit einer Frage oder
    Behauptung, die neugierig macht („Diese Box wackelt … Keiner weiß, warum.“). Mit der Frage zeichnet sich ein rotes,
    **offenes Herz**: Die Frage ist offen.
 2. **Erklär-Layout.** Das Bild schrumpft in einen abgerundeten Rahmen oben, das offene Herz wandert in dessen Ecke.
@@ -40,7 +40,7 @@ fertig: `docs/videos/2026-12-23-schema-muster-bloomy.mp4`).
    kleine Effekte im Bild).
 3. **Offene Fragen.** Jeder Satz macht neugierig auf den nächsten („Aber Tassen wackeln nicht.“, „und da war … jemand.“).
    Ein rotes „?“ oder „!“ und ein Pulsieren des Herzens in der Ecke markieren die Wendepunkte.
-4. **Antwort.** Erst spät kommt die Auflösung. Dann fliegt das offene Herz herbei und **schließt sich**, mit
+4. **Antwort.** Nach etwa der Hälfte bis zwei Dritteln kommt die Auflösung. Dann fliegt das offene Herz herbei und **schließt sich**, mit
    Herzchen-Explosion und Klang. Danach darf eine neue kleine Frage öffnen (z. B. „und hat ganz viel vor. Was genau?“).
 5. **Schluss im Vollbild (die letzten 3–4 s).** Bild 4 groß, Aufruf in Untertiteln („Folge Bloomy, dann verpasst du
    nichts.“). Die **Folgen-Karte** mit dem Herzbloom-Profilbild fällt herein, der Knopf „Folgen“ wird angetippt und zeigt
@@ -75,10 +75,22 @@ Schlussakkord. Beim Hook und an Wendepunkten darf die Musik kurz aussetzen.
 Rahmen x 64–1016, y 172–940 · Untertitel-Grundlinie y 1062 (Mitte x 505) · Bodenlinie y 1468 · Beschriftung y 1518.
 Darunter bleibt frei: Dort liegen Text und Knöpfe von TikTok und Instagram.
 
+## Hook und Reichweite: Pflicht in jedem Video (seit 25.12.2026)
+
+Die Inhaberin will Videos mit der höchsten Chance auf Reichweite. Grundlage ist `automation/VIRAL-RECHERCHE.md`.
+Die Regeln stehen als Block HOOK UND REICHWEITE in jedem Tages-Prompt, der Inhalt pro Tag unter `"viral"` im Plan
+(`hook_typ`, `erstes_bild`, `weiterschicken`, `loop`). **Bei Widersprüchen zum Schema oder zum Muster-Video gilt dieser Block.**
+Neue Tage bekommen immer ein eigenes `"viral"` und ein `"skript"` mit einem Hook, der sich in den letzten 5 Videos nicht wiederholt.
+
+- Bild 0 ist scharf und in Bewegung. Das Muster beginnt mit Weißblitz und Unschärfe: beides in neuen Videos weglassen
+  (`flashes` ohne Eintrag bei 0, `blur` am Anfang 0).
+- Der Hook ist konkret und in höchstens 2,5 s gelesen. Danach folgt alle 1 bis 2 s etwas Neues.
+- Der Schluss führt nahtlos zurück zum Anfang.
+
 ## Personalisierung: Pflicht in jedem Tassen-Video (seit 25.12.2026)
 
 Wunsch der Inhaberin: Sobald eine Herztasse oder Zaubertasse vorkommt, zeigt das Video, dass man sie personalisieren kann.
-Eine eigene Szene von etwa 2 bis 3 s nach der ANTWORT: Namen und Datum tippen sich ein und erscheinen auf der Tasse.
+Eine eigene Szene von etwa 2 bis 3 s an der Stelle PERSONALISIEREN im Drehbuch: Namen und Datum tippen sich ein und erscheinen auf der Tasse.
 Der genaue Auftrag steht als Block PERSONALISIERUNG im Prompt jedes Tages (`PERSONALISIERUNG` in `automation/bild_ordner.py`).
 Fehlt er in einem älteren Prompt, gilt er trotzdem. Reine Fotopuzzle-Videos sind ausgenommen.
 
@@ -92,7 +104,7 @@ Fehlt er in einem älteren Prompt, gilt er trotzdem. Reine Fotopuzzle-Videos sin
 
 ### Je Format (Tonfall innerhalb des Schemas)
 
-- **Apple-Style:** ruhig, edel, Produkt im Mittelpunkt. Ruhiger Takt, viel Luft, wenige perfekte Piktogramme, im Rahmen gezieltes Licht.
+- **Apple-Style:** edel, Produkt im Mittelpunkt. Nach einem starken, bewegten Hook ruhiger Takt, viel Luft, wenige perfekte Piktogramme, im Rahmen gezieltes Licht.
 - **Teddy-Serie (Bloomy):** verspielt, warm, Figur im Mittelpunkt. Bewegungen mit Federung, Herzchen, kleine Überraschungen.
 - **KI-Avatar-Serie (Lina und Ben, später Mara):** kleine Geschichte in 4 Bildern, wie ein Mini-Film. Die Figuren als Strichfiguren mit Sprechblasen, wie im Referenzvideo.
 
@@ -102,6 +114,7 @@ Die Inhaberin will für jedes Apple-Style-Bild einen ausführlichen ChatGPT-Prom
 LIGHT, BACKGROUND, CAMERA, STYLE und AVOID. Kurze Prompts gibt es für dieses Format nicht mehr. Das Schema steht in
 `automation/apple_style.py`; im Plan steht pro Bild nur, was sich ändert (`"apple": {...}`). Jedes Video
 hat 4 Bild-Prompts. Für alle Apple-Tage ab 2027 sind sie schon geschrieben: `automation/apple-2027.json`, lesbar in `bilder/apple-style-2027.md`.
+Die fertigen Video-Prompts dazu stehen in `bilder/apple-style-2027-video-prompts.md`.
 
 ## Regeln
 
