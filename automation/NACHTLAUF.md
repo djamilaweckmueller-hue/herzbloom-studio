@@ -14,8 +14,20 @@ offene Herz schließt → Schluss im Vollbild mit Folgen-Karte. Beschreibung: `a
 
 ## 0. Vorbereitung
 
+**Zuerst das Repository mit Schreibrecht holen.** Am 24. und 25.12.2026 lag es in der geplanten Sitzung nicht
+bereit: Video und Entwürfe entstanden, aber der Push wurde abgelehnt („not in this session's authorized repository set“),
+und die Inhaberin musste die Tage später ein zweites Mal bauen lassen. Deshalb:
+
+1. Liegt `/home/user/herzbloom-studio` nicht da, ruf das Werkzeug `add_repo` auf (aus dem Server claude-code-remote,
+   bei Bedarf mit ToolSearch laden): owner `djamilaweckmueller-hue`, repo `herzbloom-studio`, access `push`.
+   Dann so klonen, wie die Antwort von `add_repo` es angibt.
+2. Prüfen, ob der Push geht: `git push --dry-run origin HEAD:main`.
+3. Geht er trotzdem nicht, trotzdem bauen und die Entwürfe anlegen, aber in der Abschlussnachricht deutlich sagen,
+   dass das Video nicht auf GitHub ist (sonst baut ein späterer Lauf denselben Tag noch einmal).
+   Nie auf ein anderes Repository oder einen anderen Weg ausweichen.
+
 ```bash
-cd herzbloom-studio            # das Repository; in der Cloud-Sitzung meist schon das Arbeitsverzeichnis
+cd herzbloom-studio            # das Repository
 git pull --ff-only origin main
 git config user.name "Claude"; git config user.email "noreply@anthropic.com"
 python3 -c "import scipy" || pip install -q scipy
