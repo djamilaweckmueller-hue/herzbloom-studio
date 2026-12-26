@@ -305,8 +305,8 @@ def shaker(d=0.09):
 
 
 # ---------------- Mischpult ----------------
-def finish(path='audio.wav', verb_amt=0.55, verb_time=1.9):
-    """Hall, Sidechain, Limiter, Fade – schreibt die fertige WAV."""
+def finish(path='audio.wav', verb_amt=0.55, verb_time=1.9, fade_out=0.35):
+    """Hall, Sidechain, Limiter, Fade – schreibt die fertige WAV. fade_out kurz wählen, wenn das Video als Schleife läuft."""
     ir_len = int(verb_time * SR); ti = np.arange(ir_len) / SR
     irL = lp(rng.standard_normal(ir_len), 6500) * np.exp(-ti * 3.6)
     irR = lp(rng.standard_normal(ir_len), 6500) * np.exp(-ti * 3.6)
@@ -326,7 +326,7 @@ def finish(path='audio.wav', verb_amt=0.55, verb_time=1.9):
     mix = mix / (np.abs(mix).max() + 1e-12) * 1.25
     mix = np.tanh(mix) / np.tanh(1.25)
     t_all = np.arange(N) / SR
-    fade = np.clip((DUR - t_all) / 0.35, 0, 1) ** 1.5
+    fade = np.clip((DUR - t_all) / fade_out, 0, 1) ** 1.5
     fade *= np.clip(t_all / 0.004, 0, 1)
     mix *= fade
     mix *= 10 ** (-1.0 / 20) / np.abs(mix).max()
