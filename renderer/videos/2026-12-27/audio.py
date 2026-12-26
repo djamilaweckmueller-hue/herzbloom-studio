@@ -1,6 +1,6 @@
 """27.12.2026 – Zaubertasse im Schnee: Glas, Wind und Eis, dann Kaffee, drei Schläge, Stille – und der Klang geht auf, wenn die Rosen erscheinen.
 Tippen, Häkchen und Siegel sitzen auf den Bildern. Der Nachklang wird vorn eingefaltet, damit das Video nahtlos läuft.
-Alles selbst erzeugt, keine fremde Musik. 100 BPM (ein Schlag = 0,6 s), Zeiten wie im Zeitplan Z von main.js."""
+Musik und Geräusche selbst erzeugt, keine fremde Musik. Darüber spricht Ela (stimme.py); ohne Stimme: OHNE_STIMME=1. 100 BPM (ein Schlag = 0,6 s), Zeiten wie im Zeitplan Z von main.js."""
 import os
 import sys
 LANG = float(os.environ.get('VIDEO_DUR', 19.2)); os.environ['VIDEO_DUR'] = str(LANG + 2.4)      # 2,4 s Nachklang mitrechnen
@@ -214,7 +214,18 @@ finish('audio.wav', verb_amt=.60, verb_time=2.4)
 # ---------- Nahtlos: Nachklang vorn einfalten ----------
 sr, x = wavfile.read('audio.wav'); x = x.astype(np.float64) / 32767; n = int(LANG * SR)
 y = x[:n].copy(); rest = x[n:]; y[:len(rest)] += rest * np.linspace(1, 0, len(rest))[:, None] ** .5 * .8
-y *= 10 ** (-2.2 / 20) / np.abs(y).max()      # Luft für die AAC-Umwandlung
+y /= np.abs(y).max()
+# ---------- Sprecherin Ela: Die Musik macht Platz, sobald sie spricht ----------
+if os.environ.get('OHNE_STIMME') != '1':
+    from stimme import begrenzen, spur  # noqa: E402
+    trocken, raum, duck_ = spur(SR, n)
+    mitte = np.stack([bp(y[:, c], 700, 4200) for c in (0, 1)], 1)                         # vor allem die Sprachlage der Musik absenken
+    y = (y - mitte * (1 - 10 ** (-5.0 / 20)) * duck_[:, None]) * 10 ** (-(3.0 + 5.5 * duck_[:, None]) / 20)
+    ir = noise(.7) * np.exp(-tt(.7) * 8.5); il, ir_ = hp(ir, 300), hp(noise(.7) * np.exp(-tt(.7) * 8.5), 300)
+    hall = np.stack([signal.fftconvolve(raum, k / np.sqrt((k ** 2).sum()))[:n] for k in (il, ir_)], 1)
+    y += trocken[:, None] + hall * .9
+    y = begrenzen(y, SR, 10 ** (-1.8 / 20))
+y *= min(1, 10 ** (-1.6 / 20) / np.abs(y).max())      # Luft für die AAC-Umwandlung
 k = int(.004 * SR); y[:k] *= np.linspace(0, 1, k)[:, None]; y[-k:] *= np.linspace(1, 0, k)[:, None]      # kein Knacken an der Naht
 wavfile.write('audio.wav', SR, (y * 32767).astype(np.int16))
 print('Länge %.2f s' % (len(y) / SR))
