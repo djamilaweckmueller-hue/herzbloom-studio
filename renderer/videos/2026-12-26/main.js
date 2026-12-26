@@ -1,24 +1,25 @@
 'use strict';
-/* Herzbloom-Schema · 26.12.2026 · KI-Avatar-Serie Folge 1: „Ist das dein Ernst, Ben?“ (Lina und Ben, Zaubertasse)
-   Hook: Er schenkt ihr zu Weihnachten eine schwarze Tasse. Die Frage „Ist das dein Ernst, Ben?“ bleibt offen (Herz bleibt offen),
-   bis Rosen, Namen und Datum auf der Tasse stehen. Antwort: „Sein voller Ernst.“ (Herz schließt sich).
-   Takt 109 BPM: ein Schlag = 0,55 s, 32 Schläge = 17,6 s. Die Bilder im Rahmen kommen als gerechnete Szene aus gl.js. */
+/* Herzbloom-Schema · 26.12.2026 · „Blöde schwarze Tasse“ (Lina und Ben, Zaubertasse)
+   Hook (Satz der Inhaberin): „Sie denkt auch, das ist einfach eine blöde schwarze Tasse.“ Linas Gedankenblase zeigt die beleidigte Tasse,
+   die Kamera taucht durch die Blase auf die echte Tasse. Das offene Herz auf der Tasse bleibt offen, bis Rosen, Namen und Datum da sind.
+   Antwort in der Umarmung: „Blöde Tasse? Von wegen!“ (die Tasse in der Blase blüht auf, das Herz schließt sich).
+   Takt 109 BPM: ein Schlag = 0,55 s, 33 Schläge = 18,15 s. Die Bilder im Rahmen kommen als gerechnete Szene aus gl.js. */
 
 /* ---------- Zeitplan (Sekunden) – audio.py benutzt dieselben Zahlen ---------- */
 const Z = {
-  zurueck: 1.10, ernst: 1.65, ben: 2.65, rahmen: 3.30, kakao: 4.40, warte: 5.50, fleck: 5.95, rosen: 6.60, ueberall: 7.45,
-  namen: 8.80, tippN: 9.62, dN: .075, tag: 11.00, tippD: 11.12, dD: .07, begann: 11.90, ernst2: 13.20, herz: 13.475, ende1: 14.85, karte: 14.95, tipp: 16.05, kalt: 16.35, wisch: 17.33, ende: 17.60,
+  bloede: 1.62, da: 1.88, offen: 2.32, ben: 3.12, rahmen: 3.30, kakao: 4.40, warte: 5.50, fleck: 5.95, rosen: 6.60, ueberall: 7.45,
+  namen: 8.80, tippN: 9.62, dN: .075, tag: 11.00, tippD: 11.12, dD: .07, begann: 11.90, umarmt: 13.20, wegen: 14.30, ende1: 15.40, karte: 15.50, tipp: 16.60, kalt: 16.90, wisch: 17.88, ende: 18.15,
 };
 const G = S.ground, DREH = 82 / 180 * Math.PI, NAME = 'Lina & Ben', DATUM = '14.02.2025';
 schema({
-  in: Z.rahmen, out: Z.ernst2, d: .42, shots: [{ t: 0, img: 'szene', f0: [540, 960], z0: 1, z1: 1 }],
+  in: Z.rahmen, out: Z.umarmt, d: .42, shots: [{ t: 0, img: 'szene', f0: [540, 960], z0: 1, z1: 1 }],
   caps: [
-    [-.3, 'Er schenkt ihr\neine *schwarze* Tasse.'], [Z.zurueck, 'Zu *Weihnachten*.'], [Z.ernst, 'Ist das dein\n*Ernst*, Ben?'],
-    [Z.rahmen, 'Ben *grinst* nur.'], [Z.kakao, 'Und holt *Kakao*.'], [Z.warte, '*Warte* …'], [Z.rosen, '*Rosen*.'], [Z.ueberall, 'Überall *Rosen*.'],
+    [-.3, 'Sie denkt *auch*,\ndas ist einfach'], [Z.bloede - .04, ''], [Z.da - .05, 'eine *blöde*\n*schwarze* Tasse.'], [Z.ben - .02, ''],
+    [Z.rahmen + .13, 'Ben *grinst* nur.'], [Z.kakao, 'Und holt *Kakao*.'], [Z.warte, '*Warte* …'], [Z.rosen, '*Rosen*.'], [Z.ueberall, 'Überall *Rosen*.'],
     [Z.namen, 'Und ihre *Namen*.'], [Z.tag, 'Und der *Tag*,'], [Z.begann, 'an dem alles *begann*.'],
-    [Z.ernst2, 'Sein *voller* Ernst.'], [Z.ende1, 'Wem schenkst *du* sie?'],
+    [Z.umarmt, '*Blöde* Tasse?'], [Z.wegen, 'Von *wegen*!'], [Z.ende1, 'Wem schenkst *du* sie?'],
   ],
-  loop: { open: Z.ernst, at: [540, 1208], size: 96, close: Z.herz, to: [540, 775], toSize: 118, pulses: [Z.kakao, Z.rosen, Z.tippN + .8] },
+  loop: { open: Z.offen, at: [540, 1112], size: 150, close: Z.wegen, flug: 1.02, raus: .75, to: [540, 775], toSize: 118, pulses: [Z.kakao, Z.rosen, Z.tippN + .8] },
 });
 const sm = (t, a, b) => { const x = P(t, a, b); return x * x * (3 - 2 * x); };
 const getippt = (t, t0, d, s) => clamp(Math.floor((t - t0) / d) + 1, 0, s.length);
@@ -36,21 +37,18 @@ let KAM = null; const ort = (x, y) => [KAM.scr[0] + (x - KAM.c[0]) * KAM.z * W, 
 // Tassenkörper in Bild 3: (s, v) -> Bildpunkt
 function punkt3(s, v) { const g = GEO[3], k = Math.sqrt(Math.max(0, 1 - s * s)), a = g[6] + g[7] * k, b = g[8] + g[9] * k, y = a + (b - a) * v, u = (y - g[0]) / (g[1] - g[0]), l = lerp(g[2], g[3], u), r = lerp(g[4], g[5], u); return [((l + r) / 2 + s * (r - l) / 2) / 1882, y / 3344]; }
 
-/* ---------- Szene 1: Küchentisch. Zoom auf die Tasse, Ruck zurück, Linas Blick, Bens Grinsen ---------- */
+/* ---------- Szene 1: Küchentisch. Linas Blick mit Gedankenblase, Sturz auf die Tasse, Schwenk zu Bens Grinsen ---------- */
 function szene1(t) {
-  let k; const at = Math.sin(t * 1.7) * .002;
-  if (t < Z.zurueck) k = cam(M1, [540, lerp(1385, 1400, sm(t, 0, 1))], lerp(1.22, 1.55, E.outCubic(P(t, 0, .85))) + .06 * P(t, .5, 1.1), { par: [lerp(.012, -.006, E.outCubic(P(t, 0, 1.1))), .004], dol: .05 * E.outCubic(P(t, 0, .9)) });
-  else if (t < Z.ernst) { const p = E.outBack(P(t, Z.zurueck, 1.40), 1.1); k = cam(M1, nat(M1), lerp(1.61, 1.045, p), { par: [-.010 * (1 - p) + .005 * P(t, 1.2, 1.65), 0], licht: .5 + 1.6 * Math.exp(-(t - Z.zurueck) * 5) }); }
-  else {
-    const a = E.outQuint(P(t, Z.ernst, 1.95)), b = E.inOutCubic(P(t, Z.ben - .07, Z.ben + .17)), w = P(t, Z.ernst, Z.ben), v = P(t, Z.ben, Z.kakao);
-    const c0 = mixP(mixP([.45, .5], LINA, a), BEN, b), z = lerp(lerp(1.05, 1.88, a) + .14 * w, lerp(1.92, 2.16, E.inOutSine(v)) * (1 + .24 * E.outCubic(P(t, 3.85, 3.99))), b);
-    k = cam(c0, [lerp(lerp(540, 500, a), 596, b), lerp(lerp(900, 640, a), 640, b) - 40 * E.outCubic(P(t, 3.85, 3.99))], z, { par: [lerp(.012 * (w - .4), .010 * (.5 - v), b), 0], dol: .04 * a });
-  }
-  // kleine Kopfbewegungen: Lina legt den Kopf schief, Ben nickt grinsend
-  const li = .045 * E.outBack(P(t, 1.80, 2.15), 2) * (1 - sm(t, 2.55, 2.75)), be = -.040 * E.outBack(P(t, 3.42, 3.75), 2.4) + .028 * E.outBack(P(t, 3.95, 4.2), 2);
+  const at = Math.sin(t * 1.7) * .002, q = E.inOutCubic(P(t, Z.bloede - .08, Z.da)), b = E.inOutCubic(P(t, Z.ben - .07, Z.ben + .17)), v = P(t, Z.ben, Z.kakao), knips = E.outCubic(P(t, 3.85, 3.99));
+  // Lina oben links, die Tasse unter dem Text -> Tasse groß in der Mitte -> Ben
+  const zL = lerp(1.34, 1.60, 1 - Math.pow(1 - P(t, 0, Z.bloede), 1.7)), zT = 1.98 + .10 * P(t, Z.da, Z.ben) + .13 * pulse(t, Z.da - .03, .36) + .10 * E.outQuint(P(t, 2.34, 2.52)), zB = lerp(1.92, 2.16, E.inOutSine(v)) * (1 + .24 * knips);
+  const c0 = mixP(mixP(LINA, M1, q), BEN, b), scr = mixP(mixP([lerp(450, 440, P(t, 0, Z.bloede)), 650], [540, 1090], q), [596, 640 - 40 * knips], b);
+  const k = cam(c0, scr, lerp(lerp(zL, zT, q), zB, b), { par: [lerp(lerp(lerp(.013, -.006, E.outCubic(P(t, 0, 1.4))), .010 * (.5 - P(t, Z.da, Z.ben)), q), .010 * (.5 - v), b), lerp(.003, 0, q)], dol: .045 * q });
+  // kleine Kopfbewegungen: Lina legt den Kopf schief, Ben nickt grinsend. An den Gesichtern selbst ändert sich nichts
+  const li = .040 * E.outBack(P(t, .30, .72), 2) - .055 * E.inOutSine(P(t, .95, 1.35)), be = -.040 * E.outBack(P(t, 3.42, 3.75), 2.4) + .028 * E.outBack(P(t, 3.95, 4.2), 2);
   k.puppen = [{ x: .27, y: .44, r: .36, a: li + at, dy: -.0015 * Math.sin(t * 2.1) }, { x: .80, y: .43, r: .33, a: be - at, dy: -.0015 * Math.sin(t * 2 + 1) + .004 * pulse(t, 3.45, .5) }];
-  // Lichtstreif über das Schwarz, damit die Tasse sofort auffällt
-  const g = P(t, .05, 1.0); if (g > 0 && g < 1) k.glanz = [lerp(-1.5, 1.5, E.inOutSine(g)), .20, .35, .34 * Math.sin(Math.PI * g)];
+  // Lichtstreif über das Schwarz
+  const g = P(t, 1.95, 2.95); if (g > 0 && g < 1) k.glanz = [lerp(-1.5, 1.5, E.inOutSine(g)), .20, .35, .30 * Math.sin(Math.PI * g)];
   KAM = k; foto(1, Object.assign({ t }, k)); return {};
 }
 const mixP = (a, b, q) => [lerp(a[0], b[0], q), lerp(a[1], b[1], q)];
@@ -65,29 +63,29 @@ function szene2(t) {
 
 /* ---------- Szene 3: Die Tasse wird warm. Erst eine Rose, dann alle, dann Namen und Datum ---------- */
 const FLECK = [.0, .415];
-function dreh(t) { if (t < Z.ende1) return DREH * E.inOutCubic(P(t, Z.namen - .02, 9.62)); return DREH * (1 - E.inOutCubic(P(t, 16.35, 17.05))); }
+function dreh(t) { if (t < Z.ende1) return DREH * E.inOutCubic(P(t, Z.namen - .02, 9.62)); return DREH * (1 - E.inOutCubic(P(t, 16.90, 17.60))); }
 function szene3(t) {
   let k, o = {}; const zit = sm(t, 5.7, 6.55) * (t < Z.rosen ? 1 : 0);
   if (t < Z.rosen) { const p = P(t, Z.warte, Z.rosen); k = cam([M3[0], lerp(.500, .497, p)], [540 + Math.sin(t * 71) * 2.2 * zit, 640 + Math.cos(t * 83) * 2.2 * zit], lerp(1.16, 1.40, E.inOutSine(p)), { par: [lerp(.012, -.004, p), 0] });
     const f = lerp(-.12, .085, E.outCubic(P(t, Z.fleck, 6.5))) + .006 * Math.sin(t * 19) * P(t, Z.fleck, 6.2); Object.assign(k, { front: 0, fleck: [...FLECK, Math.max(.0001, f + .12) > .001 ? f : 0], glut: 1.25 }); if (f <= 0) k.fleck = [0, 0, 0]; }
   else if (t < Z.ende1) {
-    const a = E.outCubic(P(t, Z.rosen, Z.rosen + .5)), b = E.inOutCubic(P(t, Z.namen - .05, 9.7)), h = P(t, 9.7, Z.ernst2);
+    const a = E.outCubic(P(t, Z.rosen, Z.rosen + .5)), b = E.inOutCubic(P(t, Z.namen - .05, 9.7)), h = P(t, 9.7, Z.umarmt);
     k = cam([M3[0], lerp(lerp(.500, .5185, a), .505, b)], [540, 640], lerp(lerp(1.40, 1.04, a) + .07 * P(t, 7.1, 8.8), lerp(1.26, 1.36, h), b), { par: [.016 * Math.sin((t - 6.6) * 1.35) * (1 - b * .6), .004 * Math.sin(t)] });
     const fr = E.inOutSine(P(t, Z.rosen - .03, 7.55)); Object.assign(k, { front: 1.25 * fr, fleck: [...FLECK, lerp(.085, .62, E.outCubic(P(t, Z.rosen, 7.4)))], glut: 1.3 * (1 - sm(t, 7.3, 7.7)) });
   } else {
-    const kalt = E.inOutSine(P(t, Z.kalt, 17.2)); k = cam(M3, nat(M3), lerp(1.10, 1.0, E.outCubic(P(t, Z.ende1, 15.6))) + .004 * Math.sin(t), { par: [.010 * Math.sin((t - 14.85) * 1.2) * (1 - sm(t, 16.6, 17.3)), 0] });
+    const kalt = E.inOutSine(P(t, Z.kalt, 17.75)); k = cam(M3, nat(M3), lerp(1.10, 1.0, E.outCubic(P(t, Z.ende1, 16.15))) + .004 * Math.sin(t), { par: [.010 * Math.sin((t - Z.ende1) * 1.2) * (1 - sm(t, 17.15, 17.85)), 0] });
     Object.assign(k, { front: lerp(1.25, -.35, kalt), glut: .55 * Math.sin(Math.PI * kalt) });
   }
   k.rot = dreh(t); k.hkZeig = k.rot > .004 ? 1 : 0; k.tasse = 1;
-  Object.assign(k, { dampf: [.45, .315, .20, .30], dampfA: t < Z.ende1 ? .95 : .55 * (1 - .8 * sm(t, 16.4, 17.2)), n: 0 });
+  Object.assign(k, { dampf: [.45, .315, .20, .30], dampfA: t < Z.ende1 ? .95 : .55 * (1 - .8 * sm(t, 16.95, 17.75)), n: 0 });
   KAM = k; foto(3, Object.assign({ t }, k)); return {};
 }
 
 /* ---------- Szene 4: Umarmung ---------- */
 function szene4(t) {
-  const p = E.outCubic(P(t, Z.ernst2 - .1, 13.9)), w = P(t, Z.ernst2, Z.ende1);
-  const k = cam([.50, .30], nat([.50, .30]), lerp(1.42, 1.0, p) + .035 * E.inOutSine(P(t, 13.8, 15)), { par: [lerp(.014, -.010, w), .004], dol: -.04 * (1 - p), dampf: [.475, .565, .13, .16], dampfA: .8, licht: .5 + 1.2 * Math.exp(-(t - Z.ernst2) * 3), strahlen: .16 });
-  const wi = Math.sin((t - Z.ernst2) * 5.2) * Math.exp(-(t - Z.ernst2) * .55); k.puppen = [{ x: .47, y: .30, r: .62, a: .022 * wi, dx: .006 * wi, dy: -.004 * Math.abs(wi) }];
+  const p = E.outCubic(P(t, Z.umarmt - .1, 13.9)), w = P(t, Z.umarmt, Z.ende1);
+  const k = cam([.50, .30], nat([.50, .30]), lerp(1.42, 1.0, p) + .035 * E.inOutSine(P(t, 13.8, 15.5)), { par: [lerp(.014, -.010, w), .004], dol: -.04 * (1 - p), dampf: [.475, .565, .13, .16], dampfA: .8, licht: .5 + 1.2 * Math.exp(-(t - Z.umarmt) * 3), strahlen: .16 });
+  const wi = Math.sin((t - Z.umarmt) * 5.2) * Math.exp(-(t - Z.umarmt) * .55); k.puppen = [{ x: .47, y: .30, r: .62, a: .022 * wi, dx: .006 * wi, dy: -.004 * Math.abs(wi) }];
   KAM = k; foto(4, Object.assign({ t }, k)); return {};
 }
 
@@ -109,7 +107,7 @@ function teilchen(c, t) {
   }
   // Funkeln, wenn Name und Datum fertig getippt sind
   for (const [t0, v, br] of [[Z.tippN + Z.dN * 10, .33, .42], [Z.tippD + Z.dD * 10, .67, .46]]) { const u = t - t0; if (u < 0 || u > .8) continue; [[-1, -.5], [.9, -.8], [1.05, .5], [-.8, .7]].forEach(([a, b], i) => { const w = P(u, i * .06, i * .06 + .5), [x, y] = ort(...punkt3(-.14 + a * br, v + b * .11)); sparkle(c, x, y, 30 * Math.sin(Math.PI * w), w * 1.2, Math.sin(Math.PI * w)); }); }
-  if (t >= Z.ernst2 - .02 && t < Z.ende1) for (const h of HERZ) { const u = (t - Z.ernst2 - h.d * .8); if (u < 0) continue; const x = 60 + h.x * 960 + Math.sin(u * 2.6 + h.ph) * 34, y = 1120 - h.v * u * 1.15 - 80 * h.x; hearts(c, [{ x, y, s: h.s * E.outBack(P(u, 0, .25), 2), k: h.k, a: .92 * (1 - sm(u, .95, 1.4)) * sm(y, 610, 720), r: Math.sin(u * 3 + h.ph) * .3 }]); }
+  if (t >= Z.umarmt - .02 && t < Z.ende1) for (const h of HERZ) { const u = (t - Z.umarmt - h.d * .8); if (u < 0) continue; const x = 60 + h.x * 960 + Math.sin(u * 2.6 + h.ph) * 34, y = 1120 - h.v * u * 1.15 - 80 * h.x; hearts(c, [{ x, y, s: h.s * E.outBack(P(u, 0, .25), 2), k: h.k, a: .92 * (1 - sm(u, .95, 1.4)) * sm(y, 610, 720), r: Math.sin(u * 3 + h.ph) * .3 }]); }
 }
 
 /* ================= Szene rechnen, mit Bewegungsunschärfe ================= */
@@ -122,33 +120,36 @@ function namenBild(t) {   // Namen und Datum auf der Tasse: fette schwarze Schri
 }
 function szene(t) {
   const o = { bloom: .42 };
-  if (t < Z.kakao) szene1(t); else if (t < Z.warte) szene2(t); else if (t < Z.ernst2) szene3(t); else if (t < Z.ende1) szene4(t); else szene3(t);
-  let bel = 1; for (const [s, a] of [[Z.zurueck, .25], [Z.kakao, .3], [Z.warte, .12], [Z.rosen, 1.0], [Z.ernst2, .9], [Z.ende1, .4]]) if (t >= s) bel += a * Math.exp(-(t - s) * 11);
-  o.bel = bel; o.ca = .010 * (Math.exp(-Math.abs(t - Z.ernst) * 14) + Math.exp(-Math.abs(t - Z.ben - .05) * 14) * .6 + (t >= Z.rosen ? Math.exp(-(t - Z.rosen) * 9) : 0) * .8);
-  o.bloom += .5 * sm(t, 6.5, 6.8) * (1 - sm(t, 7.6, 8.4)) + .35 * sm(t, 13.1, 13.3) * (1 - sm(t, 13.6, 14.6));
+  if (t < Z.kakao) szene1(t); else if (t < Z.warte) szene2(t); else if (t < Z.umarmt) szene3(t); else if (t < Z.ende1) szene4(t); else szene3(t);
+  let bel = 1; for (const [s, a] of [[Z.da, .18], [Z.kakao, .3], [Z.warte, .12], [Z.rosen, 1.0], [Z.umarmt, .9], [Z.wegen, .35], [Z.ende1, .4]]) if (t >= s) bel += a * Math.exp(-(t - s) * 11);
+  o.bel = bel; o.ca = .010 * (Math.exp(-Math.abs(t - Z.da + .04) * 14) + Math.exp(-Math.abs(t - Z.ben - .05) * 14) * .6 + (t >= Z.rosen ? Math.exp(-(t - Z.rosen) * 9) : 0) * .8);
+  o.bloom += .5 * sm(t, 6.5, 6.8) * (1 - sm(t, 7.6, 8.4)) + .35 * sm(t, 13.1, 13.3) * (1 - sm(t, 13.6, 14.6)) + .30 * sm(t, 14.2, 14.35) * (1 - sm(t, 14.5, 15.2));
   // Stille vor den Rosen: das Bild wird etwas dunkler und kühler
   const du = sm(t, 5.5, 6.3) * (t < Z.rosen ? 1 : 0); o.bel *= 1 - .20 * du; o.ton = [1 - .05 * du, 1 - .02 * du, 1 + .05 * du]; entwickeln(o);
 }
-const teile = t => window.EINFACH ? 1 : (t < .30) ? 3 : (t > 1.07 && t < 1.32) ? 7 : (t > 1.62 && t < 1.86) ? 8 : (t > 2.54 && t < 2.88) ? 10 : (t > 6.57 && t < 6.80) ? 5 : (t > 8.85 && t < 9.58) ? 6 : (t > 13.15 && t < 13.45) ? 4 : (t > 16.40 && t < 17.0) ? 5 : (t > 17.29) ? 20 : 1;
-const fokusY = t => t < Z.ernst2 ? 640 : 960;
+const teile = t => window.EINFACH ? 1 : (t < .30) ? 3 : (t > 1.55 && t < 1.92) ? 12 : (t > 3.03 && t < 3.32) ? 10 : (t > 6.57 && t < 6.80) ? 5 : (t > 8.85 && t < 9.58) ? 6 : (t > 13.15 && t < 13.45) ? 4 : (t > 16.95 && t < 17.55) ? 5 : (t > 17.84) ? 20 : 1;
+const fokusY = t => t < Z.umarmt ? 640 : 960;
 function szeneBild(t) {
   const fy = fokusY(t); SHOTS[0].f0 = [540, fy]; namenBild(t); NOTIG = sichtbar(t);
   SICHT = layoutK(t) > .9999 && layoutK(t + .05) > .9999 ? [fy - 450, fy + 450] : [0, H];
   const n = teile(t); const c = BILDC;
   for (let k = 0; k < n; k++) {
-    let tk = t + (k / n) * (.55 / FPS); for (const s of [Z.zurueck, Z.ernst, Z.kakao, Z.warte, Z.rosen, Z.ernst2, Z.ende1, Z.ende]) if (t < s - 1e-6 && tk >= s) tk = s - 1e-4;
+    let tk = t + (k / n) * (.55 / FPS); for (const s of [Z.kakao, Z.warte, Z.rosen, Z.umarmt, Z.ende1, Z.ende]) if (t < s - 1e-6 && tk >= s) tk = s - 1e-4;
     c.globalAlpha = 1 / (k + 1); const w = E.inOutCubic(P(tk, Z.wisch, Z.ende)), of = Math.round(H * w);
     if (tk < Z.wisch) { szene(tk); c.drawImage(glc, 0, 0); }
     else { szene(tk); if (of < H) c.drawImage(glc, 0, -of); szene(0); c.drawImage(glc, 0, H - of); }   // Schwenk zurück auf das erste Bild
   }
   c.globalAlpha = 1; if (t < Z.wisch) teilchen(c, t);
 }
+function verlauf(c, y, a) {   // Dunkler Verlauf, damit die weiße Schrift auf dem Vollbild lesbar bleibt
+  const sg = c.createLinearGradient(0, y - 250, 0, y + 200); sg.addColorStop(0, 'rgba(36,6,14,0)'); sg.addColorStop(.5, `rgba(36,6,14,${.40 * a})`); sg.addColorStop(1, 'rgba(36,6,14,0)'); c.fillStyle = sg; c.fillRect(0, y - 250, W, 450);
+}
 // Bühne wie im Schema, aber ohne festen Schattenstreifen (die Untertitel stehen hier an anderer Stelle)
 function buehne(c, t) {
   const R = frameRect(t), k = R.k, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, S.bg0); g.addColorStop(1, S.bg1); c.fillStyle = g; c.fillRect(0, 0, W, H);
   if (k > .01) { c.save(); c.shadowColor = `rgba(74,15,31,${.24 * k})`; c.shadowBlur = 54; c.shadowOffsetY = 20; rr(c, R.x, R.y, R.w, R.h, R.r); c.fillStyle = S.paper; c.fill(); c.restore(); }
   c.save(); rr(c, R.x, R.y, R.w, R.h, R.r); c.clip(); drawCover(c, A.szene, R, 540, SHOTS[0].f0[1], 1);
-  if (k < .99) { const y = S.fullCapY - 60, a = (1 - k) * (t > Z.wisch ? 1 - P(t, Z.wisch, Z.wisch + .1) : 1), sg = c.createLinearGradient(0, y - 250, 0, y + 200); sg.addColorStop(0, 'rgba(36,6,14,0)'); sg.addColorStop(.5, `rgba(36,6,14,${.40 * a})`); sg.addColorStop(1, 'rgba(36,6,14,0)'); c.fillStyle = sg; c.fillRect(0, y - 250, W, 450); }
+  if (k < .99) verlauf(c, S.fullCapY - 60, (1 - k) * (t > Z.wisch ? 1 - P(t, Z.wisch, Z.wisch + .1) : 1));
   c.restore();
 }
 
@@ -156,6 +157,47 @@ function buehne(c, t) {
 function picSchwarz(c, h) {   // Zaubertasse: schwarz, runder Henkel rechts
   const w = h * .80; c.save(); c.strokeStyle = S.ink; c.lineWidth = h * .085; c.beginPath(); c.ellipse(w / 2 + h * .01, -h * .52, h * .24, h * .26, 0, -Math.PI / 2, Math.PI / 2); c.stroke(); c.restore();
   c.fillStyle = S.ink; rr(c, -w / 2, -h, w, h, [h * .05, h * .05, h * .13, h * .13]); c.fill(); c.fillStyle = S.bg0; c.fillRect(-w / 2 + h * .08, -h + h * .085, w - h * .16, h * .03);
+}
+// Gesicht der Tasse: laune -1 = beleidigt (halbe Lider, gerader Mund), +1 = strahlt. blick -1 … 1
+function picLaune(c, h, laune, blick = 0) {
+  const ex = h * .165, ey = -h * .55, r = h * .105; c.save(); c.lineCap = 'round'; c.strokeStyle = c.fillStyle = S.bg0;
+  for (const s of [-1, 1]) {
+    if (laune < 0) {
+      c.fillStyle = S.bg0; c.beginPath(); c.arc(s * ex, ey, r, -.12, Math.PI + .12); c.fill(); c.fillStyle = S.ink; c.beginPath(); c.arc(s * ex + blick * r * .48, ey + r * .36, r * .40, 0, TAU); c.fill();
+      c.lineWidth = h * .036; c.beginPath(); c.moveTo(s * ex - r * 1.25, ey - r * .12); c.lineTo(s * ex + r * 1.25, ey - r * .12); c.stroke();
+    } else { c.lineWidth = h * .042; c.beginPath(); c.arc(s * ex, ey + r * .55, r * .95, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); }
+  }
+  c.lineWidth = h * .042; c.beginPath(); if (laune < 0) { c.moveTo(-h * .10, -h * .27); c.quadraticCurveTo(h * .02, -h * .315, h * .11, -h * .245); } else c.arc(0, -h * .36, h * .13, Math.PI * .12, Math.PI * .88); c.stroke(); c.restore();
+}
+// Linas Gedankenblase. rot, s = Neigung und Größe, seite = 1: Lina links darunter, -1: rechts darunter. inhalt(c) zeichnet die Mitte.
+const WOLKE = [[0, 0, 118], [-98, 20, 76], [98, 24, 78], [-62, -62, 74], [40, -76, 84], [112, -36, 60], [-52, 62, 74], [50, 66, 76]];
+let BLASC = null;
+function blase(c, x, y, s, t, seite, a, inhalt) {
+  if (s <= .001 || a <= 0) return;
+  if (a < 1) { BLASC = BLASC || mk(W, H).getContext('2d'); BLASC.clearRect(0, 0, W, H); blase(BLASC, x, y, s, t, seite, 1, inhalt); c.save(); c.globalAlpha *= a; c.drawImage(BLASC.canvas, 0, 0); c.restore(); return; }   // als Ganzes ausblenden
+  const atm = i => 1 + .025 * Math.sin(t * 2.6 + i * 1.9);
+  c.save(); c.translate(x, y); c.scale(s, s);
+  const kreise = (extra, col) => { c.fillStyle = col; c.beginPath(); WOLKE.forEach(([u, v, r], i) => { c.moveTo(u + r * atm(i) + extra, v); c.arc(u, v, r * atm(i) + extra, 0, TAU); }); for (const [u, v, r, i] of [[-128, 176, 25, 3], [-168, 226, 14, 5]]) { const yy = v + 4 * Math.sin(t * 3 + i); c.moveTo(seite * u + r + extra, yy); c.arc(seite * u, yy, r + extra, 0, TAU); } c.fill(); };
+  c.save(); c.shadowColor = 'rgba(40,6,16,.35)'; c.shadowBlur = 34; c.shadowOffsetY = 12; kreise(8, S.ink); c.restore(); kreise(0, S.paper); if (inhalt) inhalt(c); c.restore();
+}
+function gedanke(c, t) {   // Hook: beleidigte Tasse in Linas Kopf, dann taucht die Kamera durch die Blase auf die echte Tasse
+  if (t < Z.da + .06) {
+    const q = E.inOutCubic(P(t, Z.bloede - .08, Z.da)), s = lerp(1 + .16 * pulse(t, .05, .42) + .09 * pulse(t, .58, .32) + .06 * pulse(t, 1.12, .3), 4.9, q), x = lerp(790, 540, q), y = lerp(362, 1078, q);
+    const blick = lerp(lerp(-1, 1, E.inOutCubic(P(t, .45, .75))), -.6, E.inOutCubic(P(t, 1.05, 1.3)));
+    const tasse = (c, a) => { c.save(); c.globalAlpha *= a; c.translate(lerp(-10, 0, q), 78 - 16 * pulse(t, .58, .32)); c.rotate((.05 * Math.sin(t * 4.2) - .03) * (1 - q)); picSchwarz(c, 152); c.globalAlpha *= 1 - P(t, 1.66, 1.78); picLaune(c, 152, -1, blick); c.restore(); };
+    blase(c, x, y, s, t, 1, 1 - P(t, 1.74, 1.84)); c.save(); c.translate(x, y); c.scale(s, s); tasse(c, 1 - P(t, 1.78, 1.90)); c.restore();
+  }
+  // Umarmung: dieselbe Blase, „Blöde Tasse?“, dann blüht sie auf: „Von wegen!“
+  if (t > 13.46 && t < Z.ende1) {
+    const u = t - Z.wegen, s = .80 * picPop(t, 13.48, 1e9, .32) * (1 + .16 * pulse(t, Z.wegen, .4)), auf = d => clamp(P(u, d, d + .5));
+    blase(c, 196, 352, s, t, -.78, 1, c => { c.translate(-8, 84); c.rotate(.04 * Math.sin(t * 4.2)); const h = u > 0 ? 122 : 146;
+      if (u > 0) [[-74, -196, 21, '#E27D94', .10], [76, -200, 21, '#E27D94', .22], [-40, -238, 23, S.red, .16], [42, -242, 23, S.red, .04], [0, -214, 27, S.red, 0]].forEach(([a, b, r, col, d], i) => picRose(c, a * .3, -h + 6, a, b, r, auf(d), col, i + 1));
+      picSchwarz(c, h); picLaune(c, h, u > 0 ? 1 : -1, lerp(-1, 1, E.inOutCubic(P(t, 13.75, 14.0)))); });
+  }
+}
+function lichtkegel(c, t) {   // Alles außer der Tasse wird dunkler: „eine blöde schwarze Tasse“
+  const a = sm(t, Z.da - .05, Z.da + .2) * (1 - sm(t, Z.ben - .08, Z.ben + .04)); if (a <= 0) return;
+  const g = c.createRadialGradient(560, 1100, 330, 560, 1100, 980); g.addColorStop(0, 'rgba(28,4,12,0)'); g.addColorStop(.45, `rgba(28,4,12,${.42 * a})`); g.addColorStop(1, `rgba(28,4,12,${.72 * a})`); c.fillStyle = g; c.fillRect(0, 0, W, H);
 }
 function picRose(c, x0, y0, x, y, r, p, col, seed = 0) {
   const st = E.outCubic(clamp(p * 1.7)), bl = E.outBack(clamp(p * 1.7 - .55), 2.4); if (p <= 0) return;
@@ -216,7 +258,7 @@ function pictos(c, t) {
   if (t < 4.5) {
     picAt(c, t, 3.34, 4.30, 270, G - 4, c => picKopf(c, 270, 'lina', { mund: -.5, blick: .9, braue: 1.1, neig: -.05 }));
     picAt(c, t, 3.44, 4.30, 740, G - 4, c => picKopf(c, 270, 'ben', { mund: 1, schief: 1, blick: -.8, braue: 1.4 * E.outBack(P(t, 3.75, 3.95), 3), neig: .05 * Math.sin((t - 3.4) * 9) }));
-    picAt(c, t, 3.50, 4.30, 495, G - 4, c => picSchwarz(c, 132)); picAt(c, t, 3.62, 4.28, 398, G - 246, c => picMark(c, 0, 0, 92, '?!', S.red, t, 1)); label(c, t, 3.4, 4.28, 'LINA', 270); label(c, t, 3.5, 4.28, 'BEN', 740);
+    picAt(c, t, 3.50, 4.30, 495, G - 4, c => { picSchwarz(c, 132); picLaune(c, 132, -1, Math.sin((t - 3.4) * 5)); }); picAt(c, t, 3.62, 4.28, 398, G - 246, c => picMark(c, 0, 0, 92, '?!', S.red, t, 1)); label(c, t, 3.4, 4.28, 'LINA', 270); label(c, t, 3.5, 4.28, 'BEN', 740);
   }
   // 4,4–5,5 „Und holt Kakao.“ Topf kippt, die Tasse füllt sich
   if (t > 4.38 && t < 5.7) {
@@ -245,20 +287,21 @@ function feinbild() {   // warme statt schwarzer Vignette, feineres Korn
   VIGN = mk(W, H); const g = VIGN.getContext('2d'), gr = g.createRadialGradient(W / 2, H * .47, H * .32, W / 2, H * .5, H * .78); gr.addColorStop(0, 'rgba(38,10,8,0)'); gr.addColorStop(1, 'rgba(34,8,6,.42)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   GRAIN.forEach(c => { const k = c.getContext('2d'); k.fillStyle = 'rgba(128,128,128,.6)'; k.fillRect(0, 0, c.width, c.height); });
 }
+function hookSchrift(an) { S.fullCapY = an; S.fullCapSize = 116; }
 function compose(c, t) {
-  S.fullCapY = t < Z.rahmen + .2 ? 1030 : t < Z.ende1 ? 1010 : 512;
-  szeneBild(t); buehne(c, t); if (t < Z.ernst2) { ground(c, t, 3.3, 8.62); pictos(c, t); }
+  S.fullCapSize = 104; if (t < Z.ben) hookSchrift(t < Z.bloede ? 1050 : 628); else S.fullCapY = t < Z.ende1 ? 1010 : 512;
+  szeneBild(t); buehne(c, t); if (t < Z.umarmt) { ground(c, t, 3.3, 8.62); pictos(c, t); }
+  if (t < Z.ben + .1) lichtkegel(c, t); gedanke(c, t);
   const weg = E.inOutCubic(P(t, Z.wisch, Z.ende)); c.save(); c.translate(0, -H * weg);
-  if (t >= Z.ende1) { followCard(c, t, Z.karte, Z.tipp, { y: 168, sub: 'Personalisierte Geschenke' }); endLine(c, t, 15.25, 'SHOP-ERÖFFNUNG · 01.01.2027', 1424); endLine(c, t, 15.5, 'Ab 2 Tassen 10 % sparen', 1494, { pill: S.red, ls: 1 }); }
-  loopHeart(c, t); if (!(t > 12.99 && t < Z.ernst2)) captions(c, t); c.restore();
+  if (t >= Z.ende1) { followCard(c, t, Z.karte, Z.tipp, { y: 168, sub: 'Personalisierte Geschenke' }); endLine(c, t, 15.80, 'SHOP-ERÖFFNUNG · 01.01.2027', 1424); endLine(c, t, 16.05, 'Ab 2 Tassen 10 % sparen', 1494, { pill: S.red, ls: 1 }); }
+  loopHeart(c, t); if (!(t > 12.99 && t < Z.umarmt)) captions(c, t); c.restore();
+  if (weg > 0) { c.save(); c.translate(0, H * (1 - weg)); hookSchrift(1050); verlauf(c, S.fullCapY - 60, 1); gedanke(c, 0); captions(c, 0); c.restore(); }   // das erste Bild fährt mit Blase und Schrift herein
 }
-// Mit Sprecherin (Ela): Der Hook bekommt mehr Zeit, alles danach läuft VO Sekunden später. zeit() rechnet die Videozeit in die Zeit des Plans Z um.
-const VO = 25 / 30, zeit = t => t < 1.65 ? t * Z.zurueck / 1.65 : t < Z.ernst + VO ? lerp(Z.zurueck, Z.ernst, (t - 1.65) / (Z.ernst + VO - 1.65)) : t - VO + 1e-6;
 startVideo({
   images: Object.assign({ avatar: '../../web/assets/herzbloom-avatar.png', strauss: 'assets/strauss.png', henkel: 'assets/henkel.webp', platte: 'assets/platte3.jpg', k3: 'assets/kalt3.jpg', k4: 'assets/kalt4.jpg', l3: 'assets/licht3.jpg', l4: 'assets/licht4.jpg', bm3: 'assets/koerper3.png', bm4: 'assets/koerper4.png' },
     ...[1, 2, 3, 4].map(k => ({ ['b' + k]: `assets/bild${k}.jpg`, ['d' + k]: `assets/tiefe${k}.png`, ['m' + k]: `assets/maske${k}.png` }))),
   fonts: ['700 50px OpenSans', 'italic 650 58px Fraunces'],
   init() { feinbild(); initGL(); BILD = mk(W, H); BILDC = BILD.getContext('2d'); A.szene = BILD; NAMK = mk(1024, 1298); NAMC = NAMK.getContext('2d', { willReadFrequently: true }); NAMC.fillRect(0, 0, 1024, 1298); TX.n = tex(NAMK); window.EINFACH = new URLSearchParams(location.search).has('einfach'); },
-  compose: (c, t) => compose(c, zeit(t)),
-  fx: { shakes: [[1.65, 9], [Z.ernst + VO, 14], [Z.rosen + VO, 10], [Z.ernst2 + VO, 9]], vign: t => 1 - .85 * layoutK(zeit(t)) },
+  compose,
+  fx: { shakes: [[Z.da, 15], [Z.rosen, 10], [Z.umarmt, 9], [Z.wegen, 7]], vign: t => 1 - .85 * layoutK(t) },
 });

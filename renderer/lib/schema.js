@@ -329,14 +329,15 @@ function picFirework(c, x, y, r, p, col = S.red, n = 12) {
 
 /* ---------- das offene Herz: läuft mit, solange die Frage offen ist, und schließt sich bei der Antwort ---------- */
 // schema({ loop: { open: 2.5, at: [540, 980], size: 230, close: 12.0, to: [330, 1150], toSize: 120, pulses: [5.5, 8.5] } })
+// Wahlweise: flug = so viele Sekunden vor close fliegt das Herz los (sonst .45), raus = so lange bleibt es danach stehen (sonst 1.0)
 const LOOPBURST = (() => { const R = rng(91), a = []; for (let i = 0; i < 14; i++) a.push({ ang: i / 14 * TAU + R() * .3, v: 260 + R() * 260, s: 18 + R() * 22, k: ['hot', 'red', 'rose', 'blush'][(R() * 4) | 0] }); return a; })();
 function loopHeart(c, t) {
   const L = LOOP; if (!L || t < L.open) return;
   const m = E.inOutCubic(P(t, LAY.in - .22, LAY.in + .22));
-  const f = L.close ? E.inOutCubic(P(t, L.close - .45, L.close - .05)) : 0;
+  const f = L.close ? E.inOutCubic(P(t, L.close - (L.flug ?? .45), L.close - (L.flug ?? .45) + .4)) : 0;
   const closeP = L.close ? E.inOutCubic(P(t, L.close, L.close + .22)) : 0;
   const fill = L.close ? E.outCubic(P(t, L.close + .1, L.close + .35)) : 0;
-  const gone = L.close ? E.inCubic(P(t, L.close + 1.0, L.close + 1.3)) : 0;
+  const gone = L.close ? E.inCubic(P(t, L.close + (L.raus ?? 1.0), L.close + (L.raus ?? 1.0) + .3)) : 0;
   if (gone >= 1) return;
   let pu = 0; for (const tp of (L.pulses || [])) pu += pulse(t, tp, .45);
   let x = lerp(L.at[0], S.badge[0], m), y = lerp(L.at[1], S.badge[1], m), s = lerp(L.size, 38, m);

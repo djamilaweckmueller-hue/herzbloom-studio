@@ -1,14 +1,17 @@
-# 26.12.2026 · „Ist das dein Ernst, Ben?“ (Zaubertasse, Lina und Ben, Folge 1)
+# 26.12.2026 · „Blöde schwarze Tasse“ (Zaubertasse, Lina und Ben, Folge 1)
 
-18,4 s, 1080 × 1920, 30 B/s, Musik mit 109 BPM (ein Schlag = 0,55 s).
+18,2 s, 1080 × 1920, 30 B/s, Musik mit 109 BPM (ein Schlag = 0,55 s).
+
+**Hook (Satz der Inhaberin vom 26.12.2026):** „Sie denkt auch, das ist einfach eine blöde schwarze Tasse.“
+Lina denkt: In ihrer Gedankenblase sitzt eine beleidigte schwarze Tasse. Bei „blöde“ taucht die Kamera durch die Blase
+auf die echte Tasse, das offene Herz zeichnet sich darauf.
+**Antwort:** Heißer Kakao, Rosen, ihre Namen, der Tag, an dem alles begann. In der Umarmung: „Blöde Tasse? Von wegen!“
+Die Tasse in der Blase strahlt und bekommt Rosen, das Herz schließt sich.
+Das letzte Bild kühlt wieder schwarz ab und schwenkt in das erste zurück (Schleife, mit Blase und Schrift).
+Die ersten Hooks („Er schenkt ihr eine schwarze Tasse … Ist das dein Ernst, Ben?“) hat die Inhaberin abgelehnt.
 
 **Stimme:** Ela aus ElevenLabs (voice_id `NE7AIW5DoJ7lUosXV2KR`, Modell `eleven_v4`), auf Wunsch der Inhaberin vom 26.12.2026,
 als Voice-over. Die Münder der Figuren bleiben unverändert. Gesprochen wird genau der Text der Untertitel.
-Damit die Stimme passt, dauert der Hook länger, alles danach läuft 25 Bilder später (`VO` und `zeit()` in `main.js`, `VO` in `audio.py`).
-
-**Hook:** „Er schenkt ihr eine schwarze Tasse. Zu Weihnachten. Ist das dein Ernst, Ben?“
-**Antwort:** Heißer Kakao, Rosen, ihre Namen, der Tag, an dem alles begann. „Sein voller Ernst.“
-Das letzte Bild kühlt wieder schwarz ab und schwenkt in das erste zurück (Schleife).
 
 Namen und Datum („Lina & Ben“, 14.02.2025) sind Beispiele.
 
