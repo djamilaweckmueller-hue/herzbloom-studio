@@ -1,50 +1,50 @@
 'use strict';
-/* 27.12.2026 – „Diese Tasse ist nur schwarz, solange sie friert.“ (Zaubertasse im Schnee)
-   Herzbloom-Schema, 19,2 s, 100 BPM (ein Schlag = 0,6 s). Untertitel wörtlich aus dem Drehbuch in bilder/2026-12-27/README.md.
+/* 27.12.2026 – „Diese Tasse verheimlicht dir etwas.“ (Zaubertasse im Schnee)
+   Hook von Djamila gewählt am 26.12.2026 (vorher: „Diese Tasse ist nur schwarz, solange sie friert.“).
+   Herzbloom-Schema, 18 s, 100 BPM (ein Schlag = 0,6 s). Mittelteil nach dem Drehbuch in bilder/2026-12-27/README.md.
    Die Personalisierung folgt Djamilas Bildschirmaufnahme vom 26.12.2026 (Tipp-Szene aus dem Herztassen-Video): Vollbild,
    Tasse von vorn, Eingabekarte mit Live-Vorschau, Namen und Datum tippen sich gleichzeitig auf Karte und Tasse ein, Siegel „Dein Unikat“. */
 const Z = {
-  friert: 1.5, rahmen: 2.7, schnee: 3.0, waerme: 4.2, drei: 5.4, zwei: 6.0, eins: 6.6, still: 7.2, los: 7.8, steckt: 9.0, zu: 9.6,
-  dreh: 10.8, blende: [10.60, 10.80], karte: 11.35, mark1: 11.7, tipp1: [12.0, 12.75], mark2: 13.2, tipp2: [13.5, 14.2], siegel: 14.4, weg: 15.6, held: 15.6,
-  zauber: 15.75, von: 16.2, folge: 16.3, tap: 17.4, kalt: 18.0, wechsel: 18.84,
+  tasse: 0, heimlich: .84, etwas: 1.54, eis: [.18, 1.12], rahmen: 2.7, waerme: 3.0, drei: 4.2, zwei: 4.8, eins: 5.4, still: 6.0, los: 6.6, steckt: 7.8, zu: 8.4,
+  dreh: 9.6, blende: [9.4, 9.6], karte: 10.15, mark1: 10.5, tipp1: [10.8, 11.55], mark2: 12, tipp2: [12.3, 13], siegel: 13.2, weg: 14.4, held: 14.4,
+  zauber: 14.55, von: 15, folge: 15.1, tap: 16.2, kalt: 16.8, wechsel: 17.64,
 };
 const NAMEN = 'Lina & Ben', DATUM = '14.02.2024';
 const im = (t, a, b) => t >= a && t < b;
 
+const HERZ = [424, 1226];                 // roter Punkt unter dem Fragezeichen aus Eis
 schema({
   in: Z.rahmen, out: Z.dreh - .02, d: .44, shots: [],
   caps: [
-    [-.6, 'Diese *Tasse*'], [.6, 'ist nur schwarz,'], [Z.friert, 'solange sie *friert*.'], [Z.rahmen, ''],
-    [Z.schnee, 'Draußen *Schnee*.'], [Z.waerme, 'Drinnen *Wärme*.'], [Z.drei, '*Drei*.'], [Z.zwei, '*Zwei*.'], [Z.eins, '*Eins*.'], [Z.still, ''],
+    [Z.waerme, 'Gib ihr *Wärme*.'], [Z.drei, '*Drei*.'], [Z.zwei, '*Zwei*.'], [Z.eins, '*Eins*.'], [Z.still, ''],
     [Z.los, 'Und dann *zeigt sich*,'], [Z.steckt, 'was in ihr *steckt*.'], [Z.dreh - .15, ''],
-    [Z.zauber, 'Die *Zaubertasse*'], [Z.von, 'Die *Zaubertasse*\nvon *Herzbloom*.'], [18.5, ''],
+    [Z.zauber, 'Die *Zaubertasse*'], [Z.von, 'Die *Zaubertasse*\nvon *Herzbloom*.'], [17.3, ''],
   ],
-  loop: { open: 1.8, at: [424, 1100], size: 150, close: Z.zu, to: [505, 1206], toSize: 92, pulses: [Z.waerme, Z.drei, Z.zwei, Z.eins] },
+  loop: { open: 1.05, at: HERZ, size: 44, close: Z.zu, to: [505, 1206], toSize: 92, pulses: [1.62, Z.waerme, Z.drei, Z.zwei, Z.eins] },
 });
 
 /* ---------- Kamera ---------- */
 const kam = (a, b, k) => a.map((v, i) => i === 2 ? Math.exp(lerp(Math.log(v), Math.log(b[i]), k)) : lerp(v, b[i], k));
 // Kameras der Welt A: [Mitte x, Mitte y, Vergrößerung, Parallaxe]
-const HOOK0 = [1022, 1822, .50, 0], HOOK1 = [1022, 1850, .545, -14], HOOK2 = [1022, 1862, .565, -22];
+const HOOK0 = [1022, 1716, .50, 0], HOOK1 = [1022, 1752, .545, -14], HOOK2 = [1022, 1762, .562, -22];
 const KENDE = [985, 1850, .448, 0];
 // Kamera in Welt B, bei der die Tasse deckungsgleich mit Welt A steht
 const passend = ([x, y, z]) => [868 + (x - 801) / 1.512, 2205 + (y - 2568) / 1.512, z * 1.512, 0];
 function kamA(t) {
-  if (t < 2.45) return kam(kam(HOOK0, HOOK1, E.outQuart(P(t, -.5, .75))), HOOK2, E.inOutSine(P(t, .5, 2.7)));
-  if (t < Z.waerme) { const a = kam([985, 1846, .440, 0], [995, 1846, .462, 34], P(t, 2.7, Z.waerme)); return kam(HOOK2, a, E.inOutCubic(P(t, 2.45, 2.95))); }
+  if (t < Z.waerme) { const h = kam(kam(HOOK0, HOOK1, E.outQuart(P(t, -.5, .75))), HOOK2, E.inOutSine(P(t, .5, 2.6))); return kam(h, [842, 1130, .74, -20], E.inOutCubic(P(t, 2.4, Z.waerme + .02))); }
   if (t < Z.drei) return kam([842, 1130, .74, -20], [812, 1105, .86, 20], E.outCubic(P(t, Z.waerme, Z.drei)));
   if (t < Z.zwei) return kam([700, 2330, .86, -30], [740, 2310, .92, 10], P(t, Z.drei, Z.zwei));
   if (t < Z.eins) return kam([985, 1860, .440, 0], [985, 1866, .468, 0], P(t, Z.zwei, Z.eins));
   if (t < Z.los) return kam([800, 2080, .66, 0], [800, 2190, .98, 0], E.inOutSine(P(t, Z.eins, Z.los)));
-  let c = kam([800, 2190, .98, 0], [800, 1990, .70, 0], E.inOutCubic(P(t, Z.los, 8.75)));
-  c = kam(c, KENDE, E.inOutCubic(P(t, 8.55, 9.6)));
-  return kam(c, [985, 1850, .464, 0], P(t, 9.6, 10.8));
+  let c = kam([800, 2190, .98, 0], [800, 1990, .70, 0], E.inOutCubic(P(t, Z.los, 7.55)));
+  c = kam(c, KENDE, E.inOutCubic(P(t, 7.35, 8.4)));
+  return kam(c, [985, 1850, .464, 0], P(t, 8.4, 9.6));
 }
 function kamB(t) {
-  let c = kam([868, 2105, .70, -12], [868, 2105, .712, 12], P(t, 11.3, Z.weg));
-  if (t < 11.4) c = kam(passend(kamA(t)), c, E.inOutCubic(P(t, Z.dreh - .08, 11.32)));
-  c = kam(c, [1008, 2022, .655, 0], E.inOutCubic(P(t, Z.held, 16.6)));
-  return kam(c, [1008, 2030, .672, 14], P(t, 16.6, DUR));
+  let c = kam([868, 2105, .70, -12], [868, 2105, .712, 12], P(t, 10.1, Z.weg));
+  if (t < 10.2) c = kam(passend(kamA(t)), c, E.inOutCubic(P(t, Z.dreh - .08, 10.12)));
+  c = kam(c, [1008, 2022, .655, 0], E.inOutCubic(P(t, Z.held, 15.4)));
+  return kam(c, [1008, 2030, .672, 14], P(t, 15.4, DUR));
 }
 /* ---------- Text auf der Tasse und in der Karte ---------- */
 function tippen(t) {
@@ -59,11 +59,11 @@ function tippen(t) {
 const GRAD = Math.PI / 180;
 function drehung(t) {
   if (t < Z.dreh - .12) return 0;
-  const u = P(t, Z.dreh - .12, 11.72), an = clamp(u / .16);   // kurz anrollen, dann schnell, dann weich stehen bleiben
+  const u = P(t, Z.dreh - .12, 10.52), an = clamp(u / .16);   // kurz anrollen, dann schnell, dann weich stehen bleiben
   let r = 426 * E.outQuart(u) * (an * an * (3 - 2 * an));
-  r += 3.2 * Math.sin((t - 12) * 1.7) * P(t, 12, 12.4) * (1 - P(t, 15.2, 15.6));
-  r = lerp(r, 360 + 35, E.inOutCubic(P(t, Z.held, 16.75)));
-  r += 2.2 * Math.sin((t - 16.75) * 1.5) * P(t, 16.75, 17.3);
+  r += 3.2 * Math.sin((t - 10.8) * 1.7) * P(t, 10.8, 11.2) * (1 - P(t, 14, 14.4));
+  r = lerp(r, 360 + 35, E.inOutCubic(P(t, Z.held, 15.55)));
+  r += 2.2 * Math.sin((t - 15.55) * 1.5) * P(t, 15.55, 16.1);
   return r * GRAD;
 }
 /* ---------- alle Regler der Szene zur Zeit t ---------- */
@@ -72,26 +72,26 @@ function regler(t) {
   const o = { t: tl, camA: kamA(tl), camB: kamB(t), rot: drehung(t) };
   o.ziel = [540, fr.y + fr.h / 2];
   o.welt = nah ? 0 : E.inOutSine(P(t, ...Z.blende));
-  // Frieren: Reif wächst, die Tasse zittert
-  o.frost = tl < 5 ? .62 + .30 * P(tl, -.2, 1.4) + 1.15 * E.inOutSine(P(tl, Z.friert - .1, 2.6)) : lerp(2.07, -.15, E.inOutSine(P(t, Z.drei - .15, 7.0)));
-  if (im(tl, Z.waerme, Z.drei)) o.frost = lerp(2.07, 1.5, P(tl, Z.waerme, Z.drei));
-  const zi = (tl < 3 ? pulse(tl + .02, 0, .7) * .9 + .9 * P(tl, 1.35, 1.6) * (1 - P(tl, 2.55, 2.75)) + .25 : im(tl, Z.schnee, Z.waerme) ? .55 * Math.max(0, Math.sin((tl - 3) * 5.2)) : 0);
+  // Das Geheimnis: Eis wächst zu einem Fragezeichen, die Tasse zittert ertappt
+  o.frost = tl < Z.drei ? .62 + .35 * P(tl, -.2, 1.0) + .75 * E.inOutSine(P(tl, 1.3, 2.5)) - .25 * P(tl, 3.0, Z.drei) : lerp(1.47, -.15, E.inOutSine(P(t, Z.drei - .15, 5.8)));
+  o.zei = nah ? 0 : 1 - P(t, 3.0, 3.6);
+  const zi = tl < 3 ? pulse(tl + .02, 0, .6) * .8 + 1.15 * P(tl, 1.4, 1.5) * (1 - P(tl, 1.85, 2.1)) + .15 : 0;
   o.zit = [Math.sin(tl * 83) * 5.5 * zi, Math.sin(tl * 97 + 1) * 1.8 * zi, Math.sin(tl * 71) * .0045 * zi];
   o.wind = tl < 2.7 && tl > -.7 ? .10 + .9 * Math.exp(-Math.max(0, tl) * 3.2) : .08;
   // Einschenken und Schmelzen
-  o.guss = im(t, 4.2, 5.4) ? P(t, 4.2, 4.26) * (1 - E.inCubic(P(t, 5.22, 5.4))) : 0;
-  o.kaffee = tl > 3.5 ? .04 + .96 * E.inOutSine(P(t, 4.4, 5.36)) : 0; if (tl < 4.36) o.kaffee = 0;
-  o.melt = nah ? 0 : .16 * E.outCubic(P(t, 4.9, 5.3)) + .22 * E.outBack(P(t, Z.drei, Z.drei + .4), 1.2) + .28 * E.outBack(P(t, Z.zwei, Z.zwei + .4), 1.2) + .30 * E.outBack(P(t, Z.eins, Z.eins + .4), 1.2) + .1 * P(t, 7.2, 8.6);
-  o.dampf = nah ? 0 : P(t, 4.9, 5.8) * (t < Z.dreh ? .85 : lerp(.85, .34, P(t, Z.dreh, 11.3)) + .5 * P(t, Z.held + .4, 16.8)) * (1 - P(t, Z.kalt, 18.6));
+  o.guss = im(t, 3, 4.2) ? P(t, 3, 3.06) * (1 - E.inCubic(P(t, 4.02, 4.2))) : 0;
+  o.kaffee = tl > 3.16 ? .04 + .96 * E.inOutSine(P(t, 3.2, 4.16)) : 0;
+  o.melt = nah ? 0 : .16 * E.outCubic(P(t, 3.7, 4.1)) + .22 * E.outBack(P(t, Z.drei, Z.drei + .4), 1.2) + .28 * E.outBack(P(t, Z.zwei, Z.zwei + .4), 1.2) + .30 * E.outBack(P(t, Z.eins, Z.eins + .4), 1.2) + .1 * P(t, 6, 7.4);
+  o.dampf = nah ? 0 : P(t, 3.7, 4.6) * (t < Z.dreh ? .85 : lerp(.85, .34, P(t, Z.dreh, 10.1)) + .5 * P(t, Z.held + .4, 15.6)) * (1 - P(t, Z.kalt, 17.4));
   // Verwandlung
-  o.heat = nah ? 0 : .10 * P(t, 7.25, Z.los) + .90 * lerp(E.inOutSine(P(t, Z.los, Z.zu - .1)), P(t, Z.los, Z.zu - .1), .45);
-  o.akt = P(t, 7.2, 7.7) * (1 - P(t, 9.5, 10.0));
-  o.glut = nah ? 0 : .22 * P(t, 4.3, 5.4) + .25 * (pulse(t, Z.drei, .5) + pulse(t, Z.zwei, .5) + pulse(t, Z.eins, .5)) + .16 * P(t, 5.4, 7) - .1 * P(t, 7.2, 7.4) + .5 * P(t, Z.los, 9.4) + .35 * pulse(t, Z.zu, .7);
-  o.gold = nah ? 0 : P(t, Z.los, 9.6);
-  o.glanz = im(t, 9.5, 10.6) ? lerp(-1.7, 1.7, P(t, 9.55, 10.5)) : im(t, 14.3, 15.4) ? lerp(-1.7, 1.7, P(t, 14.4, 15.3)) : im(t, 16.9, 18.2) ? lerp(-1.7, 1.7, P(t, 17, 18.1)) : -9;
+  o.heat = nah ? 0 : .10 * P(t, 6.05, Z.los) + .90 * lerp(E.inOutSine(P(t, Z.los, Z.zu - .1)), P(t, Z.los, Z.zu - .1), .45);
+  o.akt = P(t, 6, 6.5) * (1 - P(t, 8.3, 8.8));
+  o.glut = nah ? 0 : .22 * P(t, 3.1, 4.2) + .25 * (pulse(t, Z.drei, .5) + pulse(t, Z.zwei, .5) + pulse(t, Z.eins, .5)) + .16 * P(t, 4.2, 5.8) - .1 * P(t, 6, 6.2) + .5 * P(t, Z.los, 8.2) + .35 * pulse(t, Z.zu, .7);
+  o.gold = nah ? 0 : P(t, Z.los, 8.4);
+  o.glanz = im(t, 8.3, 9.4) ? lerp(-1.7, 1.7, P(t, 8.35, 9.3)) : im(t, 13.1, 14.2) ? lerp(-1.7, 1.7, P(t, 13.2, 14.1)) : im(t, 15.7, 17) ? lerp(-1.7, 1.7, P(t, 15.8, 16.9)) : -9;
   o.ringe = pulse(t, Z.dreh + .1, 1.4) * 1.6 + .8 * pulse(t, Z.siegel, .9) + .5 * pulse(t, Z.held, 1.2);
   // Abkühlen für die Schleife: das Schwarz kommt von oben zurück
-  if (t > Z.kalt && !nah) { o.heat = lerp(1, -.02, E.inOutSine(P(t, Z.kalt, 18.62))); o.akt = .0; o.glut = 0; }
+  if (t > Z.kalt && !nah) { o.heat = lerp(1, -.02, E.inOutSine(P(t, Z.kalt, 17.42))); o.akt = .0; o.glut = 0; }
   // Schneewehe: verdeckt den Wechsel von Welt B zurück zu Bild 1
   const g = t > 10 ? t - DUR : t; if (g > -1 && g < .5) { o.gust = -620 + (g + .36) * 3900; o.gustA = 1 - P(g, .1, .45); }
   return o;
@@ -99,7 +99,8 @@ function regler(t) {
 /* ---------- Bühne: Szene im Vollbild oder im Rahmen ---------- */
 let MISCH, MC;
 function buehne(c, t) {
-  const R = frameRect(t), k = R.k, n = im(t, Z.dreh - .12, 11.4) ? Math.round(clamp(Math.abs(drehung(t + .011) - drehung(t - .011)) / GRAD / 1.1, 1, 28)) : 1;
+  const R = frameRect(t), k = R.k, n = im(t, Z.dreh - .12, 10.2) ? Math.round(clamp(Math.abs(drehung(t + .011) - drehung(t - .011)) / GRAD / 1.1, 1, 28)) : 1;
+  zeichen(E.inOutSine(P(t > Z.wechsel ? 0 : t, ...Z.eis)) * .985 + .015);
   druck(t < Z.dreh + .02 || t > Z.wechsel ? null : tippen(t));
   if (k > .001) { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, S.bg0); g.addColorStop(1, S.bg1); c.fillStyle = g; c.fillRect(0, 0, W, H); }
   if (n > 1) for (let i = 0; i < n; i++) { const o = regler(t); o.rot = drehung(t + ((i + .5) / n - .5) * .022); szene(o, R); MC.globalAlpha = 1 / (i + 1); MC.drawImage(GLC, 0, 0); }
@@ -108,12 +109,12 @@ function buehne(c, t) {
   c.save(); rr(c, R.x, R.y, R.w, R.h, R.r); c.clip(); c.drawImage(n > 1 ? MISCH : GLC, 0, 0); flocken(c, t, R); schnitt(c, t, R); c.restore();
   return R;
 }
-function schnitt(c, t, R) { for (const t0 of [Z.waerme, Z.drei, Z.zwei, Z.eins]) { const a = .42 * (1 - E.outCubic(P(t, t0, t0 + .2))); if (t >= t0 && a > 0) { c.fillStyle = `rgba(240,246,255,${a})`; c.fillRect(R.x, R.y, R.w, R.h); } } }
+function schnitt(c, t, R) { for (const t0 of [Z.drei, Z.zwei, Z.eins]) { const a = .42 * (1 - E.outCubic(P(t, t0, t0 + .2))); if (t >= t0 && a > 0) { c.fillStyle = `rgba(240,246,255,${a})`; c.fillRect(R.x, R.y, R.w, R.h); } } }
 /* ---------- Flocken vor der Tasse; mit der Wärme werden sie zu Funken ---------- */
 const FL = (() => { const R = rng(27), a = []; for (let i = 0; i < 90; i++) { const z = Math.pow(R(), 2); a.push({ x: R(), y: R(), z, v: .10 + .20 * z, r: 2.2 + 7 * z + (z > .8 ? 34 * (z - .8) / .2 : 0), ph: R() * TAU, f: .5 + R(), a: z > .8 ? .34 : .75 }); } return a; })();
 function flocken(c, t0, R) {
-  const t = t0 > Z.wechsel ? t0 - DUR : t0, tl = t0 > 10 ? t0 - DUR : t0, wi = tl < 2.7 && tl > -.7 ? Math.exp(-Math.max(0, tl) * 2.6) : 0, go = P(t0, Z.los, 9.4) * (1 - P(t0, 18.3, 18.8)), k = lerp(1, .62, R.k);
-  const weg = lerp(1, .5, P(t0, 11, 11.5) * (1 - P(t0, 18, 18.4))); c.save();
+  const t = t0 > Z.wechsel ? t0 - DUR : t0, tl = t0 > 10 ? t0 - DUR : t0, wi = tl < 2.7 && tl > -.7 ? Math.exp(-Math.max(0, tl) * 2.6) : 0, go = P(t0, Z.los, 8.2) * (1 - P(t0, 17.1, 17.6)), k = lerp(1, .62, R.k);
+  const weg = lerp(1, .5, P(t0, 9.8, 10.3) * (1 - P(t0, 16.8, 17.2))); c.save();
   for (const f of FL) {
     const lauf = tl < 3 ? (1 - Math.exp(-Math.max(-.7, tl) * 2.6)) / 2.6 : .3846, x = ((f.x + t * .03 * (1 + f.z) + lauf * 2.6 * (1 + f.z) + Math.sin(t * f.f + f.ph) * .012) % 1.16 + 1.16) % 1.16 - .08;
     const s = go > 0 ? -.55 * go : 1, y = ((f.y + t * f.v * (go > .5 ? -.5 : 1)) % 1.12 + 1.12) % 1.12 - .06;
@@ -153,12 +154,13 @@ function piktogramme(c, t) {
   if (t < Z.rahmen || t > Z.dreh + .1) return;
   c.save(); const aus = E.inCubic(P(t, Z.dreh - .25, Z.dreh)); c.globalAlpha = 1 - aus; c.translate(0, aus * 60);
   ground(c, t, Z.rahmen + .15, Z.dreh - .3);
-  // Draußen Schnee, drinnen Wärme
-  const e1 = Z.drei - .24;
-  picAt(c, t, Z.schnee + .02, e1, 300, 1330, c => { picSnowflake(c, 0, 0, 96, t * .5); }); picAt(c, t, Z.schnee + .3, e1, 188, 1228, c => picSnowflake(c, 0, 0, 40, -t * .8)); picAt(c, t, Z.schnee + .45, e1, 418, 1232, c => picSnowflake(c, 0, 0, 30, t));
-  label(c, t, Z.schnee + .1, e1, 'DRAUSSEN', 300);
-  picAt(c, t, Z.waerme + .02, e1, 690, kP, c => picTasse(c, 178, { dampf: t }));
-  label(c, t, Z.waerme + .1, e1, 'DRINNEN', 700);
+  // Kälte schmilzt, Wärme kommt
+  const e1 = Z.drei - .24, weg = E.inOutSine(P(t, 3.45, 3.95));
+  if (weg > 0) { const q = weg * (1 - P(t, e1, e1 + .2)); c.save(); c.translate(300, kP - 5); c.fillStyle = S.ink; c.beginPath(); c.ellipse(0, 0, 104 * q, 11 * q, 0, 0, TAU); c.fill(); c.restore(); }
+  if (weg < 1) picAt(c, t, Z.rahmen + .1, e1, 300, 1330 + 118 * weg, c => { c.scale(1 - .75 * weg, 1 - weg); picSnowflake(c, 0, 0, 96, t * .5); });
+  label(c, t, Z.rahmen + .2, e1, 'KALT', 300);
+  picAt(c, t, Z.waerme + .1, e1, 690, kP, c => picTasse(c, 178, { dampf: t }));
+  label(c, t, Z.waerme + .2, e1, 'WARM', 700);
   // Countdown
   const zahlen = [[Z.drei, Z.zwei, '3'], [Z.zwei, Z.eins, '2'], [Z.eins, Z.still + .12, '1']];
   for (const [a, b, z] of zahlen) if (im(t, a, b)) { const p = E.outBack(P(t, a, a + .2), 2.6); c.save(); c.translate(282, 1440); c.scale(p * (1 + .3 * (1 - E.outCubic(P(t, a, a + .3)))), p); c.font = 'italic 700 330px Fraunces'; c.textAlign = 'center'; c.fillStyle = S.red; c.fillText(z, 0, 0); c.restore(); }
@@ -168,11 +170,30 @@ function piktogramme(c, t) {
     const x = lerp(690, 505, E.inOutCubic(P(t, Z.still + .05, Z.los - .1)));
     // Rosen wachsen aus der Tasse
     const o = Z.zu - .1, L = [[-128, -92, 38, '#E8899B', .06], [128, -92, 38, '#E8899B', .12]];
-    c.save(); c.translate(x + zit, kP); inkLine(c, [[0, -178], [3, -200], [0, -222]], 9, S.ink, P(t, 8.4, 8.8)); for (const [dx, dy, r, col, d] of L) { blatt(c, dx * .28, -176, dx * .92, -176 + dy + 26, P(t, 8.4 + d, 9.1 + d)); } for (const [dx, dy, r, col, d] of L) rosePic(c, dx, -176 + dy, r, P(t, 9.0 + d * 2, 9.35 + d * 2), col); c.restore();
-    picAt(c, t, Z.drei + .02, 1e9, x + zit, kP, c => picTasse(c, 178, { voll: st + .1 * P(t, 7.5, 8), t }));
+    c.save(); c.translate(x + zit, kP); inkLine(c, [[0, -178], [3, -200], [0, -222]], 9, S.ink, P(t, 7.2, 7.6)); for (const [dx, dy, r, col, d] of L) { blatt(c, dx * .28, -176, dx * .92, -176 + dy + 26, P(t, 7.2 + d, 7.9 + d)); } for (const [dx, dy, r, col, d] of L) rosePic(c, dx, -176 + dy, r, P(t, 7.8 + d * 2, 8.15 + d * 2), col); c.restore();
+    picAt(c, t, Z.drei + .02, 1e9, x + zit, kP, c => picTasse(c, 178, { voll: st + .1 * P(t, 6.3, 6.8), t }));
     schneehaufen(c, x, 1 - .34 * E.outCubic(P(t, Z.drei + .1, Z.drei + .5)) - .33 * E.outCubic(P(t, Z.zwei, Z.zwei + .4)) - .34 * E.outCubic(P(t, Z.eins, Z.eins + .4)), t);
-    label(c, t, 9.0, 1e9, 'ROSENSTRAUSS', x);
+    label(c, t, 7.8, 1e9, 'ROSENSTRAUSS', x);
     if (t > Z.zu) for (const [dx, dy, r, d] of [[-190, -250, 26, 0], [185, -300, 32, .1], [205, -120, 20, .2], [-205, -90, 18, .25]]) { const q = P(t, Z.zu + d, Z.zu + d + .8); if (q > 0 && q < 1) { star4(c, x + dx, kP + dy, r * Math.sin(q * Math.PI), q * 1.4); c.fillStyle = '#D9A44E'; c.fill(); } }
+  }
+  c.restore();
+}
+/* ---------- Hook: ganzer Satz ab dem ersten Bild, jedes Wort hebt sich, wenn Ela es spricht ---------- */
+// Am Schluss gibt die Schneewehe den Satz von links nach rechts frei, damit er im ersten Bild schon steht
+let HC = null;
+function hook(c, t0) {
+  const t = t0 > Z.wechsel ? t0 - DUR : t0; if (t > 2.75) return; const frei = P(t, -.26, -.01);
+  if (frei <= 0) return; if (frei >= 1) return hookSatz(c, t);
+  HC = HC || Object.assign(document.createElement('canvas'), { width: W, height: 700 }); const g = HC.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, 700); hookSatz(g, t);
+  const x = lerp(-160, 1010, frei), m = g.createLinearGradient(x, 0, x + 190, 0); m.addColorStop(0, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, W, 700);
+  c.drawImage(HC, 0, 0);
+}
+function hookSatz(c, t) {
+  const aus = E.inCubic(P(t, 2.4, 2.66)), Lz = [['Diese Tasse', 104, 306, Z.tasse - .5, '#FFFFFF'], ['verheimlicht', 138, 438, Z.heimlich, S.keyFull], ['dir etwas.', 104, 552, Z.etwas, '#FFFFFF']];
+  c.save(); c.globalAlpha = 1 - aus; c.translate(0, -aus * 70); c.textAlign = 'center'; c.letterSpacing = '-2px'; c.lineJoin = 'round';
+  for (const [s, g, y, t0, f] of Lz) {
+    const p = pulse(t, t0, .42), q = 1 + .075 * p; c.save(); c.translate(540, y - g * .34); c.scale(q, q); c.rotate(s === 'verheimlicht' ? Math.sin(t * 46) * .010 * pulse(t, t0, .7) : 0); c.font = `800 ${g}px Manrope`;
+    c.shadowColor = 'rgba(10,14,44,.75)'; c.shadowBlur = 26; c.shadowOffsetY = 6; c.lineWidth = 9; c.strokeStyle = 'rgba(18,16,46,.62)'; c.strokeText(s, 0, g * .34); c.shadowColor = 'transparent'; c.fillStyle = f; c.fillText(s, 0, g * .34); c.restore();
   }
   c.restore();
 }
@@ -221,11 +242,11 @@ function siegel(c, t) {
 function personalisieren(c, t) {
   if (t < Z.dreh || t > Z.weg + .5) return;
   // ruhiger Grund für Überschrift und Karte
-  const a = P(t, Z.dreh + .1, 11.5) * (1 - P(t, Z.weg, Z.weg + .35)); let g = c.createLinearGradient(0, 0, 0, 520); g.addColorStop(0, `rgba(12,20,52,${.62 * a})`); g.addColorStop(.62, `rgba(12,20,52,${.34 * a})`); g.addColorStop(1, 'rgba(12,20,52,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 520);
+  const a = P(t, Z.dreh + .1, 10.3) * (1 - P(t, Z.weg, Z.weg + .35)); let g = c.createLinearGradient(0, 0, 0, 520); g.addColorStop(0, `rgba(12,20,52,${.62 * a})`); g.addColorStop(.62, `rgba(12,20,52,${.34 * a})`); g.addColorStop(1, 'rgba(12,20,52,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 520);
   g = c.createLinearGradient(0, 1050, 0, H); g.addColorStop(0, 'rgba(12,16,44,0)'); g.addColorStop(.5, `rgba(12,16,44,${.42 * a})`); g.addColorStop(1, `rgba(12,16,44,${.62 * a})`); c.fillStyle = g; c.fillRect(0, 1050, W, H - 1050);
   const sh = ['rgba(8,10,34,.6)', 28, 6], aus = { t0: Z.weg - .05, st: .010, dur: .24, dy: -110 };
-  kin(c, 'PERSONALISIERBAR', 540, 236, { font: '800 30px Manrope', ls: 12, color: C.blush, t, t0: 11.0, st: .016, dur: .4, dy: 40, mask: [40, 12], out: aus });
-  kin(c, 'Mit euren Namen.', 540, 346, { font: '600 104px Fraunces', color: C.cream, t, t0: 11.05, st: .022, dur: .45, dy: 130, mask: [118, 34], shadow: sh, out: { t0: Z.mark2 - .22, st: .006, dur: .2, dy: -120 } });
+  kin(c, 'PERSONALISIERBAR', 540, 236, { font: '800 30px Manrope', ls: 12, color: C.blush, t, t0: 9.8, st: .016, dur: .4, dy: 40, mask: [40, 12], out: aus });
+  kin(c, 'Mit euren Namen.', 540, 346, { font: '600 104px Fraunces', color: C.cream, t, t0: 9.85, st: .022, dur: .45, dy: 130, mask: [118, 34], shadow: sh, out: { t0: Z.mark2 - .22, st: .006, dur: .2, dy: -120 } });
   kin(c, 'Und eurem Datum.', 540, 346, { font: '600 104px Fraunces', color: C.cream, t, t0: Z.mark2 - .06, st: .016, dur: .38, dy: 130, mask: [118, 34], shadow: sh, out: aus });
   for (const [t0, yy] of [[Z.tipp1[1], 700], [Z.tipp2[1], 806]]) { const p = P(t, t0, t0 + .6); if (p <= 0 || p >= 1) continue; const R = rng(Math.round(t0 * 100)); for (let k = 0; k < 12; k++) { const w = R() * TAU, d = 120 + (60 + R() * 110) * E.outCubic(p); sparkle(c, 540 + Math.cos(w) * d * 1.35, yy + Math.sin(w) * d * .62, (9 + R() * 16) * (1 - p), R() * 3, 1 - p); } }
   if (t > Z.siegel) blueten(c, t, Z.siegel, 838, 500, .42, 16);
@@ -233,16 +254,16 @@ function personalisieren(c, t) {
 }
 /* ---------- Schluss ---------- */
 function schluss(c, t) {
-  if (t < Z.held) return; const weg = E.inCubic(P(t, 18.4, 18.64));
-  if (t < Z.wechsel) { let g = c.createLinearGradient(0, 1100, 0, 1720); g.addColorStop(0, 'rgba(18,16,46,0)'); g.addColorStop(.45, `rgba(18,16,46,${.55 * P(t, 15.7, 16.1) * (1 - weg)})`); g.addColorStop(1, `rgba(18,16,46,${.30 * P(t, 15.8, 16.3) * (1 - weg)})`); c.fillStyle = g; c.fillRect(0, 1100, W, H - 1100); }
+  if (t < Z.held) return; const weg = E.inCubic(P(t, 17.2, 17.44));
+  if (t < Z.wechsel) { let g = c.createLinearGradient(0, 1100, 0, 1720); g.addColorStop(0, 'rgba(18,16,46,0)'); g.addColorStop(.45, `rgba(18,16,46,${.55 * P(t, 14.5, 14.9) * (1 - weg)})`); g.addColorStop(1, `rgba(18,16,46,${.30 * P(t, 14.6, 15.1) * (1 - weg)})`); c.fillStyle = g; c.fillRect(0, 1100, W, H - 1100); }
   c.save(); c.translate(0, -weg * 480); followCard(c, t, Z.folge, Z.tap); c.restore();
-  c.save(); c.globalAlpha = 1 - weg; endLine(c, t, 16.6, 'SHOP-ERÖFFNUNG · 01.01.2027', 1462, { font: '800 32px Manrope' }); endLine(c, t, 16.85, 'Ab 2 Tassen 10 % sparen', 1532, { pill: S.red, font: '800 30px Manrope', ls: 0 }); c.restore();
+  c.save(); c.globalAlpha = 1 - weg; endLine(c, t, 15.4, 'SHOP-ERÖFFNUNG · 01.01.2027', 1462, { font: '800 32px Manrope' }); endLine(c, t, 15.65, 'Ab 2 Tassen 10 % sparen', 1532, { pill: S.red, font: '800 30px Manrope', ls: 0 }); c.restore();
 }
 function compose(c, t) {
-  const R = buehne(c, t); S.fullCapY = t < 5 ? 492 : t < Z.von ? 1300 : 1374; S.fullCapSize = t < 5 ? 112 : 100;
+  const R = buehne(c, t); S.fullCapY = t < Z.von ? 1300 : 1374; S.fullCapSize = 100;
   piktogramme(c, t); blueten(c, t, Z.zu, 540, 560); personalisieren(c, t); schluss(c, t);
-  captions(c, t);
-  const aus = t > Z.zu ? E.inCubic(P(t, Z.dreh - .25, Z.dreh)) : 0; if (aus < 1 && t < 12) { c.save(); c.globalAlpha = 1 - aus; c.translate(0, aus * 60); loopHeart(c, t); c.restore(); }
+  captions(c, t); hook(c, t);
+  const aus = t > Z.zu ? E.inCubic(P(t, Z.dreh - .25, Z.dreh)) : 0; if (aus < 1 && t < 11) { c.save(); c.globalAlpha = 1 - aus; c.translate(0, aus * 60); loopHeart(c, t); c.restore(); }
 }
 startVideo({
   images: Object.fromEntries([...Object.values(TEXTUREN).map(n => [n, `assets/${n}.${/maske|frost|dampf/.test(n) ? 'png' : 'jpg'}`]), ['strauss', 'assets/strauss.png'], ['avatar', 'assets/avatar.png']]),

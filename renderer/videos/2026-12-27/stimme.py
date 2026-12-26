@@ -9,17 +9,16 @@ from scipy import signal
 ORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'stimme')
 # (Aufnahme, Beginn, Ende, Tempo, Platz im Video, Lautstärke in dB, Raumanteil, Text)
 SAETZE = [
-    ('ela_hook', 0.05, 3.30, 1.18, 0.02, 0.5, .10, 'Diese Tasse ist nur schwarz, solange sie friert.'),
-    ('ela_ganz', 4.38, 5.46, 1.05, 3.02, 0.0, .08, 'Draußen Schnee.'),
-    ('ela_ganz', 6.22, 7.54, 1.12, 4.20, 0.0, .08, 'Drinnen Wärme.'),
-    ('ela_ganz', 8.55, 9.22, 1.12, 5.40, 1.0, .10, 'Drei.'),
-    ('ela_ganz', 9.49, 10.24, 1.22, 6.00, 1.0, .10, 'Zwei.'),
-    ('ela_ganz', 10.55, 11.26, 1.10, 6.60, 1.0, .16, 'Eins!'),
-    ('ela_verwandlung', 3.90, 6.46, 1.10, 7.70, 0.5, .14, 'Und dann zeigt sich, was in ihr steckt!'),
-    ('ela_ganz', 15.45, 16.64, 1.00, 11.22, 0.0, .08, 'Mit euren Namen.'),
-    ('ela_ganz', 16.98, 18.38, 1.08, 13.14, 0.0, .08, 'Und eurem Datum.'),
-    ('ela_ganz', 18.82, 20.08, 1.10, 14.52, 0.0, .08, 'Dein Unikat.'),
-    ('ela_ganz', 20.44, 22.66, 1.07, 15.80, 0.0, .10, 'Die Zaubertasse von Herzbloom.'),
+    ('ela_hook', 0.06, 2.60, 1.10, 0.03, 0.8, .10, 'Diese Tasse verheimlicht dir etwas.'),
+    ('ela_hook', 3.90, 4.96, 1.04, 3.04, 0.3, .08, 'Gib ihr Wärme.'),
+    ('ela_ganz', 8.55, 9.22, 1.12, 4.20, 1.0, .10, 'Drei.'),
+    ('ela_ganz', 9.49, 10.24, 1.22, 4.80, 1.0, .10, 'Zwei.'),
+    ('ela_ganz', 10.55, 11.26, 1.10, 5.40, 1.0, .16, 'Eins!'),
+    ('ela_verwandlung', 3.90, 6.46, 1.10, 6.50, 0.5, .14, 'Und dann zeigt sich, was in ihr steckt!'),
+    ('ela_ganz', 15.45, 16.64, 1.00, 10.02, 0.0, .08, 'Mit euren Namen.'),
+    ('ela_ganz', 16.98, 18.38, 1.08, 11.94, 0.0, .08, 'Und eurem Datum.'),
+    ('ela_ganz', 18.82, 20.08, 1.10, 13.32, 0.0, .08, 'Dein Unikat.'),
+    ('ela_ganz', 20.44, 22.66, 1.07, 14.60, 0.0, .10, 'Die Zaubertasse von Herzbloom.'),
 ]
 
 

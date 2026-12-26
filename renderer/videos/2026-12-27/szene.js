@@ -3,12 +3,12 @@
    Welt A = Tasse im Schnee (Bild 1 und 2, deckungsgleich), Welt B = Tasse im Schmelzwasser (Bild 4).
    Die Tasse ist in beiden Welten ein echter Zylinder: Glasur (leer) und Druck (Rosenstrauß, Namen, Datum) sind getrennt,
    deshalb kann sie sich drehen, schwarz werden und beschriftet werden. Koordinaten: Bildpunkte der 2-fach geschärften Bilder (1882 × 3344). */
-const GLC = mk(W, H); let GL, PR, U = {}, TX = {}, PC, PG, druckKey = '';
+const GLC = mk(W, H); let GL, PR, U = {}, TX = {}, PC, PG, druckKey = '', ZC, ZG, zeiKey = -1;
 const FS_ = `#version 300 es
 precision highp float; out vec4 o;
 const vec2 RES=vec2(1080.,1920.), PS=vec2(1882.,3344.); const float PI=3.14159265;
-uniform sampler2D tBg1,tBg2,tT1,tT2,tMA,tBgB,tTB,tMB,tLeer,tKalt,tDruck,tFrost,tDampf;
-uniform vec4 camA,camB; uniform vec2 zielP; uniform float t,welt,rot,heat,akt,melt,kaffee,guss,frost,glut,glanz,dampf,reflB,wind,gust,gustA; uniform vec3 zit; uniform float ringe,gold;
+uniform sampler2D tBg1,tBg2,tT1,tT2,tMA,tBgB,tTB,tMB,tLeer,tKalt,tDruck,tFrost,tDampf,tZei;
+uniform vec4 camA,camB; uniform vec2 zielP; uniform float t,welt,rot,heat,akt,melt,kaffee,guss,frost,glut,glanz,dampf,reflB,wind,gust,gustA; uniform vec3 zit; uniform float ringe,gold,zei;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.1;a*=.5;}return s;}
@@ -34,6 +34,8 @@ vec3 huelle(vec2 sv,vec3 kalt,float z,float rx,float hh,out vec3 em){
   kalt=mix(kalt,eis*.62,clamp(fr.r*.92*vis,0.,1.)); kalt+=eis*fr.b*vis*.26;
   float hd=min(v,1.-v)*1.7+fbm(vec2(ph*2.2+4.,v*3.1))*.75+.10*(1.-s*s),hv=smoothstep(.0,.42,frost*.46-hd);                     // Eishauch zwischen den Eisblumen
   float kr=pow(vn(vec2(ph*64.+v*22.,v*96.)),2.2)*.55+pow(vn(vec2(ph*150.-v*60.,v*210.)),3.)*.75;kalt+=eis*hv*(.075+.42*kr*(.35+.65*fbm(vec2(ph*7.,v*9.))));
+  if(zei>0.){float zm=texture(tZei,vec2(ph/PI+.5,v)).r,fz=fbm(vec2(ph*34.,v*48.)),ez=smoothstep(.30,.62,zm+(fz-.5)*.55)*zei,sz=smoothstep(.02,.5,zm)*zei;            // Fragezeichen aus Eis
+    kalt=mix(kalt,vec3(.66,.80,1.)*(.55+.75*kr+.35*fz)*(.65+.35*cz),ez);kalt+=vec3(.30,.48,.95)*sz*(1.-ez)*.26;kalt+=vec3(1.)*ez*pow(h1(floor(vec2(ph*190.,v*210.))+floor(t*8.)*.013),34.)*2.6;}
   kalt+=vec3(1.,.95,1.)*vis*fr.r*pow(h1(floor(vec2(ph*170.,v*190.))+floor(t*7.)*.01),40.)*2.2;
   // Rand der Verwandlung: warmer Lichtsaum, darunter noch leicht rauchig
   vec3 c=mix(kalt,mix(kalt,warm,.80+.20*smoothstep(.10,.34,f)),m*m*(3.-2.*m));
@@ -88,7 +90,7 @@ vec3 weltA(vec2 p){
   // Strahl Kaffee
   if(guss>0.){float ys=1244.+(1.-kaffee)*120.;vec2 qi=(q-vec2(801.,1225.))/vec2(503.,71.);float frei=q.y<1225.?1.:smoothstep(1.,.97,length(qi));
     float xw=806.+3.5*sin(q.y/170.-t*9.)+1.6*sin(q.y/61.-t*17.),br=mix(46.,25.,smoothstep(500.,1230.,q.y))*(1.+.07*sin(q.y/74.-t*19.)+.04*sin(q.y/29.-t*31.))*guss;
-    float kopf=(t-4.18)*7200.-200.;float x=(q.x-xw)/br;float al=smoothstep(1.,.86,abs(x))*frei*step(q.y,ys)*smoothstep(kopf,kopf-60.,q.y);
+    float kopf=(t-2.98)*7200.-200.;float x=(q.x-xw)/br;float al=smoothstep(1.,.86,abs(x))*frei*step(q.y,ys)*smoothstep(kopf,kopf-60.,q.y);
     float n=sqrt(max(0.,1.-x*x));vec3 kc=mix(vec3(.20,.075,.022),vec3(.030,.010,.004),n);kc+=vec3(.95,.62,.36)*pow(max(0.,1.-abs(x+.45)*4.5),2.)*(.35+.5*vn(vec2(x*2.,q.y/70.-t*14.)));kc+=vec3(.8,.45,.42)*pow(max(0.,1.-abs(x-.72)*6.),2.)*.4;
     c=mix(c,kc,al);}
   // Dampf
@@ -146,6 +148,9 @@ function glInit() {
   }
   TX.druck = g.createTexture(); TX.i = i; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, TX.druck); g.uniform1i(U.tDruck, i);
   g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.REPEAT); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+  TX.zei = g.createTexture(); TX.j = i + 1; g.activeTexture(g.TEXTURE0 + i + 1); g.bindTexture(g.TEXTURE_2D, TX.zei); g.uniform1i(U.tZei, i + 1);
+  for (const [k, w] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, w);
+  ZC = mk(512, 420); ZG = ZC.getContext('2d');
   PC = mk(4096, 1469); PG = PC.getContext('2d');
 }
 /* Druck rund um die Tasse (360° = 4096 Punkte): Strauß vorn, Namen und Datum 66° links davon, daneben der zweite Strauß.
@@ -170,8 +175,16 @@ function druck(tx) {
   }
   GL.activeTexture(GL.TEXTURE0 + TX.i); GL.bindTexture(GL.TEXTURE_2D, TX.druck); GL.texImage2D(GL.TEXTURE_2D, 0, GL.RGB8, GL.RGB, GL.UNSIGNED_BYTE, PC); GL.generateMipmap(GL.TEXTURE_2D);
 }
+/* Fragezeichen aus Eis: wächst entlang des Strichs (p = 0..1). Fläche: Breite = halber Umfang, Höhe = Höhe der Tasse */
+function zeichen(p) {
+  p = Math.round(p * 200) / 200; if (p === zeiKey) return; zeiKey = p; const g = ZG, w = 512, h = 420; g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  const pts = [], cx = 256, r = 54, cy = 128; for (let i = 0; i <= 44; i++) { const a = Math.PI * (1.08 + 1.28 * i / 44); pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r * .98]); }
+  const [ex, ey] = pts[pts.length - 1]; for (let i = 1; i <= 14; i++) { const u = i / 14, m = 1 - u; pts.push([m * m * ex + 2 * m * u * cx + u * u * cx, m * m * ey + 2 * m * u * (cy + 72) + u * u * (cy + 118)]); }
+  const n = Math.max(2, Math.round(p * (pts.length - 1)) + 1); g.lineCap = g.lineJoin = 'round'; g.filter = 'blur(5px)'; g.strokeStyle = '#fff'; g.lineWidth = 27; if (p > .02) { g.beginPath(); pts.slice(0, n).forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.stroke(); } g.filter = 'none';
+  GL.activeTexture(GL.TEXTURE0 + TX.j); GL.bindTexture(GL.TEXTURE_2D, TX.zei); GL.texImage2D(GL.TEXTURE_2D, 0, GL.RGB8, GL.RGB, GL.UNSIGNED_BYTE, ZC);
+}
 // o = alle Regler der Szene; R = sichtbares Rechteck (nur das wird gerechnet)
-const RUHE = { camA: [1010, 1880, .5, 0], camB: [868, 2100, .7, 0], ziel: [540, 960], t: 0, welt: 0, rot: 0, heat: 0, akt: 0, melt: 0, kaffee: 0, guss: 0, frost: 0, glut: 0, glanz: -9, dampf: 0, reflB: 1, wind: 0, gust: -9999, gustA: 0, zit: [0, 0, 0], ringe: 0, gold: 0 };
+const RUHE = { camA: [1010, 1880, .5, 0], camB: [868, 2100, .7, 0], ziel: [540, 960], t: 0, welt: 0, rot: 0, heat: 0, akt: 0, melt: 0, kaffee: 0, guss: 0, frost: 0, glut: 0, glanz: -9, dampf: 0, reflB: 1, wind: 0, gust: -9999, gustA: 0, zit: [0, 0, 0], ringe: 0, gold: 0, zei: 0 };
 function szene(o, R) {
   const g = GL, v = { ...RUHE, ...o }; g.useProgram(PR);
   for (const k in v) { const u = U[k === 'ziel' ? 'zielP' : k]; if (!u) continue; const x = v[k]; if (!Array.isArray(x)) g.uniform1f(u, x); else if (x.length === 2) g.uniform2f(u, ...x); else if (x.length === 3) g.uniform3f(u, ...x); else g.uniform4f(u, ...x); }

@@ -1,17 +1,17 @@
-"""27.12.2026 – Zaubertasse im Schnee: Glas, Wind und Eis, dann Kaffee, drei Schläge, Stille – und der Klang geht auf, wenn die Rosen erscheinen.
+"""27.12.2026 – Zaubertasse im Schnee: Glas, Wind und ein Fragezeichen aus Eis, dann Kaffee, drei Schläge, Stille – und der Klang geht auf, wenn die Rosen erscheinen.
 Tippen, Häkchen und Siegel sitzen auf den Bildern. Der Nachklang wird vorn eingefaltet, damit das Video nahtlos läuft.
 Musik und Geräusche selbst erzeugt, keine fremde Musik. Darüber spricht Ela (stimme.py); ohne Stimme: OHNE_STIMME=1. 100 BPM (ein Schlag = 0,6 s), Zeiten wie im Zeitplan Z von main.js."""
 import os
 import sys
-LANG = float(os.environ.get('VIDEO_DUR', 19.2)); os.environ['VIDEO_DUR'] = str(LANG + 2.4)      # 2,4 s Nachklang mitrechnen
+LANG = float(os.environ.get('VIDEO_DUR', 18)); os.environ['VIDEO_DUR'] = str(LANG + 2.4)      # 2,4 s Nachklang mitrechnen
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
 from sound import *  # noqa: E402,F401,F403
 
 B = 0.6
-FRIERT, RAHMEN, SCHNEE, WAERME, DREI, ZWEI, EINS, STILL, LOS, STECKT, ZU = 1.5, 2.7, 3.0, 4.2, 5.4, 6.0, 6.6, 7.2, 7.8, 9.0, 9.6
-DREH, KARTE, MARK1, TIPP1, MARK2, TIPP2, SIEGEL, WEG = 10.68, 11.35, 11.7, (12.0, 12.75), 13.2, (13.5, 14.2), 14.4, 15.6
-ZAUBER, VON, FOLGE, TAP, KALT, WEHE = 15.75, 16.2, 16.3, 17.4, 18.0, 18.35
-CAPS = [(.6, 0), (FRIERT, 1), (SCHNEE, 1), (WAERME, 1), (LOS, 1), (STECKT, 1), (ZAUBER, 1), (VON, 1)]
+HEIMLICH, ETWAS, EIS, RAHMEN, WAERME, DREI, ZWEI, EINS, STILL, LOS, STECKT, ZU = .84, 1.54, (.18, 1.12), 2.7, 3.0, 4.2, 4.8, 5.4, 6.0, 6.6, 7.8, 8.4
+DREH, KARTE, MARK1, TIPP1, MARK2, TIPP2, SIEGEL, WEG = 9.48, 10.15, 10.5, (10.8, 11.55), 12.0, (12.3, 13.0), 13.2, 14.4
+ZAUBER, VON, FOLGE, TAP, KALT, WEHE = 14.55, 15.0, 15.1, 16.2, 16.8, 17.15
+CAPS = [(HEIMLICH, 1), (ETWAS, 0), (WAERME, 1), (LOS, 1), (STECKT, 1), (ZAUBER, 1), (VON, 1)]
 r2 = np.random.default_rng(27)
 T = np.arange(N) / SR
 
@@ -69,14 +69,14 @@ def boe(d, spitze, f0=260, f1=1500):
 
 # ---------- Atmosphäre: draußen Wind, nach dem Schmelzen nur noch leises Wasser ----------
 w0 = bp(noise(DUR), 240, 900) * (.55 + .45 * np.sin(2 * np.pi * .21 * T) * np.sin(2 * np.pi * .13 * T + 1)) + hp(noise(DUR), 5200) * .10
-add(w0 * kurve([(0, 1), (4.1, .9), (4.3, .35), (5.4, .3), (7.1, .12), (7.3, .03), (LOS, .1), (10.7, .25), (17.8, .3), (18.6, 1), (LANG, 1), (LANG + .01, 0), (DUR, 0)]) * .050, 0, 1.0)
+add(w0 * kurve([(0, 1), (2.8, .9), (3.1, .35), (4.2, .3), (5.9, .12), (6.1, .03), (LOS, .1), (9.5, .25), (16.6, .3), (17.4, 1), (LANG, 1), (LANG + .01, 0), (DUR, 0)]) * .050, 0, 1.0)
 add(boe(1.6, .02) * .55, 0, .9, .35, send=.3)                                         # die Wehe vom Schluss zieht weiter
 
 # ---------- Untertitel: jeder ein leiser Klick, beim Schlüsselwort ein weicher Ton dazu ----------
 for k, (t, key) in enumerate(CAPS):
     add(key_click(k), t, .30, -.12, send=.06)
     if key:
-        add(marimba([0, 77, 74, 78, 78, 81, 81, 86][k], .5), t + .04, .13, .15, send=.5)
+        add(marimba([77, 0, 78, 78, 81, 81, 86][k], .5), t + .04, .13, .15, send=.5)
 
 # ---------- HOOK: Glas in der Kälte, Herzschlag, das Eis wächst ----------
 add(boom(1.8, 66, 34), 0, .70, send=.25)
@@ -85,18 +85,16 @@ for t, m, g in [(0, 93, .34), (.3, 88, .24), (.6, 89, .30), (.9, 84, .22), (1.2,
     add(glas(m), t, g, .5 * np.sin(m * 1.3), send=.8)
 for t in np.arange(0, 2.5, B):
     add(kick(.4, .2), t, .46); add(kick(.35, .15), t + .24, .22)
-knistern(.1, 1.2, 40, .10); knistern(1.38, 1.15, 190, .26, .8)
-for k in range(13):                                                                   # die Tasse zittert
-    add(knock(.05, 420 + 30 * (k % 3), .7), 1.44 + k * .083, .10 + .05 * np.sin(np.pi * k / 12), .2 * (-1) ** k, send=.1)
-add(gliss(76, 88, .5, .055), 1.82, .09, 0, send=.8)                                   # das offene Herz wird gezeichnet
+knistern(EIS[0], EIS[1] - EIS[0], 210, .27, 1.0); knistern(1.9, .7, 60, .12, .8)           # das Fragezeichen friert auf die Tasse
+for k in range(12):                                                                   # dabei kratzt das Eis hörbar den Strich entlang
+    u = k / 11; add(bp(noise(.10), 2400 + 1500 * np.sin(np.pi * u), 6800) * np.sin(np.pi * tt(.10) / .10) ** 1.5, EIS[0] + u * (EIS[1] - EIS[0]) * .94, .30, -.35 + .6 * np.sin(np.pi * u), send=.3)
+for k, m in enumerate((86, 92)):                                                       # „Hm?“ nach dem Satz: zwei Glockentöne, der zweite bleibt offen stehen
+    add(bell(m, 1.8), 2.12 + k * .17, .20, -.15 + .3 * k, send=.95)
+for k in range(8):                                                                     # die Tasse zittert ertappt
+    add(knock(.05, 420 + 30 * (k % 3), .7), 1.44 + k * .075, .07 + .03 * np.sin(np.pi * k / 7), .2 * (-1) ** k, send=.1)
 add(whoosh(.5, 300, 3200, q=1.1), RAHMEN - .24, .50, -.1, send=.2)
 
-# ---------- Draußen Schnee / Drinnen Wärme ----------
-pad([46, 53, 57, 62, 65], 2.8, 1.35, 1.05, att=.12, rel=.15); add(soft_kick(), SCHNEE, .65); add(bass(34, .8), SCHNEE, .34)
-for k, m in enumerate([89, 96, 93]):
-    add(glas(m, 1.5), SCHNEE + .04 + k * .15, .20, -.5 + .5 * k, send=.8)
-for t, m in [(3.6, 81), (3.9, 84)]:
-    add(filz(m), t, .44, .2, send=.7)
+# ---------- Gib ihr Wärme ----------
 add(whoosh(.28, 900, 3000, q=1.3), WAERME - .16, .30, .2); add(soft_kick(), WAERME, .65); add(bass(31, .9), WAERME, .36)
 pad([43, 50, 59, 62, 66], WAERME, 1.15, 1.1, att=.08, rel=.12, hell=7)
 d = 1.22; t = tt(d); u = t / d; ein = np.minimum(1, t / .05) * np.minimum(1, (d - t) / .16)            # Kaffee läuft ein, der Ton steigt mit dem Füllstand
@@ -104,7 +102,7 @@ gl_ = np.interp(t, np.arange(0, d + .03, .016), r2.random(len(np.arange(0, d + .
 add((svf_sweep(noise(d), 320, 980, q=3.2) * .55 + bp(noise(d), 900, 4200) * .20) * (.55 + .75 * gl_) * ein, WAERME + .02, .60, .05, send=.12)
 for _ in range(46):
     k = r2.random(); add(tropfen(330 + 560 * k + r2.random() * 260, .035 + r2.random() * .05, 1.4), WAERME + .06 + k * 1.1, .12 + .10 * r2.random(), r2.random() * .8 - .4, send=.15)
-for t, m in [(4.5, 78), (4.8, 83), (5.1, 86)]:
+for t, m in [(3.3, 78), (3.6, 83), (3.9, 86)]:
     add(filz(m), t, .46, .2, send=.6)
 
 # ---------- Drei. Zwei. Eins. ----------
@@ -129,9 +127,9 @@ g = tt(1.9); h = np.sin(np.pi * np.minimum(1, g / 1.9)) ** .8                   
 add(bp(noise(1.9), 1300, 5200) * h * .075 + lp(noise(1.9), 260) * h * .35, LOS, .9, 0, send=.35)
 for k in range(12):                                                                    # Rosen erscheinen: aufsteigende Glocken
     add(bell([74, 78, 81, 83, 86, 88, 90, 93, 95, 98, 98, 102][k], 2.2), LOS + .12 + k * .15, .10 + .008 * k, -.6 + .11 * k, send=.9)
-for t, m in [(7.8, 74), (8.1, 78), (8.4, 81), (8.7, 86), (9.0, 83), (9.3, 86)]:
+for t, m in [(6.6, 74), (6.9, 78), (7.2, 81), (7.5, 86), (7.8, 83), (8.1, 86)]:
     add(filz(m), t, .54, .2 * np.sin(t * 7), send=.6)
-for t in (8.4, 9.0):
+for t in (7.2, 7.8):
     add(kick(.45, .4), t, .62); add(shaker(), t + .3, .15, .3)
 add(whoosh(.45, 700, 5200, q=1.2, shape='up'), ZU - .45, .42, -.2, send=.3)
 # das Herz schließt sich, Blütenblätter fliegen
@@ -152,21 +150,21 @@ def schlag(t0, t1, g=1.0):
 
 
 # ---------- Drehung ----------
-add(bass(38, .5), ZU, .5); add(kick(.45, .5), 10.2, .7); add(shaker(), 9.9, .18, .3); add(shaker(), 10.5, .18, .3); add(lp(clap(), 5600), 10.2, .25, 0, send=.4)
-for t, m in [(9.9, 81), (10.2, 90), (10.5, 86)]:
+add(bass(38, .5), ZU, .5); add(kick(.45, .5), 9, .7); add(shaker(), 8.7, .18, .3); add(shaker(), 9.3, .18, .3); add(lp(clap(), 5600), 9, .25, 0, send=.4)
+for t, m in [(8.7, 81), (9, 90), (9.3, 86)]:
     add(filz(m), t, .5, .2, send=.6)
 add(whoosh(.95, 420, 3600, q=1.0), DREH - .05, .78, -.3, send=.3); add(whoosh(.7, 900, 5200, q=1.3), DREH + .08, .34, .4, send=.3)
 for k in range(9):                                                                     # das Rattern wird langsamer wie ein Glücksrad
     add(tick(k % 2 == 0), DREH + .10 + .9 * (k / 9) ** 1.7, .17 - .008 * k, .4 * (-1) ** k, send=.1)
 
 # ---------- Personalisierung: Takt läuft, jede Taste sitzt ----------
-for t0, n_, b_ in [(10.8, [43, 50, 59, 62, 66, 69], 31), (12.0, [45, 52, 57, 61, 64, 69], 33), (13.2, [47, 54, 59, 62, 66, 69], 35), (14.4, [43, 50, 59, 62, 66, 71], 31)]:
+for t0, n_, b_ in [(9.6, [43, 50, 59, 62, 66, 69], 31), (10.8, [45, 52, 57, 61, 64, 69], 33), (12, [47, 54, 59, 62, 66, 69], 35), (13.2, [43, 50, 59, 62, 66, 71], 31)]:
     pad(n_, t0, 1.12, 1.15, att=.04, rel=.14, hell=7)
     for k, x in enumerate((0, .45, .75)):
         add(bass(b_, .34), t0 + x, .42 - .06 * k)
-schlag(10.8, WEG, .92)
+schlag(9.6, WEG, .92)
 arp = [74, 78, 81, 86, 81, 78]
-for i, t in enumerate(np.arange(10.8, WEG - .02, .3)):
+for i, t in enumerate(np.arange(9.6, WEG - .02, .3)):
     add(pluck(arp[i % 6] + (0 if i % 12 < 6 else 2), .5, .7), t, .13, .5 * (-1) ** i, send=.35)
 add(whoosh(.36, 2400, 500, q=1.1), KARTE, .40, .1, send=.2); add(knock(.16, 180, .8), KARTE + .24, .40)
 for t0 in (MARK1, MARK2):
@@ -183,27 +181,27 @@ for k, m in enumerate([86, 90, 95, 98]):
 
 # ---------- „Die Zaubertasse von Herzbloom.“ ----------
 add(whoosh(.4, 700, 2600, q=1.1), WEG - .08, .36, -.2, send=.2)
-for t0, d_, n_, b_ in [(15.6, .55, [45, 52, 57, 61, 64, 69], 33), (VON, 1.72, [38, 50, 57, 62, 66, 69, 74], 38)]:
+for t0, d_, n_, b_ in [(14.4, .55, [45, 52, 57, 61, 64, 69], 33), (VON, 1.72, [38, 50, 57, 62, 66, 69, 74], 38)]:
     pad(n_, t0, d_, 1.4, att=.03, rel=.25, hell=8); add(bass(b_, .8), t0, .5)
 add(boom(2.0, 90, 32), VON, .85, send=.2); add(crash(2.0, .5), VON, .30, send=.4)
-schlag(15.6, 18.0, .85)
-for t, m, g_ in [(15.6, 85, .5), (15.9, 88, .46), (16.2, 90, .6), (16.5, 86, .46), (16.8, 93, .55), (17.1, 90, .44), (17.4, 86, .5), (17.7, 81, .44)]:
+schlag(14.4, 16.8, .85)
+for t, m, g_ in [(14.4, 85, .5), (14.7, 88, .46), (15, 90, .6), (15.3, 86, .46), (15.6, 93, .55), (15.9, 90, .44), (16.2, 86, .5), (16.5, 81, .44)]:
     add(filz(m, 2.4), t, g_, .25 * np.sin(m), send=.8)
-add(knock(.16, 170, .8), FOLGE + .24, .38); add(pop(800, 560), 16.62, .16); add(pop(700, 480), 16.87, .20)
+add(knock(.16, 170, .8), FOLGE + .24, .38); add(pop(800, 560), 15.42, .16); add(pop(700, 480), 15.67, .20)
 add(pop(1100, 620, .09), TAP, .44); add(tick(), TAP, .32)
 for k, m in enumerate([81, 86, 90]):
     add(bell(m, 2.0), TAP + .06 + k * .07, .24, -.3 + .3 * k, send=.9)
 
 # ---------- sie kühlt ab, die Schneewehe trägt zurück zum ersten Bild ----------
-pad([38, 50, 57, 64, 65], 18.0, 1.2, 1.05, att=.25, rel=.10)
-knistern(18.0, .75, 90, .20, 1.4)
-for t, m in [(18.0, 89), (18.3, 88), (18.6, 84), (18.9, 86)]:
+pad([38, 50, 57, 64, 65], 16.8, 1.2, 1.05, att=.25, rel=.10)
+knistern(16.8, .75, 90, .20, 1.4)
+for t, m in [(16.8, 89), (17.1, 88), (17.4, 84), (17.7, 86)]:
     add(glas(m), t, .24, .5 * np.sin(m), send=.8)
 add(boe(1.15, .62) * .95, WEHE - .10, 1.0, -.2, send=.25)
-add(whoosh(.3, 900, 3000, q=1.1), 18.38, .20, .1)
+add(whoosh(.3, 900, 3000, q=1.1), 17.18, .20, .1)
 
 # ---------- Abmischung fürs Handy: Tiefbass zügeln, Obertöne dazu ----------
-stufe = kurve([(0, 1.22), (2.7, 1.2), (DREI - .02, 1.15), (DREI, 1), (LOS - .02, 1), (LOS, 1.02), (ZU, .95), (10.8, .98), (WEG, 1.0), (18.2, 1.15), (DUR, 1.2)])
+stufe = kurve([(0, 1.22), (2.7, 1.2), (DREI - .02, 1.15), (DREI, 1), (LOS - .02, 1), (LOS, 1.02), (ZU, .95), (9.6, .98), (WEG, 1.0), (17, 1.15), (DUR, 1.2)])
 for c in (0, 1):
     verb[c] *= kurve([(0, 1), (STILL - .02, 1), (STILL + .12, .25), (LOS - .02, .2), (LOS, 1), (DUR, 1)])
     unten = lp(dry[c], 150, 2); oben = dry[c] - unten

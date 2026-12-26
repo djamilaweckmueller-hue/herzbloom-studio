@@ -1,6 +1,8 @@
 # 27.12.2026 – Zaubertasse im Schnee
 
-„Diese Tasse ist nur schwarz, solange sie friert.“ 19,2 s, Hochformat, 30 fps, nahtlose Schleife. Drehbuch: `bilder/2026-12-27/README.md`.
+„Diese Tasse verheimlicht dir etwas.“ (Hook von Djamila gewählt, 26.12.2026) 18 s, Hochformat, 30 fps, nahtlose Schleife. Drehbuch ab dem Kaffee: `bilder/2026-12-27/README.md`.
+
+Hook: Der ganze Satz steht ab dem ersten Bild. Auf der schwarzen Tasse wächst ein Fragezeichen aus Eis (`zeichen()` in `szene.js`), der Punkt darunter ist das offene Herz. Am Schluss gibt die Schneewehe den Satz wieder frei.
 
 - `main.js` – Zeitplan `Z`, Kamerafahrten, Untertitel, Piktogramme, Tipp-Szene, Schlusskarte
 - `szene.js` – die Winterszene (WebGL2). Die Tasse ist ein echter Zylinder: Glasur und Druck sind getrennt, deshalb kann sie sich drehen, gefrieren, die Farbe wechseln und beschriftet werden
