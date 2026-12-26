@@ -1,15 +1,29 @@
 """26.12.2026 · „Ist das dein Ernst, Ben?“ Musik + Geräusche, 109 BPM (ein Schlag = 0,55 s), 17,6 s, D-Dur.
 Spieluhr und Schlittenglöckchen, dann bleibt die Platte hängen, Ben schleicht (Zupfbass), Kakao fließt, Herzklopfen,
 kurze Stille, und mit den Rosen geht die Musik auf (Klavier, Streicher, Glöckchen). Eigene Melodie, kein bekanntes Lied.
-Keine Stimme: jeder Untertitel klickt leise. Der letzte Akkord (A) führt zurück in das erste Bild (D)."""
+Sprecherin: Ela (ElevenLabs, eleven_v4, Aufnahme in stimme/ela-aufnahme.mp3), als Voice-over Satz für Satz auf die Untertitel gelegt.
+Unter der Stimme wird die Musik leiser. Der letzte Akkord (A) führt zurück in das erste Bild (D)."""
 import os
+import subprocess
 import sys
+from scipy import ndimage
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
-os.environ.setdefault('VIDEO_DUR', '17.6')
+os.environ.setdefault('VIDEO_DUR', str(553 / 30))
 from sound import *  # noqa: E402,F401,F403
 
 B = 0.55
-CAPS = [1.10, 1.65, 3.30, 4.40, 5.50, 6.60, 7.15, 8.80, 11.00, 11.55, 13.20, 14.85]
+VO = 25 / 30          # nach dem Hook läuft alles um VO später als im Zeitplan Z (siehe main.js)
+versatz = 0.0
+_add, _duck = add, duck
+
+
+def add(sig, t, gain=1.0, pan=0.0, send=0.0):
+    _add(sig, t + versatz, gain, pan, send)
+
+
+def duck(t, amount=0.6):
+    _duck(t + versatz, amount)
+
 
 
 def klavier(m, d=1.6, v=1.0):
@@ -79,24 +93,25 @@ def schnips():
     return hp(clap(), 1300) * 0.55
 
 
-# ---------- Hook 0–1,65 s: Spieluhr und Glöckchen, ein Schlag zum Aufhorchen ----------
+# ---------- Hook 0–2,48 s: Spieluhr und Glöckchen, ein Schlag zum Aufhorchen ----------
 add(boom(0.9, 95, 44), 0.0, 0.50); add(schellen(0.3, 1), 0.0, 0.9, send=0.3)
 add(spieluhr(86, 1.6), 0.0, 0.85, pan=0.1, send=0.4); add(spieluhr(90, 1.4), 0.0, 0.5, pan=-0.15, send=0.4)
-for k, m in enumerate([81, 86, 90, 88, 86]):
-    add(spieluhr(m, 1.0), B / 2 * (k + 1), 0.55, pan=0.25 - 0.12 * k, send=0.4)
-add(streicher([50, 57, 62, 66], 1.55, att=0.02, rel=0.05), 0.0, 0.55, send=0.5)
-for k in range(1, 6):
+for k, m in enumerate([81, 86, 90, 88, 86, 83, 85, 88]):
+    add(spieluhr(m, 1.0), B / 2 * (k + 1), 0.55, pan=0.25 - 0.07 * k, send=0.4)
+add(streicher([50, 57, 62, 66], 1.6, att=0.02, rel=0.2), 0.0, 0.55, send=0.5); add(streicher([49, 57, 61, 64], 0.8, att=0.05, rel=0.05), 1.65, 0.55, send=0.5)
+for k in range(1, 9):
     add(schellen(0.16, k), k * B / 2, 0.42 if k % 2 else 0.6, pan=0.3 * (-1) ** k)
-add(whoosh(0.42, 2600, 300, curve=0.7), 1.04, 0.5)                                     # Ruck zurück
-add(knock(0.18, 120, 0.5), 1.14, 0.55)                                               # Tasse steht auf dem Tisch
+add(whoosh(0.42, 2600, 300, curve=0.7), 1.59, 0.5)                                     # Ruck zurück
+add(knock(0.18, 120, 0.5), 1.70, 0.55)                                               # Tasse steht auf dem Tisch
+versatz = VO
 
 # ---------- 1,65 s: Musik bleibt hängen. „Ist das dein Ernst, Ben?“ ----------
 add(kratzer(), 1.60, 0.72, pan=-0.1); add(boom(0.5, 80, 40), 1.65, 0.28)
 add(stift(0.5), 1.86, 0.8, pan=0.05)                                                 # das offene Herz zeichnet sich
 for k in range(3):
     add(tick(k % 2 == 0), 2.0 + k * B / 2, 0.20, pan=0.35, send=0.3)                      # Uhr in der stillen Küche
-add(whoosh(0.30, 500, 3000), 2.38, 0.42, pan=0.3)                                      # Schwenk zu Ben
-add(zupf(50, 0.5), 2.475, 0.75, pan=0.1, send=0.2); add(zupf(57, 0.35), 2.75, 0.45, send=0.2); add(zupf(56, 0.5), 3.025, 0.55, send=0.25)
+add(whoosh(0.30, 500, 3000), 2.56, 0.42, pan=0.3)                                      # Schwenk zu Ben
+add(zupf(50, 0.5), 2.75, 0.7, pan=0.1, send=0.2); add(zupf(56, 0.5), 3.025, 0.55, send=0.25)
 
 # ---------- 3,3–5,5 s: Ben schleicht, Zupfbass und Schnipsen ----------
 for k, m in enumerate([50, 57, 53, 57, 50, 57, 56, 57]):
@@ -179,13 +194,50 @@ add(whoosh(0.34, 350, 4200, shape='rise'), 17.24, 0.55)                         
 for k in range(3):
     add(spieluhr([81, 85, 88][k], 0.4), 17.05 + k * B / 3, 0.35 + 0.08 * k, send=0.2)
 
-for k, t0 in enumerate(CAPS):                                                       # jeder Untertitel klickt leise
-    add(tick(k % 2 == 0), t0, 0.28, pan=0.1)
+
+# ================= Sprecherin =================
+# Satz: Anfang und Ende in der Aufnahme, Einsatz im Video, Tempo (1 = wie gesprochen, Tonhöhe bleibt), Pegel in dB, sonst andere Aufnahme („Warte“ ist dort klarer)
+SAETZE = [(0.08, 2.05, 0.03, 1.14, -17), (2.41, 3.36, 1.69, 1.03, -17), (3.81, 5.50, 2.52, 1.08, -17), (5.90, 7.33, 4.09, 1.12, -17),
+          (7.56, 8.68, 5.32, 1.03, -17), (9.22, 9.95, 6.44, 1.00, -18, 'ela-warte.mp3'), (10.84, 11.93, 7.45, 1.06, -16.5), (12.06, 13.82, 8.30, 1.07, -16.5),
+          (13.94, 15.36, 9.73, 1.05, -17), (15.48, 18.05, 11.86, 1.10, -18), (18.19, 19.92, 14.10, 1.04, -17), (19.96, 21.10, 15.80, 0.94, -16)]
+
+
+def aufnahme(a, b, tempo, datei='ela-aufnahme.mp3'):
+    """Satz aus der Aufnahme schneiden, Tempo ohne Tonhöhenänderung anpassen"""
+    f = f'atrim={a}:{b},asetpts=PTS-STARTPTS,rubberband=tempo={tempo}:formant=preserved:pitchq=quality'
+    hier = os.path.dirname(os.path.abspath(__file__))
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(hier, 'stimme', datei), '-af', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+                       capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32).astype(float)
+
+
+stimme = np.zeros(N)
+for a, b, t0, tempo, pegel, *datei in SAETZE:
+    s = aufnahme(a, b, tempo, *datei); n = len(s); r = np.minimum(1, np.minimum(np.arange(n) / (0.015 * SR), (n - np.arange(n)) / (0.05 * SR)))
+    s = hp(s * r, 90); s = s + 0.35 * bp(s, 2500, 5500)                              # Rumpeln weg, etwas Präsenz
+    laut = np.sqrt(signal.fftconvolve(s ** 2, np.ones(4800) / 4800, mode='same').clip(1e-12))
+    s = s * (np.maximum(laut, 0.004) / laut.max()) ** -0.35                           # leise Silben sanft anheben
+    aktiv = np.abs(s) > 0.02 * np.abs(s).max(); s *= 10 ** (pegel / 20) / np.sqrt((s[aktiv] ** 2).mean())
+    i = int(t0 * SR); stimme[i:i + n] += s[:max(0, N - i)]
+    print('%5.2f–%5.2f s' % (t0, t0 + np.nonzero(aktiv)[0][-1] / SR))
 
 # Lautstärke je Abschnitt: leise Stellen anheben, damit sie auch auf dem Handy zu hören sind, Höhepunkte bleiben am lautesten
-KURVE = [(0, 1.15), (.4, 1.75), (1.6, 1.75), (1.7, 1.35), (2.3, 2.2), (4.4, 2.1), (5.4, 1.5), (5.5, .8), (6.55, .8), (6.6, 1.0), (7.1, 1.15),
-         (8.8, 1.3), (9.3, 1.75), (13.0, 1.55), (13.2, 1.0), (13.7, 1.2), (14.85, 1.6), (15.4, 2.1), (17.6, 1.9)]
-lautst = np.interp(np.arange(N) / SR, *zip(*KURVE)); dry *= lautst; verb *= lautst
+KURVE = [(0, 1.15), (.4, 1.75), (2.43, 1.75), (2.53, 1.35), (3.13, 2.2), (5.23, 2.1), (6.23, 1.5), (6.33, .8), (7.38, .8), (7.43, 1.0), (7.93, 1.15),
+         (9.63, 1.3), (10.13, 1.75), (13.83, 1.55), (14.03, 1.0), (14.53, 1.2), (15.68, 1.2), (16.75, 1.4), (17.1, 2.0), (18.43, 1.9)]
+lautst = np.interp(np.arange(N) / SR, *zip(*KURVE))
+# Musik weicht der Stimme aus: rund 8 dB leiser, solange Ela spricht, davor 50 ms und danach 250 ms weich
+spricht = (np.sqrt(signal.fftconvolve(stimme ** 2, np.ones(2400) / 2400, mode='same').clip(0)) > 0.012).astype(float)
+g = np.zeros(N); z = 0.0; auf, ab = 1 - np.exp(-1 / (0.05 * SR)), 1 - np.exp(-1 / (0.25 * SR)); vor = int(0.05 * SR)
+for i in range(N):
+    x = spricht[min(N - 1, i + vor)]; z += (x - z) * (auf if x > z else ab); g[i] = z
+lautst *= 10 ** (-8 * g / 20)
+dry *= lautst; verb *= lautst
 dry[:] = np.tanh(dry * 0.45) / 0.45                                                     # Spitzen weich fangen
+STIMME = 3.7                                                                          # Stimme gegen Musik (die Musik wird erst in finish() normiert)
+spitze = ndimage.maximum_filter1d(np.abs(stimme * STIMME), int(0.008 * SR)); regler = np.minimum(1, 2.6 / np.maximum(spitze, 1e-6))
+stimme *= ndimage.uniform_filter1d(ndimage.minimum_filter1d(regler, int(0.008 * SR)), int(0.008 * SR))                  # Spitzen der Stimme abfangen
+dry += stimme * STIMME; verb += stimme * STIMME * 0.10
+if os.environ.get('SPUREN'):                                                          # Kontrolle: Verhältnis Stimme zu Musik messen
+    np.savez(os.environ['SPUREN'], stimme=stimme * STIMME, musik=dry - stimme * STIMME)
 
 finish('audio.wav', verb_amt=0.5, verb_time=1.8, fade_out=0.03)

@@ -6,8 +6,8 @@
 
 /* ---------- Zeitplan (Sekunden) – audio.py benutzt dieselben Zahlen ---------- */
 const Z = {
-  zurueck: 1.10, ernst: 1.65, ben: 2.475, rahmen: 3.30, kakao: 4.40, warte: 5.50, fleck: 5.95, rosen: 6.60, ueberall: 7.15,
-  namen: 8.80, tippN: 9.62, dN: .075, tag: 11.00, tippD: 11.12, dD: .07, begann: 11.55, ernst2: 13.20, herz: 13.475, ende1: 14.85, karte: 14.95, tipp: 16.05, kalt: 16.35, wisch: 17.33, ende: 17.60,
+  zurueck: 1.10, ernst: 1.65, ben: 2.65, rahmen: 3.30, kakao: 4.40, warte: 5.50, fleck: 5.95, rosen: 6.60, ueberall: 7.45,
+  namen: 8.80, tippN: 9.62, dN: .075, tag: 11.00, tippD: 11.12, dD: .07, begann: 11.90, ernst2: 13.20, herz: 13.475, ende1: 14.85, karte: 14.95, tipp: 16.05, kalt: 16.35, wisch: 17.33, ende: 17.60,
 };
 const G = S.ground, DREH = 82 / 180 * Math.PI, NAME = 'Lina & Ben', DATUM = '14.02.2025';
 schema({
@@ -47,7 +47,7 @@ function szene1(t) {
     k = cam(c0, [lerp(lerp(540, 500, a), 596, b), lerp(lerp(900, 640, a), 640, b) - 40 * E.outCubic(P(t, 3.85, 3.99))], z, { par: [lerp(.012 * (w - .4), .010 * (.5 - v), b), 0], dol: .04 * a });
   }
   // kleine Kopfbewegungen: Lina legt den Kopf schief, Ben nickt grinsend
-  const li = .045 * E.outBack(P(t, 1.80, 2.15), 2) * (1 - sm(t, 2.4, 2.6)), be = -.040 * E.outBack(P(t, 3.42, 3.75), 2.4) + .028 * E.outBack(P(t, 3.95, 4.2), 2);
+  const li = .045 * E.outBack(P(t, 1.80, 2.15), 2) * (1 - sm(t, 2.55, 2.75)), be = -.040 * E.outBack(P(t, 3.42, 3.75), 2.4) + .028 * E.outBack(P(t, 3.95, 4.2), 2);
   k.puppen = [{ x: .27, y: .44, r: .36, a: li + at, dy: -.0015 * Math.sin(t * 2.1) }, { x: .80, y: .43, r: .33, a: be - at, dy: -.0015 * Math.sin(t * 2 + 1) + .004 * pulse(t, 3.45, .5) }];
   // Lichtstreif über das Schwarz, damit die Tasse sofort auffällt
   const g = P(t, .05, 1.0); if (g > 0 && g < 1) k.glanz = [lerp(-1.5, 1.5, E.inOutSine(g)), .20, .35, .34 * Math.sin(Math.PI * g)];
@@ -129,7 +129,7 @@ function szene(t) {
   // Stille vor den Rosen: das Bild wird etwas dunkler und kühler
   const du = sm(t, 5.5, 6.3) * (t < Z.rosen ? 1 : 0); o.bel *= 1 - .20 * du; o.ton = [1 - .05 * du, 1 - .02 * du, 1 + .05 * du]; entwickeln(o);
 }
-const teile = t => window.EINFACH ? 1 : (t < .30) ? 3 : (t > 1.07 && t < 1.32) ? 7 : (t > 1.62 && t < 1.86) ? 8 : (t > 2.36 && t < 2.70) ? 10 : (t > 6.57 && t < 6.80) ? 5 : (t > 8.85 && t < 9.58) ? 6 : (t > 13.15 && t < 13.45) ? 4 : (t > 16.40 && t < 17.0) ? 5 : (t > 17.29) ? 20 : 1;
+const teile = t => window.EINFACH ? 1 : (t < .30) ? 3 : (t > 1.07 && t < 1.32) ? 7 : (t > 1.62 && t < 1.86) ? 8 : (t > 2.54 && t < 2.88) ? 10 : (t > 6.57 && t < 6.80) ? 5 : (t > 8.85 && t < 9.58) ? 6 : (t > 13.15 && t < 13.45) ? 4 : (t > 16.40 && t < 17.0) ? 5 : (t > 17.29) ? 20 : 1;
 const fokusY = t => t < Z.ernst2 ? 640 : 960;
 function szeneBild(t) {
   const fy = fokusY(t); SHOTS[0].f0 = [540, fy]; namenBild(t); NOTIG = sichtbar(t);
@@ -252,11 +252,13 @@ function compose(c, t) {
   if (t >= Z.ende1) { followCard(c, t, Z.karte, Z.tipp, { y: 168, sub: 'Personalisierte Geschenke' }); endLine(c, t, 15.25, 'SHOP-ERÖFFNUNG · 01.01.2027', 1424); endLine(c, t, 15.5, 'Ab 2 Tassen 10 % sparen', 1494, { pill: S.red, ls: 1 }); }
   loopHeart(c, t); if (!(t > 12.99 && t < Z.ernst2)) captions(c, t); c.restore();
 }
+// Mit Sprecherin (Ela): Der Hook bekommt mehr Zeit, alles danach läuft VO Sekunden später. zeit() rechnet die Videozeit in die Zeit des Plans Z um.
+const VO = 25 / 30, zeit = t => t < 1.65 ? t * Z.zurueck / 1.65 : t < Z.ernst + VO ? lerp(Z.zurueck, Z.ernst, (t - 1.65) / (Z.ernst + VO - 1.65)) : t - VO + 1e-6;
 startVideo({
   images: Object.assign({ avatar: '../../web/assets/herzbloom-avatar.png', strauss: 'assets/strauss.png', henkel: 'assets/henkel.webp', platte: 'assets/platte3.jpg', k3: 'assets/kalt3.jpg', k4: 'assets/kalt4.jpg', l3: 'assets/licht3.jpg', l4: 'assets/licht4.jpg', bm3: 'assets/koerper3.png', bm4: 'assets/koerper4.png' },
     ...[1, 2, 3, 4].map(k => ({ ['b' + k]: `assets/bild${k}.jpg`, ['d' + k]: `assets/tiefe${k}.png`, ['m' + k]: `assets/maske${k}.png` }))),
   fonts: ['700 50px OpenSans', 'italic 650 58px Fraunces'],
   init() { feinbild(); initGL(); BILD = mk(W, H); BILDC = BILD.getContext('2d'); A.szene = BILD; NAMK = mk(1024, 1298); NAMC = NAMK.getContext('2d', { willReadFrequently: true }); NAMC.fillRect(0, 0, 1024, 1298); TX.n = tex(NAMK); window.EINFACH = new URLSearchParams(location.search).has('einfach'); },
-  compose,
-  fx: { shakes: [[Z.zurueck, 9], [Z.ernst, 14], [Z.rosen, 10], [Z.ernst2, 9]], vign: t => 1 - .85 * layoutK(t) },
+  compose: (c, t) => compose(c, zeit(t)),
+  fx: { shakes: [[1.65, 9], [Z.ernst + VO, 14], [Z.rosen + VO, 10], [Z.ernst2 + VO, 9]], vign: t => 1 - .85 * layoutK(zeit(t)) },
 });
