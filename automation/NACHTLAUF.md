@@ -65,6 +65,7 @@ in einer normalen Sitzung, nicht nachts.
    Der Block **HOOK UND REICHWEITE** ist der wichtigste Teil (Hintergrund: `automation/VIRAL-RECHERCHE.md`). Widerspricht ihm
    das Muster-Video oder diese Anleitung, gilt der Block.
    Bei Tassen ist der Block **PERSONALISIERUNG** Pflicht: Namen und Datum tippen sich ein und erscheinen auf der Tasse.
+   In **jedem** Video ist der Block **LINK UND E-MAIL-ANMELDUNG** Pflicht: Hinweis auf Link in der Bio und E-Mail-Anmeldung im Schluss.
 2. Sieh dir **jedes** Bild im Ordner an (Read-Tool). Die Dateinamen sind frei gewählt, meist von ChatGPT.
    Ordne die Bilder nach Inhalt den Prompts Bild 1–4 zu. Weitere Dateien im Ordner sind Produktfotos
    oder iPhone-Screenshots. Die darfst du als Material nutzen, aber nie mit Bildschirm-Oberfläche zeigen.
@@ -162,6 +163,7 @@ Sieh dir die Übersicht an. Prüfe außerdem Standbilder mitten in jedem Überga
 - Nichts verschwommen außerhalb der Übergänge.
 - Das Produkt ist gut zu sehen.
 - Bei Tassen: Die Personalisierung (Namen und Datum) kommt vor, ist gut lesbar und steht mindestens 1 s fertig da.
+- Der Hinweis auf den Link in der Bio und die E-Mail-Anmeldung steht im Schluss und ist mindestens 1 s gut lesbar.
 - Die Sicherheitszonen sind frei.
 
 Dann das ganze Video rendern, etwa 1 Minute:
@@ -198,7 +200,9 @@ Schreib `automation/captions/<datum>.txt` nach diesen Regeln der Inhaberin:
   kostenlosen Versand.“ Nie „kostenloser Versand“ ohne diese Bedingung schreiben: sonst kostet der Versand 4,95 €.
 - **Fotopuzzle:** nie die Zahl der Werktage nennen. Wenn es um die Lieferung geht: „Unser Fotopuzzle braucht etwas
   länger, bestell es am besten so früh wie möglich.“
-- Mit Pärchen-Vorteil oder Code dürfen es bis zu 5 kurze Sätze sein.
+- **Link und E-Mail-Anmeldung** (Wunsch der Inhaberin vom 26.12.2026): in jede Beschreibung, für TikTok und Reel, z. B.
+  „Trag dich über den Link in der Bio mit deiner E-Mail ein.“ Keinen Rabatt dafür versprechen.
+- Mit Pärchen-Vorteil, Code und Anmeldung dürfen es bis zu 6 kurze Sätze sein.
 - Leerzeile, dann genau 5 Hashtags, `#herzbloom` immer zuerst. Dazu passende zum Produkt und Anlass,
   z. B. `#geschenkidee #personalisiertegeschenke #pärchengeschenk #lieblingsmensch #bloomy`.
 

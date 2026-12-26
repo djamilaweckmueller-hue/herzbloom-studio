@@ -94,6 +94,16 @@ Eine eigene Szene von etwa 2 bis 3 s an der Stelle PERSONALISIEREN im Drehbuch: 
 Der genaue Auftrag steht als Block PERSONALISIERUNG im Prompt jedes Tages (`PERSONALISIERUNG` in `automation/bild_ordner.py`).
 Fehlt er in einem älteren Prompt, gilt er trotzdem. Reine Fotopuzzle-Videos sind ausgenommen.
 
+## Link und E-Mail-Anmeldung: Pflicht in jedem Video (seit 26.12.2026)
+
+Wunsch der Inhaberin: Jedes TikTok und jedes Reel weist auf den Link in der Bio und die E-Mail-Anmeldung hin, egal welches Format.
+- **Im Video:** im Schluss als Untertitel „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“, der Hinweis auf die Bio mindestens 1 s lesbar.
+- **In der Beschreibung:** ein eigener kurzer Satz (siehe `automation/NACHTLAUF.md`, Schritt 5).
+- Nichts versprechen (kein Rabatt für die Anmeldung) und keine Adresse ins Bild schreiben.
+
+Der genaue Auftrag steht als Block LINK UND E-MAIL-ANMELDUNG im Prompt jedes Tages (`ANMELDUNG` in `automation/bild_ordner.py`).
+Fehlt er in einem älteren Prompt, gilt er trotzdem.
+
 ## Für jeden Tag angepasst
 
 - **Material:** die 4 Bilder aus `bilder/<datum>/` (von der Inhaberin in ChatGPT gemacht, meist 2:3 Hochformat; auf 1080×1920 zuschneiden). Dazu Produktfotos aus `renderer/web/assets/` und das Logo aus `logo/export/`.

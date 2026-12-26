@@ -9,6 +9,8 @@
   Grundlage: `automation/VIRAL-RECHERCHE.md`.
 - In jedem Video mit einer Tasse wird die Personalisierung gezeigt (Namen und Datum erscheinen auf der Tasse).
   Der Block PERSONALISIERUNG steht immer im Claude-Code-Prompt, gebaut von `automation/bild_ordner.py`.
+- Jedes TikTok und jedes Reel weist auf den Link in der Bio und die E-Mail-Anmeldung hin, im Video und in der Beschreibung.
+  Der Block LINK UND E-MAIL-ANMELDUNG steht immer im Claude-Code-Prompt, gebaut von `automation/bild_ordner.py`.
 - Das Repository ist öffentlich: nie Schlüssel, Tokens oder persönliche Daten hineinschreiben.
   Die Buffer-Schlüssel setzt der Proxy der Cloud-Umgebung „herzbloom-studio“ selbst ein.
 - Keine kostenpflichtigen Dienste nutzen (Regel der Inhaberin: „kostet das Geld? wenn ja, dann nicht“). Kein ElevenLabs.

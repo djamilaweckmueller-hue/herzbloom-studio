@@ -161,6 +161,17 @@ PERSONALISIERUNG = [
 ]
 
 
+# Steht auf Wunsch der Inhaberin (26.12.2026) in jedem Prompt, für jedes TikTok und jedes Reel. Nicht weglassen.
+ANMELDUNG = [
+    "LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)",
+    "Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, "
+    "zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“",
+    "- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. "
+    "Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.",
+    "- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).",
+]
+
+
 def claude_prompt(tag):
     """Fertiger Prompt für Claude Code: fester Teil + Schema + Inhalt des Tages."""
     d = tag["datum"]
@@ -201,6 +212,7 @@ def claude_prompt(tag):
     z.append(f"Schlusskarte: {', '.join(schluss)}.")
     if tasse:
         z += ["", *PERSONALISIERUNG]
+    z += ["", *ANMELDUNG]
     z += ["", "IM BILD (was im Rahmen passiert)"]
     z += [f"- {s}" for s in szenen]
     z += ["", "TON", (regie["musik"] + " " if regie.get("musik") else "") +
@@ -218,6 +230,7 @@ def claude_prompt(tag):
           "ohne Bruch ins erste übergeht.",
           "Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den "
           "Untertitel, Produkt klar zu sehen" + (", Personalisierung mit Namen und Datum gut lesbar" if tasse else "") +
+          ", Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar" +
           ". Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video."]
     return "\n".join(z)
 

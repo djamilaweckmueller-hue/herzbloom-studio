@@ -111,6 +111,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (Bloomy schleicht zum Weihnachtsbaum): Hook. Bloomy ist sofort in Bewegung, ein Lichtkegel springt auf ihn, er erstarrt für einen Moment, dann schleicht er weiter.
 - Bild 2 (Bloomy zieht an der Schleife): Vorfreude. Die Schachtel wackelt, die Schleife löst sich in einem langen, geschwungenen Schwung quer durchs Bild und wird zum Übergang.
@@ -129,5 +134,5 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```

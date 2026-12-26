@@ -69,6 +69,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (Licht auf der Herztasse): Hook und Nummer 1. Lichtkegel springt mit einem Klack an, schneller Zoom auf den Herz-Henkel.
 - Bild 2 (Licht auf der Zaubertasse): Der Kegel wischt weiter, die schwarze Silhouette bekommt eine Lichtkante.
@@ -87,7 +92,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Di, 05.01.2027 · Zaubertasse „Rosenstrauß“
@@ -157,6 +162,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (schwarze Tasse im Dunkeln): Kurz nach dem Hook, Lichtkante läuft um die Silhouette.
 - Bild 2 (Kaffee wird eingegossen): Hook. Strahl, Dampf und Spritzer ab dem ersten Bild, Kamera nah dran.
@@ -175,7 +185,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Fr, 08.01.2027 · Fotopuzzle
@@ -234,6 +244,11 @@ ANTWORT (Rahmen, Bild 3 → 4): *Klick*. / Und am Ende / wieder *ganz*.
 SCHLUSS (Vollbild, Bild 4, die letzten 3–4 s): Das *Fotopuzzle* / von Herzbloom. / *Welches* Foto / wäre eures?
 Schlusskarte: Folgen-Karte mit dem Herzbloom-Profilbild, kurzer Aufruf „Jetzt bei Herzbloom“.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (schwebende Teile): Hook. Das Foto zerspringt, die Teile fliegen auf die Kamera zu und bleiben in der Luft stehen.
 - Bild 2 (zwei Teile vor dem Einrasten): Nahaufnahme, Klick auf den Schlag.
@@ -252,7 +267,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Mo, 11.01.2027 · Herztasse „Rosenstrauß“
@@ -320,6 +335,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (Tasse auf dem Drehteller): Zweite Einstellung, Tasse dreht sich zügig ins Licht.
 - Bild 2 (leere Druckfläche nah): Hook. Der Lichtpunkt schreibt sofort, Funken folgen der Linie.
@@ -338,7 +358,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Do, 14.01.2027 · Herztasse „Rosenstrauß“
@@ -408,6 +428,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (glatte Milch): Nur kurz nach dem Hook, als Atempause vor dem nächsten Spritzer.
 - Bild 2 (Milchkrone): Hook. Explosion ab dem ersten Bild, Zeitlupe auf den Schlag.
@@ -426,7 +451,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## So, 17.01.2027 · Herztasse + Pärchen-Vorteil
@@ -496,6 +521,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (eine Tasse allein): Hook. Sie schwebt herein, sinkt mit einem Seufzer ab, blickt sich um (leichte Drehung).
 - Bild 2 (zwei Tassen schweben aufeinander zu): Beide zögern, dann immer schneller im Takt.
@@ -514,7 +544,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Mi, 20.01.2027 · Zaubertasse „Rosenstrauß“
@@ -584,6 +614,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (Tasse vor beschlagener Scheibe): Kurzer Überblick nach dem Hook, Atem lässt das Glas beschlagen.
 - Bild 2 (Finger malt ein Herz): Hook. Bewegung und Quietschen ab dem ersten Bild.
@@ -602,7 +637,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Sa, 23.01.2027 · Fotopuzzle
@@ -661,6 +696,11 @@ ANTWORT (Rahmen, Bild 3 → 4): In *jedem* Teil / steckt ein Stück / von *euch*
 SCHLUSS (Vollbild, Bild 4, die letzten 3–4 s): Das *Fotopuzzle* / von Herzbloom – / mit deinem / *Lieblingsfoto*.
 Schlusskarte: Folgen-Karte mit dem Herzbloom-Profilbild, kurzer Aufruf „Jetzt bei Herzbloom“.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (geschlossene Box mit Licht): Hook. Sie rüttelt und springt fast vom Tisch.
 - Bild 2 (Box platzt auf): Lichtblitz auf den Schlag, erste Teile fliegen in die Kamera.
@@ -679,7 +719,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Di, 26.01.2027 · Herztasse „Rosenstrauß“
@@ -749,6 +789,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (Tasse hoch über den Wolken): Nur ein Wimpernschlag, um die Höhe zu zeigen.
 - Bild 2 (Tasse sinkt durch Wolken): Hook. Schneller Sturz mit Windstreifen, die Kamera fällt mit.
@@ -767,7 +812,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Fr, 29.01.2027 · Herztasse + Zaubertasse
@@ -837,6 +882,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (Goldstaub im Dunkeln): Hook. Explosion auf die Kamera zu, dann Wirbel.
 - Bild 2 (Herztasse formt sich): Der Staub zeichnet zuerst den Herz-Henkel.
@@ -855,7 +905,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Mo, 01.02.2027 · Zaubertasse „Rosenstrauß“
@@ -925,6 +975,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (nur die erste Kerze brennt): Hook. Streichholz flammt nah an der Kamera auf.
 - Bild 2 (Kerzenring): Die Kerzen springen im Takt an, die Kamera kreist.
@@ -943,7 +998,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Do, 04.02.2027 · Herztasse „Rosenstrauß“
@@ -1013,6 +1068,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (fallende Rosenblätter): Kurze Zwischenschnitte, Blätter fliegen nah an der Kamera vorbei.
 - Bild 2 (Tasse taucht aus den Blättern auf): Hook. Zuerst nur der bebende Blätterhaufen, die Tasse kaum zu sehen.
@@ -1031,7 +1091,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## So, 07.02.2027 · Geschenkgutschein
@@ -1090,6 +1150,11 @@ ANTWORT (Rahmen, Bild 3 → 4): Der / *Herzbloom-Gutschein* / kommt *sofort* / p
 SCHLUSS (Vollbild, Bild 4, die letzten 3–4 s): *Durchatmen*. / Du schaffst das.
 Schlusskarte: Folgen-Karte mit dem Herzbloom-Profilbild, kurzer Aufruf „Jetzt bei Herzbloom“.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (Umschlag schwebt): Kurze Ruhe nach dem Hook, Schein von innen.
 - Bild 2 (Umschlag öffnet sich): Hook. Er reißt auf, Blätter fliegen in die Kamera.
@@ -1108,7 +1173,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Mi, 10.02.2027 · Herztasse + Gutschein
@@ -1178,6 +1243,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (Tasse in der Uhr): Überblick, die Tasse ist die ruhige Mitte im Chaos.
 - Bild 2 (Zeiger ziehen vorbei): Hook. Zeitraffer ab dem ersten Bild, Bewegungsunschärfe an den Zeigern.
@@ -1196,7 +1266,7 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
 
 ## Sa, 13.02.2027 · Alle 3 + Gutschein
@@ -1266,6 +1336,11 @@ Zeig sichtbar, dass man die Tasse personalisieren kann: mit eigenen Namen und ei
 - Zaubertasse: Dafür gibt es kein 3D-Modell. Zeig die Eingabekarte und eine gezeichnete schwarze Tasse, auf der Namen und Datum mit der Wärme erscheinen. Nimm nicht die Herztasse als Ersatz.
 - Die Namen müssen auf dem Handy gut lesbar sein und mindestens 1 Sekunde fertig stehen bleiben. Rosenstrauß und Tassenform bleiben unverändert.
 
+LINK UND E-MAIL-ANMELDUNG (Pflicht in jedem Video)
+Weise im SCHLUSS auf den Link in der Bio und die E-Mail-Anmeldung hin, als letzte Untertitel im Vollbild, zusätzlich zum Drehbuch: „Trag dich mit / deiner *E-Mail* ein. / Link in der *Bio*.“
+- „Link in der Bio“ steht mindestens 1 Sekunde gut lesbar da, ohne die Folgen-Karte oder andere Zeilen zu überdecken. Das Video bleibt bei höchstens 20 Sekunden: Kürze dafür andere Stellen im Schluss.
+- Keine Adresse ins Video schreiben und nichts versprechen (kein Rabatt, kein Geschenk für die Anmeldung).
+
 IM BILD (was im Rahmen passiert)
 - Bild 1 (Licht auf der Herztasse): Hook. Alarm-Lichtspur, dann klackt der Kegel an.
 - Bild 2 (Herztasse und Zaubertasse): Der Kegel wird mit einem Klack breiter.
@@ -1284,5 +1359,5 @@ TECHNIK UND REGELN
 
 BEVOR DU FERTIG BIST
 Hook-Test: Sieh dir die Standbilder bei 0,0 s, 0,5 s, 1,0 s und 2,5 s an. Würde jemand, der Herzbloom nicht kennt, allein davon anhalten und verstehen, worum es geht? Wenn nicht, bau den Anfang neu. Prüfe auch, ob das letzte Bild ohne Bruch ins erste übergeht.
-Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
+Prüfe Standbilder aus jeder Szene und jedem Übergang: Text lesbar, nichts abgeschnitten, nichts überlappt den Untertitel, Produkt klar zu sehen, Personalisierung mit Namen und Datum gut lesbar, Hinweis auf Link in der Bio und E-Mail-Anmeldung gut lesbar. Verbessere alles, was nicht nach Showreel aussieht, und zeig mir dann das fertige Video.
 ```
